@@ -31,7 +31,7 @@ export function HomeServices() {
 
   return (
     <section id="services" className="bg-muted">
-      <div className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32 lg:px-8">
+      <div className="mx-auto max-w-7xl animate-reveal px-4 py-24 md:px-6 md:py-32 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <SiteEyebrow>{t('home.services.eyebrow')}</SiteEyebrow>
@@ -48,14 +48,14 @@ export function HomeServices() {
           {SERVICES.map(({ key, Icon }) => (
             <li
               key={key}
-              className="group relative animate-reveal overflow-hidden rounded-lg border bg-card p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-highlight/40 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="group relative overflow-hidden rounded-lg border bg-card p-8 shadow-sm transition duration-500 ease-out hover:-translate-y-1 hover:border-highlight/40 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               {/* The logo gradient slides in along the top edge on hover. */}
               <span
-                className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-logo-green to-logo-blue transition-transform duration-300 group-hover:scale-x-100 motion-reduce:transition-none"
+                className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-logo-green to-logo-blue transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
                 aria-hidden
               />
-              <span className="flex size-12 items-center justify-center rounded-lg bg-highlight/10 text-highlight transition-colors duration-300 group-hover:bg-highlight group-hover:text-background">
+              <span className="flex size-12 items-center justify-center rounded-lg bg-highlight/10 text-highlight transition-colors duration-500 ease-out group-hover:bg-highlight group-hover:text-background">
                 <Icon className="size-6" aria-hidden />
               </span>
               <h3 className="mt-6 font-serif text-xl tracking-tight">

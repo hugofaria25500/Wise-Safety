@@ -189,15 +189,15 @@
 @keyframes reveal-up {
   from {
     opacity: 0;
-    translate: 0 1.5rem;
+    translate: 0 1rem;
   }
 }
 @utility animate-reveal {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      animation: reveal-up linear both;
+      animation: reveal-up ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% entry 50%;
+      animation-range: entry 0% entry 60%;
     }
   }
 }

@@ -10,7 +10,7 @@ export function HomeNews() {
 
   return (
     <section id="news" className="bg-muted">
-      <div className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32 lg:px-8">
+      <div className="mx-auto max-w-7xl animate-reveal px-4 py-24 md:px-6 md:py-32 lg:px-8">
         <SiteEyebrow>{t('home.news.eyebrow')}</SiteEyebrow>
         <h2 className="mt-6 font-serif text-3xl font-normal tracking-tight text-balance md:text-4xl">
           {t('home.news.title')}

@@ -22,7 +22,7 @@ export function HomeTestimonials() {
 
   return (
     <section id="testimonials" className="bg-muted">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-12 lg:gap-16 lg:px-8">
+      <div className="mx-auto grid max-w-7xl animate-reveal gap-12 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-12 lg:gap-16 lg:px-8">
         <div className="lg:col-span-4">
           <SiteEyebrow>{t('home.testimonials.eyebrow')}</SiteEyebrow>
           <h2
@@ -47,7 +47,7 @@ export function HomeTestimonials() {
                 role="group"
                 aria-roledescription={t('home.testimonials.slide')}
                 aria-label={position}
-                className="relative rounded-lg border bg-card p-8 shadow-sm motion-safe:animate-in motion-safe:duration-500 motion-safe:fade-in motion-safe:slide-in-from-right-4 md:p-12"
+                className="relative rounded-lg border bg-card p-8 shadow-sm motion-safe:animate-in motion-safe:duration-1000 motion-safe:ease-out motion-safe:fade-in md:p-12"
               >
                 <QuoteIcon className="size-10 text-highlight" aria-hidden />
                 <blockquote className="mt-6 font-serif text-2xl text-pretty md:text-3xl">
@@ -119,7 +119,7 @@ export function HomeTestimonials() {
                   >
                     <span
                       className={cn(
-                        'block h-2 rounded-full transition-all duration-300',
+                        'block h-2 rounded-full transition-all duration-500 ease-out',
                         slide === carousel.index ? 'w-6 bg-primary' : 'w-2 bg-primary/25',
                       )}
                     />
