@@ -116,6 +116,8 @@ jobs:
         working-directory: frontend
       - run: pnpm e2e
         working-directory: frontend
+      - name: nginx keeps reaching a recreated backend (regression)
+        run: ./infra/scripts/check-backend-recreate.sh
       - name: Container logs
         if: failure()
         run: docker compose logs --no-color

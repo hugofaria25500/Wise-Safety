@@ -24,6 +24,9 @@ RUN apk upgrade --no-cache
 USER 101
 # Where nginx forwards /api. Templates in /etc/nginx/templates are filled from env vars at startup.
 ENV API_UPSTREAM=http://backend:8080
+# Makes the image's entrypoint export NGINX_LOCAL_RESOLVERS (the DNS servers from /etc/resolv.conf,
+# Docker's embedded DNS in compose) for the template.
+ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
 COPY --from=nginx-config default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=nginx-config security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=build /app/dist /usr/share/nginx/html
