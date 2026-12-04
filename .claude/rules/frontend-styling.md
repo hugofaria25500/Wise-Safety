@@ -71,7 +71,7 @@ Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructiv
 ## Motion
 - Short and purposeful: `transition-colors` / `duration-150`–`200`. No animation longer than 300ms in UI.
 - Respect `prefers-reduced-motion` (`motion-safe:` / `motion-reduce:`).
-- **Public site exception** (marketing pages only): `animate-reveal` (scroll-driven fade-up of each home section, CSS only), slower `duration-500`–`1000` `ease-out` transitions, `animate-marquee` (client names) and the testimonials carousel (`useCarousel`). Each one stops with reduced motion, and anything that moves for more than 5 s has a pause button (WCAG 2.2.2).
+- **Public site exception** (marketing pages only): `animate-reveal` (scroll-driven fade-up of each home section below the hero, CSS only), slower `duration-500`–`1000` `ease-out` transitions, `animate-marquee` (client names) and the testimonials carousel (`useCarousel`). Each one stops with reduced motion, and anything that moves for more than 5 s has a pause button (WCAG 2.2.2).
 
 ## Dark mode
 - Class strategy (`.dark` on `<html>`), stored in the Zustand theme store, default follows the system.

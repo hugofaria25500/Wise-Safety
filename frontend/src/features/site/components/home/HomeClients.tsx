@@ -25,64 +25,66 @@ export function HomeClients() {
   const [isPaused, setIsPaused] = useState(false);
 
   return (
-    <section id="clients" className="animate-reveal py-24 md:py-32">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-4 md:px-6 lg:px-8">
-        <div>
-          <SiteEyebrow>{t('home.clients.eyebrow')}</SiteEyebrow>
-          <h2 className="mt-6 font-serif text-3xl font-normal tracking-tight text-balance md:text-4xl">
-            {t('home.clients.title')}
-          </h2>
-        </div>
-        <Button
-          variant="outline"
-          size="icon-lg"
-          className="rounded-full motion-reduce:hidden"
-          aria-label={isPaused ? t('home.clients.play') : t('home.clients.pause')}
-          onClick={() => {
-            setIsPaused((paused) => !paused);
-          }}
-        >
-          {isPaused ? <PlayIcon aria-hidden /> : <PauseIcon aria-hidden />}
-        </Button>
-      </div>
-
-      {/* Reduced motion: every name, still. */}
-      <ul className="mx-auto mt-12 hidden max-w-7xl flex-wrap justify-center gap-x-12 gap-y-6 px-4 motion-reduce:flex">
-        {REFERENCE_CLIENTS.map((client, index) => (
-          <li key={client} className={clientClass(index)}>
-            {client}
-          </li>
-        ))}
-      </ul>
-
-      <div className="group mt-12 space-y-6 overflow-hidden motion-reduce:hidden">
-        {ROWS.map((row, rowIndex) => (
-          <div
-            key={rowIndex}
-            className={cn(
-              'flex w-max',
-              rowIndex === 0 ? 'animate-marquee' : 'animate-marquee-reverse',
-              'group-hover:motion-paused',
-              isPaused && 'motion-paused',
-            )}
-          >
-            {[0, 1].map((copy) => (
-              <ul key={copy} className="flex shrink-0" aria-hidden={copy === 1 || undefined}>
-                {row.map((client) => (
-                  <li
-                    key={client}
-                    className={cn(
-                      'flex h-20 items-center px-10',
-                      clientClass(REFERENCE_CLIENTS.indexOf(client)),
-                    )}
-                  >
-                    {client}
-                  </li>
-                ))}
-              </ul>
-            ))}
+    <section id="clients" className="py-24 md:py-32">
+      <div className="animate-reveal">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-4 md:px-6 lg:px-8">
+          <div>
+            <SiteEyebrow>{t('home.clients.eyebrow')}</SiteEyebrow>
+            <h2 className="mt-6 font-serif text-3xl font-normal tracking-tight text-balance md:text-4xl">
+              {t('home.clients.title')}
+            </h2>
           </div>
-        ))}
+          <Button
+            variant="outline"
+            size="icon-lg"
+            className="rounded-full motion-reduce:hidden"
+            aria-label={isPaused ? t('home.clients.play') : t('home.clients.pause')}
+            onClick={() => {
+              setIsPaused((paused) => !paused);
+            }}
+          >
+            {isPaused ? <PlayIcon aria-hidden /> : <PauseIcon aria-hidden />}
+          </Button>
+        </div>
+
+        {/* Reduced motion: every name, still. */}
+        <ul className="mx-auto mt-12 hidden max-w-7xl flex-wrap justify-center gap-x-12 gap-y-6 px-4 motion-reduce:flex">
+          {REFERENCE_CLIENTS.map((client, index) => (
+            <li key={client} className={clientClass(index)}>
+              {client}
+            </li>
+          ))}
+        </ul>
+
+        <div className="group mt-12 space-y-6 overflow-hidden motion-reduce:hidden">
+          {ROWS.map((row, rowIndex) => (
+            <div
+              key={rowIndex}
+              className={cn(
+                'flex w-max',
+                rowIndex === 0 ? 'animate-marquee' : 'animate-marquee-reverse',
+                'group-hover:motion-paused',
+                isPaused && 'motion-paused',
+              )}
+            >
+              {[0, 1].map((copy) => (
+                <ul key={copy} className="flex shrink-0" aria-hidden={copy === 1 || undefined}>
+                  {row.map((client) => (
+                    <li
+                      key={client}
+                      className={cn(
+                        'flex h-20 items-center px-10',
+                        clientClass(REFERENCE_CLIENTS.indexOf(client)),
+                      )}
+                    >
+                      {client}
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

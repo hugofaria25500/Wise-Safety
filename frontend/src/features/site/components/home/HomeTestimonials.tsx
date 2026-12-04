@@ -119,7 +119,7 @@ export function HomeTestimonials() {
                   >
                     <span
                       className={cn(
-                        'block h-2 rounded-full transition-all duration-300',
+                        'block h-2 rounded-full transition-all duration-500 ease-out',
                         slide === carousel.index ? 'w-6 bg-primary' : 'w-2 bg-primary/25',
                       )}
                     />
