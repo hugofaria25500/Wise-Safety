@@ -1,21 +1,17 @@
 import { http, HttpResponse } from 'msw';
 import type { LoginRequest, RegisterRequest } from '@/api/generated/model';
-import { DEMO_USER, TEST_TOKEN, db, nextId } from './db';
+import { DEMO_ADMIN, DEMO_USER, TEST_ADMIN_TOKEN, TEST_TOKEN, db, nextId } from './db';
+import { organizationHandlers } from './organization-handlers';
+import { problem } from './problem';
 
 /**
  * A fake backend with the same rules and error codes as the real one, so tests exercise
  * real flows (validation conflicts, stale versions, session expiry...).
  */
 
-function problem(status: number, code: string, extra: Record<string, unknown> = {}) {
-  return HttpResponse.json(
-    { status, code, title: code, detail: code, correlationId: 'test-correlation', ...extra },
-    { status, headers: { 'Content-Type': 'application/problem+json' } },
-  );
-}
-
 function authResponse(user = DEMO_USER) {
-  return { accessToken: TEST_TOKEN, tokenType: 'Bearer', expiresIn: 900, user };
+  const accessToken = user.role === 'ADMIN' ? TEST_ADMIN_TOKEN : TEST_TOKEN;
+  return { accessToken, tokenType: 'Bearer', expiresIn: 900, user };
 }
 
 function isAuthenticated(request: Request): boolean {
@@ -62,7 +58,12 @@ export const handlers = [
   }),
 
   http.get('*/api/v1/users/me', ({ request }) => {
+    if (request.headers.get('Authorization') === `Bearer ${TEST_ADMIN_TOKEN}`) {
+      return HttpResponse.json(DEMO_ADMIN);
+    }
     if (!isAuthenticated(request)) return problem(401, 'auth.unauthorized');
     return HttpResponse.json(DEMO_USER);
   }),
+
+  ...organizationHandlers,
 ];

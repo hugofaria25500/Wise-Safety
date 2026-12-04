@@ -4,7 +4,8 @@
   "loading": "Loading…",
   "nav": {
     "main": "Main navigation",
-    "academy": "My courses"
+    "academy": "My courses",
+    "admin": "Administration"
   },
   "actions": {
     "save": "Save",

@@ -1,0 +1,49 @@
+{
+  "list": {
+    "title": "Organizations",
+    "description": "Companies and universities whose people take the Academy courses.",
+    "create": "New organization",
+    "loading": "Loading organizations",
+    "emptyTitle": "No organizations yet",
+    "emptyDescription": "Create the first organization to start inviting its people.",
+    "noResultsTitle": "No organizations found",
+    "noResultsDescription": "Try another search or type.",
+    "clearFilters": "Clear filters"
+  },
+  "filters": {
+    "search": "Search organizations",
+    "searchPlaceholder": "Search by name…",
+    "type": "Type",
+    "allTypes": "All types"
+  },
+  "type": {
+    "COMPANY": "Company",
+    "UNIVERSITY": "University",
+    "OTHER": "Other"
+  },
+  "table": {
+    "name": "Name",
+    "type": "Type",
+    "createdAt": "Created",
+    "actions": "Actions",
+    "edit": "Edit {{name}}",
+    "delete": "Delete {{name}}"
+  },
+  "form": {
+    "createTitle": "New organization",
+    "editTitle": "Edit organization",
+    "description": "Only WiseSafety staff see organizations.",
+    "name": "Name",
+    "type": "Type"
+  },
+  "delete": {
+    "title": "Delete \"{{name}}\"?",
+    "description": "This can't be undone. Organizations that still have users can't be deleted.",
+    "confirm": "Delete"
+  },
+  "toast": {
+    "created": "Organization created.",
+    "updated": "Organization saved.",
+    "deleted": "Organization deleted."
+  }
+}

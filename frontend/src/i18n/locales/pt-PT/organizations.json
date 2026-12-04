@@ -1,0 +1,49 @@
+{
+  "list": {
+    "title": "Organizações",
+    "description": "Empresas e universidades cujas pessoas frequentam os cursos da Academia.",
+    "create": "Nova organização",
+    "loading": "A carregar organizações",
+    "emptyTitle": "Ainda não há organizações",
+    "emptyDescription": "Crie a primeira organização para começar a convidar as suas pessoas.",
+    "noResultsTitle": "Nenhuma organização encontrada",
+    "noResultsDescription": "Experimente outra pesquisa ou outro tipo.",
+    "clearFilters": "Limpar filtros"
+  },
+  "filters": {
+    "search": "Pesquisar organizações",
+    "searchPlaceholder": "Pesquisar por nome…",
+    "type": "Tipo",
+    "allTypes": "Todos os tipos"
+  },
+  "type": {
+    "COMPANY": "Empresa",
+    "UNIVERSITY": "Universidade",
+    "OTHER": "Outra"
+  },
+  "table": {
+    "name": "Nome",
+    "type": "Tipo",
+    "createdAt": "Criada em",
+    "actions": "Ações",
+    "edit": "Editar {{name}}",
+    "delete": "Apagar {{name}}"
+  },
+  "form": {
+    "createTitle": "Nova organização",
+    "editTitle": "Editar organização",
+    "description": "Só a equipa WiseSafety vê as organizações.",
+    "name": "Nome",
+    "type": "Tipo"
+  },
+  "delete": {
+    "title": "Apagar \"{{name}}\"?",
+    "description": "Esta ação não pode ser desfeita. Organizações que ainda têm utilizadores não podem ser apagadas.",
+    "confirm": "Apagar"
+  },
+  "toast": {
+    "created": "Organização criada.",
+    "updated": "Organização guardada.",
+    "deleted": "Organização apagada."
+  }
+}

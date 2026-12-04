@@ -4,7 +4,8 @@
   "loading": "A carregar…",
   "nav": {
     "main": "Navegação principal",
-    "academy": "As minhas formações"
+    "academy": "As minhas formações",
+    "admin": "Administração"
   },
   "actions": {
     "save": "Guardar",

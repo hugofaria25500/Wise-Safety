@@ -1,7 +1,11 @@
 {
   "unknown": "Algo correu mal. Tenta novamente.",
-  "network": { "unavailable": "Não foi possível contactar o servidor. Verifica a ligação." },
-  "server": { "error": "O servidor teve um problema. Tenta mais tarde." },
+  "network": {
+    "unavailable": "Não foi possível contactar o servidor. Verifica a ligação."
+  },
+  "server": {
+    "error": "O servidor teve um problema. Tenta mais tarde."
+  },
   "request": {
     "failed": "O pedido falhou. Tenta novamente.",
     "invalid": "O pedido é inválido.",
@@ -12,7 +16,9 @@
     "conflict": "Isto entra em conflito com dados existentes.",
     "stale": "Outra pessoa alterou isto entretanto. Foi carregada a versão mais recente."
   },
-  "validation": { "failed": "Alguns campos são inválidos." },
+  "validation": {
+    "failed": "Alguns campos são inválidos."
+  },
   "auth": {
     "unauthorized": "A tua sessão expirou. Inicia sessão novamente.",
     "forbidden": "Não tens permissão para fazer isto.",
@@ -33,5 +39,22 @@
       "tooLong": "O nome é demasiado longo."
     }
   },
-  "user": { "emailAlreadyUsed": "Já existe uma conta com este email." }
+  "user": {
+    "emailAlreadyUsed": "Já existe uma conta com este email."
+  },
+  "organization": {
+    "notFound": "Esta organização já não existe.",
+    "nameAlreadyExists": "Já existe uma organização com este nome.",
+    "hasUsers": "Esta organização ainda tem utilizadores. Mova-os ou remova-os primeiro.",
+    "name": {
+      "required": "Indique o nome.",
+      "tooLong": "O nome é demasiado longo."
+    },
+    "type": {
+      "required": "Escolha um tipo."
+    },
+    "version": {
+      "required": "Falta a versão. Recarregue a página."
+    }
+  }
 }
