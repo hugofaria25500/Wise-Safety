@@ -22,9 +22,10 @@ Use the `/new-adr` skill or copy [_template.md](_template.md).
 | [0003](0003-frontend-api-contract-and-tooling.md) | Frontend API contract, client generation and tooling versions | Accepted |
 | [0004](0004-containers-ci-and-git-hooks.md) | Containers, CI, git hooks and E2E | Accepted (partly superseded by 0005) |
 | [0005](0005-simplify-boilerplate-tooling.md) | Simplify the boilerplate tooling | Accepted |
-| [0006](0006-video-storage-and-delivery.md) | Video storage and delivery (Cloudflare R2 + HLS) | Accepted |
+| [0006](0006-video-storage-and-delivery.md) | Video storage and delivery (Cloudflare R2 + HLS) | Accepted (local emulator amended by 0012) |
 | [0007](0007-transactional-email.md) | Transactional email (Brevo SMTP + outbox) | Accepted |
 | [0008](0008-public-website-seo-rendering.md) | Rendering the public website for search engines | Accepted |
 | [0009](0009-hosting-dns-and-free-tier-infrastructure.md) | Hosting, DNS and free-tier infrastructure | Accepted |
 | [0010](0010-rich-text-editor-for-publications.md) | Rich text editor for publications (Tiptap) | Accepted |
 | [0011](0011-project-initialized.md) | Project initialized from the boilerplate | Accepted |
+| [0012](0012-rustfs-as-local-s3-store.md) | RustFS as the local S3 store | Accepted |

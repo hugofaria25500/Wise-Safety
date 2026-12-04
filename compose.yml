@@ -20,6 +20,31 @@ services:
       timeout: 5s
       retries: 10
 
+  storage:
+    # S3-compatible store standing in for Cloudflare R2 (ADR 0012). Console: http://localhost:9001
+    image: rustfs/rustfs:1.0.7 # keep in sync with TestcontainersConfiguration
+    environment:
+      RUSTFS_ACCESS_KEY: wisesafety # DEV ONLY — same default as application-dev.yml
+      RUSTFS_SECRET_KEY: wisesafety-dev-secret # DEV ONLY
+      RUSTFS_CONSOLE_ENABLE: "true"
+    ports:
+      - "${STORAGE_PORT:-9000}:9000" # S3 API: the browser uploads here with presigned URLs
+      - "${STORAGE_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - storage-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:9000/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mail:
+    # Catches every email sent in dev. Inbox: http://localhost:8025
+    image: axllent/mailpit:v1.34
+    ports:
+      - "${MAIL_UI_PORT:-8025}:8025"
+      - "${MAIL_SMTP_PORT:-1025}:1025" # so a locally run backend can send too
+
   backend:
     build:
       context: ./backend
@@ -30,11 +55,20 @@ services:
       DB_USERNAME: wisesafety
       DB_PASSWORD: wisesafety
       COOKIE_SECURE: "false" # plain http locally
+      MAIL_HOST: mail
+      MAIL_PORT: "1025"
+      STORAGE_ENDPOINT: http://storage:9000
+      # Presigned URLs are opened by the browser, which can't resolve "storage".
+      STORAGE_PUBLIC_ENDPOINT: http://localhost:${STORAGE_PORT:-9000}
     ports:
       - "${BACKEND_PORT:-8080}:8080" # so `pnpm dev` and Swagger UI can reach it
     depends_on:
       db:
         condition: service_healthy
+      storage:
+        condition: service_healthy
+      mail:
+        condition: service_started
     healthcheck:
       test:
         [
@@ -67,3 +101,4 @@ services:
 
 volumes:
   db-data:
+  storage-data:
