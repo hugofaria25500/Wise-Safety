@@ -30,7 +30,7 @@ export function HomeServices() {
   const { t } = useTranslation('site');
 
   return (
-    <section id="services" className="bg-muted">
+    <section id="services" className="bg-linear-to-b from-background via-muted to-background">
       <div className="mx-auto max-w-7xl animate-reveal px-4 py-24 md:px-6 md:py-32 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
