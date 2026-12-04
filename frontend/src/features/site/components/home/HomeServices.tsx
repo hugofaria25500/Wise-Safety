@@ -48,10 +48,20 @@ export function HomeServices() {
           </p>
         </div>
 
-        <ul className="mt-14 grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map(({ key, Icon }) => (
-            <li key={key} className="bg-card p-8">
-              <Icon className="size-6 text-highlight" aria-hidden />
+            <li
+              key={key}
+              className="group relative animate-reveal overflow-hidden rounded-lg border bg-card p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-highlight/40 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
+              {/* The logo gradient slides in along the top edge on hover. */}
+              <span
+                className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-logo-green to-logo-blue transition-transform duration-300 group-hover:scale-x-100 motion-reduce:transition-none"
+                aria-hidden
+              />
+              <span className="flex size-12 items-center justify-center rounded-lg bg-highlight/10 text-highlight transition-colors duration-300 group-hover:bg-highlight group-hover:text-background">
+                <Icon className="size-6" aria-hidden />
+              </span>
               <h3 className="mt-6 font-serif text-xl tracking-tight">
                 {t(`home.services.${key}.title`)}
               </h3>

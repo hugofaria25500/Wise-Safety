@@ -137,13 +137,13 @@
     "testimonials": {
       "eyebrow": "Testimonials",
       "title": "The trust of those who work with us",
-      "featured": {
-        "quote": "The Centro Cultural de Belém has relied on WiseSafety’s support and professionalism from day one. Professionalism and support, today, mean Trust, Time and Effectiveness.",
-        "name": "T. Bouças",
-        "role": "Security Coordination",
-        "company": "Centro Cultural de Belém"
-      },
       "items": [
+        {
+          "quote": "The Centro Cultural de Belém has relied on WiseSafety’s support and professionalism from day one. Professionalism and support, today, mean Trust, Time and Effectiveness.",
+          "name": "T. Bouças",
+          "role": "Security Coordination",
+          "company": "Centro Cultural de Belém"
+        },
         {
           "quote": "…professionalism, technical knowledge and constant availability…",
           "name": "J. Paradela",
@@ -180,11 +180,21 @@
           "role": "Shopping Centre Director",
           "company": "Dolce Vita"
         }
-      ]
+      ],
+      "carousel": "carousel",
+      "slide": "testimonial",
+      "position": "{{current}} of {{total}}",
+      "previous": "Previous testimonial",
+      "next": "Next testimonial",
+      "pause": "Pause testimonials",
+      "play": "Play testimonials",
+      "goTo": "Show testimonial {{number}}"
     },
     "clients": {
       "eyebrow": "Reference clients",
-      "title": "Organisations that trust us"
+      "title": "Organisations that trust us",
+      "pause": "Pause the client animation",
+      "play": "Play the client animation"
     },
     "news": {
       "eyebrow": "News",

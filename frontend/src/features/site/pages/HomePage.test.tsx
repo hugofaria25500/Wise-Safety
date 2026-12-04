@@ -120,21 +120,43 @@ describe('HomePage', () => {
     ).toBeInTheDocument();
   });
 
-  it('shows the testimonials with who said them, and the reference clients', async () => {
+  it('shows one testimonial at a time and lets the visitor move between them', async () => {
+    const { user } = renderApp('/pt');
+    await screen.findByRole('heading', { level: 1 });
+    const carousel = screen.getByRole('region', { name: 'A confiança de quem trabalha connosco' });
+
+    expect(within(carousel).getByText(/desde a primeira hora/)).toBeInTheDocument();
+    expect(
+      within(carousel).getByText('Coordenação de Segurança · Centro Cultural de Belém'),
+    ).toBeInTheDocument();
+    expect(within(carousel).getByRole('group', { name: '1 de 7' })).toBeInTheDocument();
+
+    await user.click(within(carousel).getByRole('button', { name: 'Testemunho seguinte' }));
+    expect(within(carousel).getByText(/disponibilidade permanente/)).toBeInTheDocument();
+
+    await user.click(within(carousel).getByRole('button', { name: 'Ver testemunho 7' }));
+    expect(within(carousel).getByText(/Dolce Vita/)).toBeInTheDocument();
+    expect(within(carousel).getByRole('button', { name: 'Ver testemunho 7' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+  });
+
+  it('hides the repeated marquee copy of the reference clients from screen readers', async () => {
     renderApp('/pt');
     await screen.findByRole('heading', { level: 1 });
 
-    expect(screen.getByText(/desde a primeira hora/)).toBeInTheDocument();
-    expect(screen.getAllByRole('figure').filter((f) => f.querySelector('blockquote'))).toHaveLength(
-      7,
-    );
-    expect(
-      screen.getByText('Coordenação de Segurança · Centro Cultural de Belém'),
-    ).toBeInTheDocument();
     const clients = screen
       .getByRole('heading', { level: 2, name: 'Organizações que confiam em nós' })
       .closest('section')!;
-    expect(within(clients).getByText('Altice Arena')).toBeInTheDocument();
+    // Three copies in the DOM: the still list, the moving list and its repeat (CSS shows either
+    // the still list or the moving one, depending on reduced motion).
+    const copies = within(clients).getAllByText('Altice Arena');
+    expect(copies).toHaveLength(3);
+    expect(copies.filter((copy) => copy.closest('[aria-hidden="true"]'))).toHaveLength(1);
+    expect(
+      within(clients).getByRole('button', { name: 'Pausar animação dos clientes' }),
+    ).toBeInTheDocument();
   });
 
   it('shows the news highlights, linked from the menu', async () => {

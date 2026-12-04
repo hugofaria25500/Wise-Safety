@@ -137,13 +137,13 @@
     "testimonials": {
       "eyebrow": "Testemunhos",
       "title": "A confiança de quem trabalha connosco",
-      "featured": {
-        "quote": "O Centro Cultural de Belém conta com o apoio e profissionalismo da WiseSafety, desde a primeira hora. Profissionalismo e apoio, hoje, significa Confiança, Tempo e Eficácia.",
-        "name": "T. Bouças",
-        "role": "Coordenação de Segurança",
-        "company": "Centro Cultural de Belém"
-      },
       "items": [
+        {
+          "quote": "O Centro Cultural de Belém conta com o apoio e profissionalismo da WiseSafety, desde a primeira hora. Profissionalismo e apoio, hoje, significa Confiança, Tempo e Eficácia.",
+          "name": "T. Bouças",
+          "role": "Coordenação de Segurança",
+          "company": "Centro Cultural de Belém"
+        },
         {
           "quote": "…profissionalismo, conhecimento técnico e disponibilidade permanente…",
           "name": "J. Paradela",
@@ -180,11 +180,21 @@
           "role": "Director do Centro Comercial",
           "company": "Dolce Vita"
         }
-      ]
+      ],
+      "carousel": "carrossel",
+      "slide": "testemunho",
+      "position": "{{current}} de {{total}}",
+      "previous": "Testemunho anterior",
+      "next": "Testemunho seguinte",
+      "pause": "Pausar testemunhos",
+      "play": "Retomar testemunhos",
+      "goTo": "Ver testemunho {{number}}"
     },
     "clients": {
       "eyebrow": "Clientes de referência",
-      "title": "Organizações que confiam em nós"
+      "title": "Organizações que confiam em nós",
+      "pause": "Pausar animação dos clientes",
+      "play": "Retomar animação dos clientes"
     },
     "news": {
       "eyebrow": "Notícias",
