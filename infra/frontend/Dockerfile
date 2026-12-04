@@ -29,5 +29,5 @@ ENV API_UPSTREAM=http://backend:8080
 ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
 COPY --from=nginx-config default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=nginx-config security-headers.conf /etc/nginx/snippets/security-headers.conf
-COPY --from=build /app/dist /usr/share/nginx/html
+COPY --from=build /app/build/client /usr/share/nginx/html
 EXPOSE 8080

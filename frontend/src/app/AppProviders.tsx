@@ -1,15 +1,13 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import { useEffect } from 'react';
-import { RouterProvider } from 'react-router';
+import { type ReactNode, useEffect } from 'react';
 import { refreshSession } from '@/api/http-client';
 import { Toaster } from '@/components/ui/sonner';
 import { useApplyTheme } from '@/hooks/useApplyTheme';
 import { useAuthStore } from '@/stores/auth-store';
 import { queryClient } from './query-client';
-import { router } from './router';
 
-/** Root component: global providers + session restore on page load. */
-export function App() {
+/** Global providers + session restore on page load. Wraps every route (see src/root.tsx). */
+export function AppProviders({ children }: { children: ReactNode }) {
   useApplyTheme();
 
   useEffect(() => {
@@ -22,7 +20,7 @@ export function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
+      {children}
       <Toaster richColors closeButton />
     </QueryClientProvider>
   );

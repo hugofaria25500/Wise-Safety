@@ -12,7 +12,7 @@ Rules: [frontend-react](../.claude/rules/frontend-react.md) · [styling & design
 | Tests                                                                      | `pnpm test` (watch mode: `pnpm test:watch`)    |
 | Coverage (80% gate on logic)                                               | `pnpm coverage`                                |
 | Lint / types / format                                                      | `pnpm lint` · `pnpm typecheck` · `pnpm format` |
-| Production build                                                           | `pnpm build` → `dist/`                         |
+| Production build                                                           | `pnpm build` → `build/client/`                 |
 | E2E tests (stack running: `docker compose up -d --build --wait`)           | `pnpm e2e` (first time: `pnpm e2e:install`)    |
 | Regenerate the API client                                                  | `pnpm api:generate`                            |
 
@@ -24,8 +24,10 @@ In development the browser only talks to Vite; Vite forwards `/api` to the backe
 
 ```
 src/
-├── main.tsx              entry point
-├── app/                  shell: App (providers), router, layouts, route guards
+├── root.tsx              HTML document + global providers (React Router framework mode)
+├── routes.ts             all routes, assembled from each feature
+├── entry.server.tsx      build-time HTML render (CSP nonce, ADR 0014)
+├── app/                  shell: providers, layouts, route guards
 ├── api/
 │   ├── generated/        ← orval output from docs/api/openapi.json. NEVER edit
 │   ├── http-client.ts    every request: token, refresh on 401, errors → ApiError
@@ -35,7 +37,8 @@ src/
 │   └── *.tsx             shared app components (PageHeader, EmptyState, TextField, ...)
 ├── features/
 │   ├── auth/             login, register, logout
-│   └── projects/         ← REFERENCE FEATURE — copy this shape
+│   ├── academy/          the trainee's courses
+│   └── organizations/    ← REFERENCE FEATURE — copy this shape
 ├── hooks/                shared hooks (useErrorMessage, useDebouncedValue, useApplyTheme)
 ├── i18n/                 i18next setup + locales/{pt-PT,en}/<namespace>.json
 ├── lib/                  pure helpers (cn, format, safe-redirect, form-errors)

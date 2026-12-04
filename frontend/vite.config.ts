@@ -1,15 +1,19 @@
 import path from 'node:path';
+import { reactRouter } from '@react-router/dev/vite';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  // Vitest renders components directly, so it uses the plain React plugin instead of the router's.
+  plugins: [tailwindcss(), process.env.VITEST ? react() : reactRouter()],
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, 'src') },
   },
   build: {
+    // Never inline fonts as data: URIs: the CSP only allows fonts from our own origin.
+    assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),
     rolldownOptions: {
       output: {
         // Libraries in separate long-lived chunks: the browser keeps them cached between deploys.

@@ -99,3 +99,6 @@ export function RegisterPage() {
     </Card>
   );
 }
+
+// Route module: the router loads the default export (see src/routes.ts).
+export default RegisterPage;

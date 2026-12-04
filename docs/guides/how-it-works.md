@@ -280,12 +280,13 @@ This is the chain that keeps frontend and backend in sync:
 | **pnpm** | Installs packages | Faster than npm and stricter: a package can only import what it declares |
 
 ### The SPA model
-The app is a **Single Page Application**: the browser downloads it once, then only data (JSON) travels. nginx serves the same `index.html` for any URL, and React Router decides what to show.
+The app is a **Single Page Application**: the browser downloads it once, then only data (JSON) travels. React Router runs in **framework mode** without a server (`ssr: false`): the build writes static HTML files, nginx serves them, and React Router takes over in the browser. Public pages will be prerendered to full HTML for search engines ([ADR 0008](../adr/0008-public-website-seo-rendering.md)). The few inline scripts in that HTML run thanks to a per-request CSP nonce ([ADR 0014](../adr/0014-csp-nonce-for-framework-mode.md)).
 
 ### Folder structure
 ```
 src/
-├── app/          shell: router, layouts, route guards (RequireAuth, GuestOnly)
+├── root.tsx      HTML document + providers;  routes.ts: all routes
+├── app/          shell: layouts, route guards (RequireAuth, GuestOnly, RequireRole)
 ├── api/          http-client + generated code
 ├── components/   shared UI (ui/ = shadcn primitives)
 ├── features/

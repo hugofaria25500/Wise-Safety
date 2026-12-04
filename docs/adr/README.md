@@ -30,3 +30,4 @@ Use the `/new-adr` skill or copy [_template.md](_template.md).
 | [0011](0011-project-initialized.md) | Project initialized from the boilerplate | Accepted |
 | [0012](0012-rustfs-as-local-s3-store.md) | RustFS as the local S3 store | Accepted |
 | [0013](0013-email-templates-with-thymeleaf.md) | Email templates with Thymeleaf | Accepted |
+| [0014](0014-csp-nonce-for-framework-mode.md) | A per-request CSP nonce for the router's inline scripts | Accepted |

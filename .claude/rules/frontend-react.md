@@ -8,8 +8,10 @@ paths:
 ## Folder structure
 ```
 frontend/src/
-├── main.tsx                 # entry point
-├── app/                     # app shell: providers, router, layouts, RequireAuth/GuestOnly guards
+├── root.tsx                 # HTML document, global providers, root error boundary (route module)
+├── routes.ts                # ALL routes, assembled from each feature's routes.ts
+├── entry.server.tsx         # build-time HTML render (adds the CSP nonce)
+├── app/                     # app shell: providers, layouts, guards; app/routes/ = layout route modules
 ├── api/
 │   ├── generated/           # ← orval output from docs/api/openapi.json. NEVER edit by hand
 │   ├── http-client.ts       # every request: auth header, single-flight refresh on 401, correlation-id
@@ -23,8 +25,8 @@ frontend/src/
 │       ├── hooks/           # wrap generated hooks: params, cache invalidation, toasts; URL filters
 │       ├── pages/           # route components (OrganizationListPage.tsx)
 │       ├── schemas.ts       # Zod schemas for forms
-│       ├── routes.tsx       # feature routes
-│       └── index.ts         # public API of the feature
+│       ├── routes.ts        # feature routes (route config, no React imports)
+│       └── index.ts         # public API of the feature (only if other features need something)
 ├── hooks/                   # shared hooks
 ├── i18n/                    # i18next setup + locales/<lang>/<namespace>.json
 ├── lib/                     # pure utils (cn, formatters)
@@ -76,8 +78,10 @@ frontend/src/
 - Show field errors under the field; disable the submit button while submitting; show server errors (409, 422) on the form.
 
 ## Routing
-- React Router (data router, `createBrowserRouter`). Each feature exports its routes; `app/router.tsx` assembles them.
-- Pages are lazy-loaded (`lazy()`). Protected routes are wrapped by `RequireAuth`; admin routes live under `/admin` behind `RequireRole requiredRole="ADMIN"` + `AdminLayout`.
+- React Router **framework mode** with `ssr: false` (ADR 0008): static files for nginx, public pages prerendered. Config in `react-router.config.ts`.
+- Each feature declares its routes in `routes.ts` with `route('path', 'features/x/pages/XPage.tsx')` (paths from `src/`); `src/routes.ts` assembles them. Import those files directly there: the build reads them in Node.
+- A page file is a **route module**: it keeps its named export and adds `export default XPage;` at the end. Layouts that need a guard get a small module in `app/routes/`.
+- Every route module is code-split automatically. Protected routes are wrapped by `RequireAuth`; admin routes live under `/admin` behind `RequireRole requiredRole="ADMIN"` + `AdminLayout`.
 
 ## Performance
 - Don't optimize prematurely: `useMemo`/`useCallback` only for measurable issues or referential stability for deps.
@@ -85,6 +89,6 @@ frontend/src/
 
 ## Tests
 See `testing.md`. Tests next to the file (`OrganizationListPage.test.tsx`).
-- `renderApp('/admin/organizacoes')` renders the real app (routes, guards); `renderWithProviders(<X />)` renders one component; `signIn()` starts logged in as a trainee, `signInAsAdmin()` as an admin.
+- `renderApp('/admin/organizacoes')` renders the real app (the routes from `src/routes.ts`, guards, layouts); `renderWithProviders(<X />)` renders one component; `signIn()` starts logged in as a trainee, `signInAsAdmin()` as an admin.
 - The fake API lives in `src/test/msw/` (`handlers.ts` + one `<feature>-handlers.ts` per feature, in-memory `db.ts`, `problem()` for errors). When the backend gains an endpoint or rule, add it there with the same error codes.
 - Tests run in English (`en`).

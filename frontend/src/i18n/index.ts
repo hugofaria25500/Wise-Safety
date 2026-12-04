@@ -23,9 +23,10 @@ void i18n
     interpolation: { escapeValue: false }, // React already escapes
   });
 
-// Keep <html lang> in sync for screen readers and browser features.
+// Keep <html lang> in sync for screen readers and browser features. Skipped when the HTML is
+// rendered in Node (build and dev server), where there is no document.
 i18n.on('languageChanged', (language) => {
-  document.documentElement.lang = language;
+  if (typeof document !== 'undefined') document.documentElement.lang = language;
 });
 
 export default i18n;

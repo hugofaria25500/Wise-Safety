@@ -48,6 +48,10 @@ server {
     # so a new deploy is picked up immediately.
     location / {
         add_header Cache-Control "no-cache";
+        # The HTML carries a placeholder nonce on its inline scripts; give each response a fresh
+        # random one that matches the CSP header (ADR 0014).
+        sub_filter_once off;
+        sub_filter CSP_NONCE_PLACEHOLDER $request_id;
         include /etc/nginx/snippets/security-headers.conf;
         try_files $uri $uri/ /index.html;
     }
