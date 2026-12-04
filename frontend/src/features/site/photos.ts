@@ -12,7 +12,6 @@ export const SITE_PHOTOS = {
     narrow: { widths: [640, 1024], width: 1024, height: 1365 },
   },
   events: { widths: [640, 1024, 1600], width: 1600, height: 1067 },
-  buildings: { widths: [640, 1024, 1600], width: 1600, height: 1067 },
   principles: { widths: [640, 1024, 1600], width: 1600, height: 900 },
   academy: { widths: [640, 1024, 1600], width: 1600, height: 900 },
   sintra: { widths: [640, 1024, 1600], width: 1600, height: 2000 },

@@ -3,9 +3,10 @@
     "label": "Navegação do site",
     "about": "Quem somos",
     "services": "Serviços",
-    "experience": "Experiência",
-    "academy": "Academia",
+    "commitment": "Compromisso",
+    "clients": "Clientes",
     "contact": "Contactos",
+    "academy": "Academia",
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu",
     "home": "WiseSafety, página inicial"
@@ -18,7 +19,6 @@
   "photos": {
     "hero": "Público num concerto em recinto coberto, com o palco iluminado ao fundo",
     "events": "Multidão num estádio durante um grande evento",
-    "buildings": "Fachada de um edifício contemporâneo",
     "principles": "Três profissionais reunidos à volta de uma mesa",
     "academy": "Formador a apresentar a um grupo numa sala de formação",
     "sintra": "Palácio da Pena, em Sintra"
@@ -35,21 +35,22 @@
     },
     "about": {
       "eyebrow": "Quem somos",
-      "title": "Trabalhamos para que cada pessoa regresse a casa em segurança",
+      "title": "Inovação em segurança para edifícios, instalações e eventos",
       "paragraphs": [
-        "A WiseSafety nasceu da experiência no terreno, em grandes eventos e em edifícios com elevada ocupação. Trabalhamos lado a lado com quem organiza, gere e licencia, para que a segurança seja pensada desde o primeiro momento.",
-        "Acreditamos numa segurança discreta e bem preparada: planeada com antecedência, articulada com as autoridades e que se nota sobretudo pela tranquilidade que transmite."
+        "A WiseSafety tem como foco a inovação em Safety e Security de edifícios, instalações e recintos de eventos. A nossa equipa reúne mais de 20 anos de experiência em projetos de segurança nacionais e internacionais.",
+        "Garantimos serviços de engenharia de segurança com os mais elevados níveis de conhecimento técnico e o escrupuloso cumprimento de todos os requisitos legais em vigor.",
+        "Estamos orientados para os resultados, através da partilha de experiências entre clientes, da elevada competência técnica das nossas equipas e da inovação permanente em todos os trabalhos."
       ]
     },
     "facts": {
       "label": "A WiseSafety em números",
-      "since": {
-        "value": "2014",
-        "label": "Ano de fundação"
-      },
       "experience": {
         "value": "20+",
         "label": "Anos de experiência da equipa"
+      },
+      "software": {
+        "value": "2007",
+        "label": "Ano desde o qual desenvolvemos software de segurança"
       },
       "countries": {
         "value": "3",
@@ -57,57 +58,158 @@
       }
     },
     "services": {
-      "eyebrow": "O que fazemos",
-      "title": "Duas áreas, o mesmo rigor",
-      "lead": "Do planeamento ao acompanhamento no terreno, estamos presentes em cada fase do projeto.",
-      "events": {
-        "title": "Eventos",
-        "description": "Festivais, concertos, competições desportivas e grandes celebrações, preparados para que o público viva o momento em segurança.",
-        "items": [
-          "Planos de segurança e emergência",
-          "Gestão de multidões",
-          "Apoio ao licenciamento",
-          "Articulação com as autoridades e a proteção civil"
-        ]
+      "eyebrow": "Serviços",
+      "title": "Do planeamento à implementação, sempre com o máximo rigor",
+      "lead": "A nossa equipa técnica está presente em todas as fases: da avaliação da situação existente à definição do modelo de gestão da segurança e das metodologias de execução, até à implementação de todas as ações necessárias.",
+      "internalPlans": {
+        "title": "Planos de Segurança Internos",
+        "description": "Elaboração e implementação de planos que cumprem os requisitos legais de segurança contra incêndio, com medidas corretivas e compensatórias para as não conformidades graves."
       },
-      "buildings": {
-        "title": "Edifícios",
-        "description": "Segurança contra incêndio ao longo de toda a vida do edifício, da conceção à utilização diária.",
-        "items": [
-          "Projetos de segurança contra incêndio",
-          "Medidas de autoproteção",
-          "Auditorias e preparação para inspeções",
-          "Formação e simulacros"
-        ]
+      "selfProtection": {
+        "title": "Manutenção das Medidas de Autoproteção",
+        "description": "Avaliação do modelo de gestão da segurança e ações periódicas de manutenção e atualização, de acordo com os requisitos legais."
       },
-      "cta": "Falar sobre um projeto"
+      "fireProjects": {
+        "title": "Projetos de Segurança contra Incêndio",
+        "description": "Projetos para edifícios novos ou existentes, de qualquer categoria de risco, com medidas corretivas e compensatórias quando necessário."
+      },
+      "eventPlans": {
+        "title": "Planos de Segurança de Eventos",
+        "description": "Planeamento e formação das equipas de segurança, da montagem à desmontagem, gestão de multidões e articulação entre o promotor e as entidades oficiais."
+      },
+      "audits": {
+        "title": "Inspeções e Auditorias de SCIE",
+        "description": "Verificação técnica de todos os espaços, com relatório de não conformidades e propostas de medidas corretivas, segundo a lei e as boas práticas do setor."
+      },
+      "training": {
+        "title": "Divulgação, Comunicação e Treino",
+        "description": "Informação, comunicação e treino adaptados a cada função, com documentos operacionais (Pocket Guides), brochuras e equipamentos de apoio."
+      },
+      "anpcInspection": {
+        "title": "Inspeção Regular da ANEPC",
+        "description": "Preparação e acompanhamento da inspeção, com uma aplicação para organizar toda a documentação e acompanhar as medidas corretivas."
+      },
+      "safetyRecords": {
+        "title": "Registos de Segurança",
+        "description": "Uma aplicação para criar, consultar e monitorizar os registos de segurança, sempre prontos para inspeção. Inclui Facility Management e app móvel."
+      },
+      "civilProtection": {
+        "title": "Planos de Proteção Civil",
+        "description": "Planos municipais, externos e para riscos especiais, planos prévios de intervenção e cartografia de risco em SIG."
+      },
+      "cta": "Pedir uma proposta"
     },
-    "principles": {
-      "eyebrow": "Como trabalhamos",
-      "title": "Os valores que orientam cada projeto",
-      "rigor": {
-        "title": "Rigor",
-        "text": "Cada decisão é fundamentada, documentada e revista. Nada fica entregue ao acaso."
+    "commitment": {
+      "eyebrow": "O nosso compromisso",
+      "title": "Questionar diariamente as ações implementadas",
+      "development": {
+        "title": "Estratégias de desenvolvimento",
+        "text": "Promovemos serviços de engenharia de segurança com os mais elevados níveis de conhecimento, desenvolvendo o capital intelectual das organizações e procurando sempre as melhores soluções e boas práticas."
       },
-      "responsibility": {
-        "title": "Responsabilidade",
-        "text": "A vida e o bem-estar das pessoas vêm antes de qualquer outra consideração."
+      "drive": {
+        "title": "O que nos move",
+        "text": "Ser líderes na inovação em Safety e Security em edifícios, instalações e eventos, com profissionais de enorme experiência nacional e internacional e parceiros de grande capacidade técnica."
       },
-      "proximity": {
-        "title": "Proximidade",
-        "text": "Estamos ao lado dos nossos clientes e das autoridades, com diálogo aberto e respostas claras."
-      }
+      "team": {
+        "title": "A responsabilidade da equipa técnica",
+        "text": "A nossa equipa consolida a identidade da WiseSafety através da afirmação dos seus valores e da sua experiência técnica."
+      },
+      "valuesLabel": "Os nossos valores",
+      "values": [
+        "Orientação para os resultados",
+        "Criação de valor",
+        "Partilha de conhecimento",
+        "Competência técnica",
+        "Inovação permanente"
+      ]
     },
     "experience": {
       "eyebrow": "Experiência",
       "title": "Presentes onde a responsabilidade é maior",
-      "lead": "Acompanhámos alguns dos maiores eventos realizados na Península Ibérica, onde cada decisão conta e não há lugar a improvisos.",
+      "lead": "Integrámos as equipas de alguns dos maiores eventos realizados em Portugal, onde cada decisão conta.",
       "items": [
-        "Grandes festivais de música",
-        "Digressões internacionais em estádios",
-        "Grandes eventos desportivos e religiosos",
-        "Recintos e edifícios com elevada ocupação"
+        {
+          "name": "Festival Eurovisão da Canção",
+          "detail": "Lisboa 2018 · 4 eventos distintos"
+        },
+        {
+          "name": "Web Summit",
+          "detail": "60 000 participantes em 4 dias"
+        },
+        {
+          "name": "NOS Alive",
+          "detail": "Festival de música, Lisboa"
+        },
+        {
+          "name": "Diamond Jubilee",
+          "detail": "Lisboa 2018"
+        }
       ]
+    },
+    "prosafe": {
+      "eyebrow": "Software",
+      "title": "ProSafe",
+      "lead": "Uma aplicação criada pela WiseSafety e por uma equipa técnica que, desde 2007, desenvolve aplicações informáticas na área da segurança.",
+      "features": [
+        "Preparação da Inspeção Regular da ANEPC",
+        "Registos de Segurança sempre auditáveis",
+        "Gestão de Facility Management",
+        "Disponível em app para dispositivos móveis"
+      ],
+      "cta": "Conhecer o ProSafe",
+      "newTab": "(abre num novo separador)"
+    },
+    "testimonials": {
+      "eyebrow": "Testemunhos",
+      "title": "A confiança de quem trabalha connosco",
+      "featured": {
+        "quote": "O Centro Cultural de Belém conta com o apoio e profissionalismo da WiseSafety, desde a primeira hora. Profissionalismo e apoio, hoje, significa Confiança, Tempo e Eficácia.",
+        "name": "T. Bouças",
+        "role": "Coordenação de Segurança",
+        "company": "Centro Cultural de Belém"
+      },
+      "items": [
+        {
+          "quote": "…profissionalismo, conhecimento técnico e disponibilidade permanente…",
+          "name": "J. Paradela",
+          "role": "Operations & Security Director",
+          "company": "Freeport, Via Outlets"
+        },
+        {
+          "quote": "…a equipa da WiseSafety tem um papel extremamente relevante no edifício Atrium Saldanha…",
+          "name": "V. Oliveira",
+          "role": "Direção Comercial",
+          "company": "Atrium Saldanha"
+        },
+        {
+          "quote": "…desde o início da sua atividade, que a WiseSafety é um dos parceiros da Vodafone Portugal…",
+          "name": "L. Ameixa",
+          "role": "Infrastructures Engineer, Hard Facilities Maintenance",
+          "company": "Vodafone Portugal"
+        },
+        {
+          "quote": "…elevados níveis de profissionalismo, rigor e dedicação…",
+          "name": "V. Esteves",
+          "role": "Security Area",
+          "company": "ATLANTICO Europa"
+        },
+        {
+          "quote": "…a WiseSafety realizou uma transformação na forma como abordávamos as obrigações legais ao nível de Medidas de Autoproteção…",
+          "name": "D. Salgueiro",
+          "role": "Workplace & Facilities Manager",
+          "company": "NOS Comunicações"
+        },
+        {
+          "quote": "…resposta proactiva, profissional e inovadora para as nossas preocupações e necessidades de safety do dia-a-dia…",
+          "name": "R. Xavier",
+          "role": "Director do Centro Comercial",
+          "company": "Dolce Vita"
+        }
+      ]
+    },
+    "clients": {
+      "eyebrow": "Clientes de referência",
+      "title": "Organizações que confiam em nós"
     },
     "academy": {
       "eyebrow": "WiseSafety Academy",
@@ -117,8 +219,9 @@
     },
     "contact": {
       "eyebrow": "Contactos",
-      "title": "Vamos conversar sobre o seu projeto",
-      "lead": "Conte-nos o que precisa. Teremos todo o gosto em responder com uma proposta clara e ajustada.",
+      "title": "Fale connosco",
+      "lead": "Estamos prontos para dar resposta aos grandes desafios e às suas preocupações no âmbito da segurança. Peça-nos uma proposta, sem compromisso.",
+      "presence": "Portugal · Espanha · Angola",
       "email": "Enviar email",
       "call": "Ligar {{phone}}",
       "photoCaption": "Sintra, onde estamos sediados"

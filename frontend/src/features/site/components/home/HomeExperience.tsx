@@ -2,15 +2,12 @@ import { useTranslation } from 'react-i18next';
 import { SiteEyebrow } from '../SiteEyebrow';
 import { SitePhoto } from '../SitePhoto';
 
-/** Generic wording until WiseSafety approves naming clients (public-website spec §10). */
+/** Landmark events the company worked on, from its news on the current site. */
 export function HomeExperience() {
   const { t } = useTranslation('site');
 
   return (
-    <section
-      id="experience"
-      className="relative isolate overflow-hidden bg-inverse text-inverse-foreground"
-    >
+    <section className="relative isolate overflow-hidden bg-inverse text-inverse-foreground">
       <SitePhoto
         photo="events"
         sizes="100vw"
@@ -30,11 +27,9 @@ export function HomeExperience() {
         </div>
         <ul className="grid content-center gap-x-10 sm:grid-cols-2">
           {t('home.experience.items', { returnObjects: true }).map((item) => (
-            <li
-              key={item}
-              className="border-t border-inverse-foreground/20 py-5 font-serif text-xl"
-            >
-              {item}
+            <li key={item.name} className="border-t border-inverse-foreground/20 py-5">
+              <p className="font-serif text-xl">{item.name}</p>
+              <p className="mt-1 text-sm text-inverse-muted-foreground">{item.detail}</p>
             </li>
           ))}
         </ul>
