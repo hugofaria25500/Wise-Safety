@@ -4,8 +4,8 @@ import org.springframework.http.HttpStatus;
 
 /**
  * Base class for expected, business-level errors. Each carries an HTTP status and a stable,
- * machine-readable {@code code} (e.g. {@code project.notFound}) that the frontend maps to a
- * translated message. Throw a subclass from services; {@link GlobalExceptionHandler} does the rest.
+ * machine-readable {@code code} (e.g. {@code user.notFound}) that the frontend maps to a translated
+ * message. Throw a subclass from services; {@link GlobalExceptionHandler} does the rest.
  */
 public abstract class ApiException extends RuntimeException {
 

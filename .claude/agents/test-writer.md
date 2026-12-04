@@ -8,7 +8,7 @@ model: sonnet
 You write tests that catch real regressions.
 
 ## Before writing
-- Read `.claude/rules/testing.md` and look at existing tests of the reference feature (`project`) to match style, builders and helpers.
+- Read `.claude/rules/testing.md` and look at existing tests of the closest existing feature (today `user` + `auth`; `organization` becomes the reference once it exists) to match style, builders and helpers.
 
 ## How
 - Backend unit: JUnit 5 + Mockito + AssertJ, no Spring context. Integration: `*IT.java` with Testcontainers PostgreSQL + MockMvc, covering 401/403/404/validation/success.

@@ -1,6 +1,6 @@
 import { Navigate, createBrowserRouter, type RouteObject } from 'react-router';
+import { academyRoutes } from '@/features/academy';
 import { authRoutes } from '@/features/auth';
-import { projectRoutes } from '@/features/projects';
 import { GuestOnly } from './GuestOnly';
 import { NotFoundPage } from './NotFoundPage';
 import { RequireAuth } from './RequireAuth';
@@ -27,7 +27,7 @@ export const routes: RouteObject[] = [
             <AppLayout />
           </RequireAuth>
         ),
-        children: [{ index: true, element: <Navigate to="/projects" replace /> }, ...projectRoutes],
+        children: [{ index: true, element: <Navigate to="/academia" replace /> }, ...academyRoutes],
       },
       { path: '*', element: <NotFoundPage /> },
     ],

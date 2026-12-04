@@ -10,7 +10,7 @@ import java.lang.annotation.Target;
  *
  * <pre>{@code
  * @GetMapping
- * PageResponse<ProjectResponse> list(@CurrentUserId UUID userId) { ... }
+ * UserResponse me(@CurrentUserId UUID userId) { ... }
  * }</pre>
  */
 @Target(ElementType.PARAMETER)

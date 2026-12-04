@@ -50,7 +50,7 @@ WiseSafety staff publish news, case studies and events on the public site from t
 |---|---|---|
 | GET | /api/v1/publications?type=&lang=&tag=&upcoming=&page= | Public, published only |
 | GET | /api/v1/publications/{lang}/{slug} | Public. 301 info for old slugs, 404 otherwise |
-| CRUD | /api/v1/admin/publications | ADMIN, optimistic locking (`version`) as in the reference feature |
+| CRUD | /api/v1/admin/publications | ADMIN, optimistic locking (`version`, 409 `resource.stale`) |
 | POST | /api/v1/admin/publications/{id}/publish · /archive | ADMIN |
 | POST | /api/v1/admin/media | ADMIN, multipart image upload → returns the public URL |
 

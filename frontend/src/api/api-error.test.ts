@@ -13,8 +13,8 @@ describe('ApiError', () => {
   });
 
   it('builds the i18n key from the code', () => {
-    expect(errorMessageKey(new ApiError({ status: 404, code: 'project.notFound' }))).toBe(
-      'errors:project.notFound',
+    expect(errorMessageKey(new ApiError({ status: 404, code: 'user.emailAlreadyUsed' }))).toBe(
+      'errors:user.emailAlreadyUsed',
     );
     expect(errorMessageKey(new Error('boom'))).toBe('errors:unknown');
   });

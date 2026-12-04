@@ -23,7 +23,7 @@ With Claude: `/new-feature <description>` runs this whole flow and stops at step
 4. **Frontend** — Zod schema → hooks → components → pages → routes → translations, plus tests.
 5. **E2E** — only if it is a critical user journey.
 
-Always copy the shape of the reference feature `project`. It shows every layer done the right way.
+Copy the shape of the closest existing feature (today `user` + `auth`; `organization` becomes the reference once it exists). The target structure per layer is in `.claude/rules/`.
 
 ## Fixing a bug
 

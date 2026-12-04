@@ -1,0 +1,10 @@
+{
+  "myCourses": {
+    "title": "As minhas formações",
+    "description": "A tua formação na WiseSafety Academy.",
+    "empty": {
+      "title": "Ainda não tens formações",
+      "description": "Quando a WiseSafety te inscrever numa formação, ela aparece aqui."
+    }
+  }
+}

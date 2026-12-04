@@ -27,7 +27,11 @@ public class OpenApiConfig {
   @Bean
   OpenAPI openApi() {
     return new OpenAPI()
-        .info(new Info().title("App API").version("v1").description("REST API of the app."))
+        .info(
+            new Info()
+                .title("WiseSafety API")
+                .version("v1")
+                .description("REST API of the WiseSafety website and Academy."))
         .components(
             new Components()
                 .addSecuritySchemes(

@@ -4,7 +4,7 @@ Apply to all code in this repository.
 
 ## Principles
 - **Simple first.** Write the simplest code that solves today's requirement. No speculative abstractions, no "might need it later".
-- **Consistency beats preference.** Before writing something new, find the closest existing example (the `project` reference feature) and follow it.
+- **Consistency beats preference.** Before writing something new, find the closest existing example (the closest existing feature (today `user` + `auth`; `organization` becomes the reference once it exists)) and follow it.
 - **Small units.** Functions do one thing. A function over ~40 lines or a file over ~300 lines is a signal to split.
 - **Fail loudly at the edges, trust the inside.** Validate input at boundaries (HTTP, forms, external APIs). Inside the app, don't re-validate the same thing.
 - **No dead code.** No commented-out code, no unused exports, no `TODO` without an issue/ticket reference.

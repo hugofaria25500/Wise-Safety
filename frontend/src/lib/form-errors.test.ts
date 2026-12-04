@@ -9,14 +9,14 @@ describe('applyServerErrors', () => {
     const error = new ApiError({
       status: 400,
       code: 'validation.failed',
-      errors: [{ field: 'name', code: 'project.name.required' }],
+      errors: [{ field: 'email', code: 'auth.email.required' }],
     });
 
     applyServerErrors<Values>(error, setError);
 
-    expect(setError).toHaveBeenCalledWith('name', {
+    expect(setError).toHaveBeenCalledWith('email', {
       type: 'server',
-      message: 'project.name.required',
+      message: 'auth.email.required',
     });
   });
 

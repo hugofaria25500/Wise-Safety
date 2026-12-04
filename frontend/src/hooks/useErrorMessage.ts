@@ -4,7 +4,7 @@ import type { ParseKeys } from 'i18next';
 import { isApiError } from '@/api/api-error';
 
 /**
- * Returns a function that turns an error code ("project.notFound") or an ApiError into a
+ * Returns a function that turns an error code ("user.emailAlreadyUsed") or an ApiError into a
  * translated message. Unknown codes fall back to a generic message.
  */
 export function useErrorMessage(): (codeOrError: unknown) => string {

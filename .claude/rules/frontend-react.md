@@ -18,7 +18,7 @@ frontend/src/
 │   ├── ui/                  # shadcn/ui primitives (Button, Input, Dialog...)
 │   └── <shared>.tsx         # shared app components (PageHeader, EmptyState...)
 ├── features/
-│   └── projects/            # ← reference feature: copy this shape
+│   └── projects/            # ← example: the shape every feature follows
 │       ├── components/      # feature-only components
 │       ├── hooks/           # wrap generated hooks: params, cache invalidation, toasts
 │       ├── pages/           # route components (ProjectListPage.tsx)

@@ -15,7 +15,7 @@ const badgeVariants = cva(
         outline: 'border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground',
         ghost: 'hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50',
         link: 'text-primary underline-offset-4 hover:underline',
-        // Project additions: status colors from the design tokens.
+        // Additions to shadcn: status colors from the design tokens.
         success: 'bg-success/15 text-success dark:bg-success/20',
         warning: 'bg-warning/20 text-foreground',
       },

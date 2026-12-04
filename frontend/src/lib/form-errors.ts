@@ -4,7 +4,7 @@ import { isApiError } from '@/api/api-error';
 /**
  * Shows server-side errors on the form:
  * - 400 validation errors → on the matching field;
- * - known business codes (e.g. "project.nameAlreadyExists") → on the field given in `codeToField`;
+ * - known business codes (e.g. "user.emailAlreadyUsed") → on the field given in `codeToField`;
  * - anything else → on the form root (`errors.root.server`).
  * Messages are error codes; the field components translate them.
  */

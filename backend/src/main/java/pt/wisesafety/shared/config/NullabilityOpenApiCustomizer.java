@@ -65,8 +65,8 @@ class NullabilityOpenApiCustomizer implements OpenApiCustomizer {
   }
 
   /**
-   * Generic types are named by concatenation, e.g. PageResponse<ProjectResponse> →
-   * PageResponseProjectResponse.
+   * Generic types are named by concatenation, e.g. PageResponse<UserResponse> →
+   * PageResponseUserResponse.
    */
   private @Nullable Class<?> resolve(String schemaName) {
     Class<?> exact = recordsBySchemaName.get(schemaName);

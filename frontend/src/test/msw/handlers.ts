@@ -1,12 +1,6 @@
 import { http, HttpResponse } from 'msw';
-import type {
-  CreateProjectRequest,
-  LoginRequest,
-  ProjectResponse,
-  RegisterRequest,
-  UpdateProjectRequest,
-} from '@/api/generated/model';
-import { DEMO_USER, TEST_TOKEN, buildProject, db, nextId } from './db';
+import type { LoginRequest, RegisterRequest } from '@/api/generated/model';
+import { DEMO_USER, TEST_TOKEN, db, nextId } from './db';
 
 /**
  * A fake backend with the same rules and error codes as the real one, so tests exercise
@@ -26,10 +20,6 @@ function authResponse(user = DEMO_USER) {
 
 function isAuthenticated(request: Request): boolean {
   return request.headers.get('Authorization') === `Bearer ${TEST_TOKEN}`;
-}
-
-function findProject(id: string | readonly string[] | undefined): ProjectResponse | undefined {
-  return db.state.projects.find((project) => project.id === id);
 }
 
 export const handlers = [
@@ -74,70 +64,5 @@ export const handlers = [
   http.get('*/api/v1/users/me', ({ request }) => {
     if (!isAuthenticated(request)) return problem(401, 'auth.unauthorized');
     return HttpResponse.json(DEMO_USER);
-  }),
-
-  // ---- projects ----
-  http.get('*/api/v1/projects', ({ request }) => {
-    if (!isAuthenticated(request)) return problem(401, 'auth.unauthorized');
-    const url = new URL(request.url);
-    const q = (url.searchParams.get('q') ?? '').toLowerCase();
-    const status = url.searchParams.get('status');
-    const page = Number(url.searchParams.get('page') ?? 0);
-    const size = Number(url.searchParams.get('size') ?? 20);
-
-    const matching = db.state.projects
-      .filter((project) => project.name.toLowerCase().includes(q))
-      .filter((project) => !status || project.status === status)
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-
-    return HttpResponse.json({
-      content: matching.slice(page * size, page * size + size),
-      page,
-      size,
-      totalElements: matching.length,
-      totalPages: Math.ceil(matching.length / size),
-    });
-  }),
-
-  http.post('*/api/v1/projects', async ({ request }) => {
-    if (!isAuthenticated(request)) return problem(401, 'auth.unauthorized');
-    const body = (await request.json()) as CreateProjectRequest;
-    if (db.state.projects.some((p) => p.name.toLowerCase() === body.name.toLowerCase())) {
-      return problem(409, 'project.nameAlreadyExists');
-    }
-    const project = buildProject({ name: body.name, description: body.description ?? null });
-    db.state.projects.push(project);
-    return HttpResponse.json(project, { status: 201 });
-  }),
-
-  http.put('*/api/v1/projects/:id', async ({ request, params }) => {
-    if (!isAuthenticated(request)) return problem(401, 'auth.unauthorized');
-    const project = findProject(params.id);
-    if (!project) return problem(404, 'project.notFound');
-    const body = (await request.json()) as UpdateProjectRequest;
-    if (body.version !== project.version) return problem(409, 'resource.stale');
-    if (project.status === 'ARCHIVED') return problem(422, 'project.archived');
-    Object.assign(project, {
-      name: body.name,
-      description: body.description ?? null,
-      version: project.version + 1,
-    });
-    return HttpResponse.json(project);
-  }),
-
-  http.post('*/api/v1/projects/:id/archive', ({ request, params }) => {
-    if (!isAuthenticated(request)) return problem(401, 'auth.unauthorized');
-    const project = findProject(params.id);
-    if (!project) return problem(404, 'project.notFound');
-    project.status = 'ARCHIVED';
-    return HttpResponse.json(project);
-  }),
-
-  http.delete('*/api/v1/projects/:id', ({ request, params }) => {
-    if (!isAuthenticated(request)) return problem(401, 'auth.unauthorized');
-    const index = db.state.projects.findIndex((project) => project.id === params.id);
-    if (index === -1) return problem(404, 'project.notFound');
-    db.state.projects.splice(index, 1);
-    return new HttpResponse(null, { status: 204 });
   }),
 ];

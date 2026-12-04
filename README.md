@@ -33,7 +33,7 @@ Built for **AI-assisted development** with [Claude Code](https://docs.claude.com
 - **AI guardrails, not just prompts.**
   - Project rules, specialised agents and step-by-step skills cover features, bugs, migrations and ADRs.
   - Hooks block dangerous actions (editing committed migrations, reading secrets, force pushes).
-- **A reference feature to copy.** `project` shows every layer done right, from the migration to the UI, with tests and translations.
+- **Patterns to copy.** Every layer follows the shapes in `.claude/rules/`; new features mirror the closest existing one.
 - **Documented decisions.** Every technical choice has an [Architecture Decision Record](docs/adr/README.md), and the [guided tour](docs/guides/how-it-works.md) explains the reasoning behind each one.
 
 ## Tech stack
@@ -134,8 +134,8 @@ Jobs only run when their area changed. `main` only accepts pull requests whose c
 ## Project structure
 
 ```
-├── backend/            Spring Boot API, organised by feature (auth, user, project, shared)
-├── frontend/           React SPA, organised by feature (features/auth, features/projects)
+├── backend/            Spring Boot API, organised by feature (auth, user, shared, …)
+├── frontend/           React SPA, organised by feature (features/auth, features/academy, …)
 │   └── e2e/            Playwright end-to-end tests
 ├── infra/              Dockerfiles and nginx configuration
 ├── docs/
