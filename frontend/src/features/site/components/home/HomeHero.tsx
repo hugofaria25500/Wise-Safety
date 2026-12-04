@@ -36,10 +36,8 @@ export function HomeHero() {
           </Button>
         </div>
 
-        <dl
-          aria-label={t('home.facts.label')}
-          className="mt-20 grid gap-8 border-t border-inverse-muted-foreground/20 pt-10 sm:grid-cols-3"
-        >
+        <h2 className="sr-only">{t('home.facts.label')}</h2>
+        <dl className="mt-20 grid gap-8 border-t border-inverse-muted-foreground/20 pt-10 sm:grid-cols-3">
           {FACTS.map((fact) => (
             <div key={fact} className="flex flex-col-reverse gap-1">
               <dt className="text-sm text-inverse-muted-foreground">

@@ -53,7 +53,7 @@ Why these choices: [ADR 0004](../adr/0004-containers-ci-and-git-hooks.md) and [A
 ## Production
 The two images (`infra/backend`, `infra/frontend`) are production-ready; how to run them depends on where you deploy. What they need:
 - Backend: `SPRING_PROFILES_ACTIVE=prod` and every variable in [.env.example](../../.env.example) with real values. Actuator listens on internal port 8081 (`/actuator/health/readiness`).
-- Frontend: `API_UPSTREAM` = the backend URL (default `http://backend:8080`). Build argument `VITE_SITE_URL` = the public origin used in canonical URLs and link previews (e.g. `https://wisesafety.pt`; default `http://localhost:3000`).
+- Frontend: `API_UPSTREAM` = the backend URL (default `http://backend:8080`). Build argument `VITE_SITE_URL` = the public origin used in canonical URLs and link previews (e.g. `https://wisesafety.pt`; default `http://localhost:3000`). **Set it for production images**: the build prints a warning when it is missing.
 - An HTTPS proxy or load balancer in front of the frontend; it handles TLS and HSTS.
 
 ## Troubleshooting

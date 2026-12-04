@@ -38,7 +38,8 @@ describe('pageMeta', () => {
 
   it('describes the link preview for social networks', () => {
     expect(meta).toContainEqual({ property: 'og:title', content: 'Services | WiseSafety' });
-    expect(meta).toContainEqual({ property: 'og:locale', content: 'en' });
+    expect(meta).toContainEqual({ property: 'og:locale', content: 'en_GB' });
+    expect(meta).toContainEqual({ property: 'og:locale:alternate', content: 'pt_PT' });
     expect(meta).toContainEqual({
       property: 'og:image',
       content: 'http://localhost:3000/brand/og-image.png',

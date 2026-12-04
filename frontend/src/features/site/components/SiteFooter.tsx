@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Wordmark } from '@/components/Wordmark';
 import { COMPANY, phoneHref } from '../company';
-import { InstagramIcon, LinkedInIcon } from './SocialIcons';
+import { InstagramIcon } from './InstagramIcon';
+import { LinkedInIcon } from './LinkedInIcon';
 
 const SOCIAL_LINKS = [
   { name: 'LinkedIn', href: COMPANY.social.linkedin, Icon: LinkedInIcon },
@@ -89,7 +90,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-inverse-muted-foreground/20">
         <p className="mx-auto max-w-7xl px-4 py-6 text-xs md:px-6 lg:px-8">
-          {t('footer.rights', { year: new Date().getFullYear() })}
+          {t('footer.rights', { year: __BUILD_YEAR__ })}
         </p>
       </div>
     </footer>

@@ -24,6 +24,7 @@ frontend/src/
 │       ├── components/      # feature-only components (table, filters, form/delete dialogs)
 │       ├── hooks/           # wrap generated hooks: params, cache invalidation, toasts; URL filters
 │       ├── pages/           # route components (OrganizationListPage.tsx)
+│       ├── layouts/         # layout route modules of the feature, if any (site/layouts/SiteLayout.tsx)
 │       ├── schemas.ts       # Zod schemas for forms
 │       ├── routes.ts        # feature routes (route config, no React imports)
 │       └── index.ts         # public API of the feature (only if other features need something)

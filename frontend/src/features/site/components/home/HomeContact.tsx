@@ -25,7 +25,7 @@ export function HomeContact() {
           <Button asChild size="xl" variant="outline">
             <a href={phoneHref(mainPhone)}>
               <PhoneIcon aria-hidden />
-              {`${t('home.contact.call')} ${mainPhone}`}
+              {t('home.contact.call', { phone: mainPhone })}
             </a>
           </Button>
         </div>

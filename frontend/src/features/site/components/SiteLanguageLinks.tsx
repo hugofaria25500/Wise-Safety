@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import i18n from '@/i18n';
 import { Link, useLocation } from 'react-router';
 import { cn } from '@/lib/utils';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
@@ -10,14 +11,18 @@ type SiteLanguageLinksProps = { className?: string };
 export function SiteLanguageLinks({ className }: SiteLanguageLinksProps) {
   const { t } = useTranslation('site');
   const current = useSiteLanguage();
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
 
   return (
     <nav aria-label={t('language.label')} className={cn('flex items-center', className)}>
       {(Object.keys(SITE_LANGUAGES) as SiteLanguage[]).map((language) => (
         <Link
           key={language}
-          to={switchLanguagePath(pathname, language) + hash}
+          to={switchLanguagePath(pathname, language)}
+          onClick={() => {
+            // Choosing a language here is a real preference: the Academy follows it too.
+            void i18n.changeLanguage(SITE_LANGUAGES[language]);
+          }}
           lang={SITE_LANGUAGES[language]}
           hrefLang={SITE_LANGUAGES[language]}
           aria-current={language === current ? 'true' : undefined}

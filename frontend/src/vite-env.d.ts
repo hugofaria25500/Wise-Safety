@@ -9,6 +9,9 @@ interface ImportMetaEnv {
   readonly VITE_SITE_URL?: string;
 }
 
+/** Year of the build (vite.config.ts `define`). */
+declare const __BUILD_YEAR__: number;
+
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }

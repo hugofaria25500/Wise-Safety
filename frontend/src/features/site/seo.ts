@@ -1,6 +1,6 @@
 import type { MetaDescriptor } from 'react-router';
 import { COMPANY } from './company';
-import { SITE_LANGUAGES, type SiteLanguage } from './site-language';
+import { OG_LOCALES, SITE_LANGUAGES, type SiteLanguage } from './site-language';
 
 /**
  * Absolute origin of the public site, for canonical URLs, hreflang and social previews.
@@ -47,7 +47,10 @@ export function pageMeta({ language, path, title, description }: PageMetaInput):
     { property: 'og:description', content: description },
     { property: 'og:url', content: url(language) },
     { property: 'og:image', content: OG_IMAGE },
-    { property: 'og:locale', content: SITE_LANGUAGES[language].replace('-', '_') },
+    { property: 'og:locale', content: OG_LOCALES[language] },
+    ...(Object.keys(OG_LOCALES) as SiteLanguage[])
+      .filter((other) => other !== language)
+      .map((other) => ({ property: 'og:locale:alternate', content: OG_LOCALES[other] })),
     { name: 'twitter:card', content: 'summary_large_image' },
   ];
 }

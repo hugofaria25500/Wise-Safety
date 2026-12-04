@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react';
+import i18n from '@/i18n';
 import { server } from '@/test/msw/server';
 import { renderApp } from '@/test/render';
 import { meta } from './HomePage';
@@ -109,5 +110,24 @@ describe('public routes', () => {
     renderApp('/fr');
 
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+  });
+});
+
+describe('language preference', () => {
+  it('reading a page in another language keeps the saved language', async () => {
+    renderApp('/pt');
+    await screen.findByRole('heading', { level: 1, name: /Planeamos a segurança/ });
+
+    expect(i18n.language).toBe('en');
+  });
+
+  it('picking a language with the PT/EN links saves it', async () => {
+    const { user } = renderApp('/en');
+    await screen.findByRole('heading', { level: 1 });
+
+    const languages = screen.getAllByRole('navigation', { name: 'Language' })[0]!;
+    await user.click(within(languages).getByRole('link', { name: 'Português' }));
+
+    expect(i18n.language).toBe('pt-PT');
   });
 });

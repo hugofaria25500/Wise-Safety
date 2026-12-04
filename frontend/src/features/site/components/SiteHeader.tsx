@@ -62,8 +62,8 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 md:ml-0">
-          <SiteLanguageLinks className="hidden sm:flex" />
-          <Button asChild size="sm" className="hidden sm:inline-flex">
+          <SiteLanguageLinks className="hidden md:flex" />
+          <Button asChild size="sm" className="hidden md:inline-flex">
             <Link to="/academia">{t('nav.academy')}</Link>
           </Button>
           <Button

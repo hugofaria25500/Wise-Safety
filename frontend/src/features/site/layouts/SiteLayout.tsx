@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 import { Outlet, useParams } from 'react-router';
 import { NotFoundPage } from '@/components/NotFoundPage';
@@ -17,15 +17,11 @@ export default function SiteLayout() {
 /**
  * The page language comes from the URL, not from the visitor's saved preference. Pages render
  * with their own i18n instance so the HTML written at build time and the first render in the
- * browser use the same language. The app-wide language then follows, so the Academy opens in
- * the language the visitor was reading.
+ * browser use the same language. The visitor's saved language (used by the Academy) changes only
+ * when they pick one with the PT/EN links.
  */
 function SiteShell({ language }: { language: SiteLanguage }) {
   const pageI18n = useMemo(() => i18n.cloneInstance({ lng: SITE_LANGUAGES[language] }), [language]);
-
-  useEffect(() => {
-    void i18n.changeLanguage(SITE_LANGUAGES[language]);
-  }, [language]);
 
   return (
     <I18nextProvider i18n={pageI18n}>

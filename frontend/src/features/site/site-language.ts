@@ -5,6 +5,9 @@ export const SITE_LANGUAGES = { pt: 'pt-PT', en: 'en' } as const satisfies Recor
 
 export type SiteLanguage = keyof typeof SITE_LANGUAGES;
 
+/** Open Graph locales (language_TERRITORY). English is British: the company is in Europe. */
+export const OG_LOCALES: Record<SiteLanguage, string> = { pt: 'pt_PT', en: 'en_GB' };
+
 export const DEFAULT_SITE_LANGUAGE: SiteLanguage = 'pt';
 
 export function isSiteLanguage(value: string | undefined): value is SiteLanguage {

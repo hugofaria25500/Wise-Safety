@@ -54,7 +54,7 @@ server {
 
     # The Spanish version was dropped: its old URLs go to the English pages.
     location ~ ^/es(/.*)?$ {
-        return 301 /en$1;
+        return 301 /en$1$is_args$args;
     }
 
     # SPA: unknown paths render index.html and the router takes over. Never cache index.html,

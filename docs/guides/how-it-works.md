@@ -211,7 +211,7 @@ Any JavaScript on the page can read `localStorage`. If an attacker manages to in
 - `Path=/api/v1/auth` → it's only sent to the auth endpoints, nowhere else.
 - `Secure` (in production) → only over HTTPS.
 
-On page load, `App` calls `refreshSession()`: the browser sends the cookie automatically, the backend answers with a fresh access token. You stay logged in, and the token never touched storage JavaScript can read.
+When a page behind login (or the login page) opens, the route guard calls `refreshSession()` (`useRestoreSession`); public pages never do: the browser sends the cookie automatically, the backend answers with a fresh access token. You stay logged in, and the token never touched storage JavaScript can read.
 
 ### Rotation and reuse detection
 Every refresh **replaces** the refresh token with a new one, and the old one dies. The tokens of one login form a *family*.

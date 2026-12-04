@@ -26,9 +26,18 @@
     },
     "facts": {
       "label": "A WiseSafety em números",
-      "since": { "value": "2014", "label": "Ano de fundação" },
-      "experience": { "value": "20+", "label": "Anos de experiência da equipa" },
-      "countries": { "value": "3", "label": "Países: Portugal, Espanha e Angola" }
+      "since": {
+        "value": "2014",
+        "label": "Ano de fundação"
+      },
+      "experience": {
+        "value": "20+",
+        "label": "Anos de experiência da equipa"
+      },
+      "countries": {
+        "value": "3",
+        "label": "Países: Portugal, Espanha e Angola"
+      }
     },
     "services": {
       "title": "Duas áreas, o mesmo rigor",
@@ -75,7 +84,7 @@
       "title": "Vamos falar sobre o seu projeto?",
       "lead": "Conte-nos o que precisa. Respondemos com uma proposta clara e à medida.",
       "email": "Enviar email",
-      "call": "Ligar"
+      "call": "Ligar {{phone}}"
     }
   },
   "footer": {

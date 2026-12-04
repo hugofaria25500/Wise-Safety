@@ -44,9 +44,9 @@ test('old and root URLs redirect to the right language', async ({ request }) => 
   expect(root.status()).toBe(302);
   expect(root.headers().location).toBe('/pt');
 
-  const spanish = await request.get('/es/servicios', { maxRedirects: 0 });
+  const spanish = await request.get('/es/servicios?utm_source=x', { maxRedirects: 0 });
   expect(spanish.status()).toBe(301);
-  expect(spanish.headers().location).toBe('/en/servicios');
+  expect(spanish.headers().location).toBe('/en/servicios?utm_source=x');
 });
 
 test('robots.txt keeps the private areas out of search engines', async ({ request }) => {

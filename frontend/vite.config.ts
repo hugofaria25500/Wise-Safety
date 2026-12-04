@@ -4,9 +4,18 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
+// Production images must know their public address for canonical URLs and link previews.
+if (process.env.NODE_ENV === 'production' && !process.env.VITE_SITE_URL) {
+  console.warn(
+    '[wise-safety] VITE_SITE_URL is not set: canonical and preview URLs will use http://localhost:3000.',
+  );
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   // Vitest renders components directly, so it uses the plain React plugin instead of the router's.
+  // The footer's copyright year, fixed at build time so prerendered HTML and hydration agree.
+  define: { __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()) },
   plugins: [tailwindcss(), process.env.VITEST ? react() : reactRouter()],
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, 'src') },

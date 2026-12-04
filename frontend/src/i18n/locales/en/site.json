@@ -26,9 +26,18 @@
     },
     "facts": {
       "label": "WiseSafety in numbers",
-      "since": { "value": "2014", "label": "Year founded" },
-      "experience": { "value": "20+", "label": "Years of team experience" },
-      "countries": { "value": "3", "label": "Countries: Portugal, Spain and Angola" }
+      "since": {
+        "value": "2014",
+        "label": "Year founded"
+      },
+      "experience": {
+        "value": "20+",
+        "label": "Years of team experience"
+      },
+      "countries": {
+        "value": "3",
+        "label": "Countries: Portugal, Spain and Angola"
+      }
     },
     "services": {
       "title": "Two areas, the same rigour",
@@ -75,7 +84,7 @@
       "title": "Shall we talk about your project?",
       "lead": "Tell us what you need. We reply with a clear proposal that fits.",
       "email": "Send an email",
-      "call": "Call"
+      "call": "Call {{phone}}"
     }
   },
   "footer": {
