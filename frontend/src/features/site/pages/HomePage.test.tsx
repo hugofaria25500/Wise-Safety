@@ -11,7 +11,7 @@ describe('HomePage', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: 'Planeamos a segurança para que tudo o resto aconteça',
+        name: 'Segurança para os lugares e momentos que reúnem pessoas',
       }),
     ).toBeInTheDocument();
     expect(
@@ -25,7 +25,7 @@ describe('HomePage', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: 'We plan for safety so everything else can happen',
+        name: 'Safety for the places and moments that bring people together',
       }),
     ).toBeInTheDocument();
   });
@@ -38,7 +38,7 @@ describe('HomePage', () => {
     await user.click(within(languages).getByRole('link', { name: 'English' }));
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: /We plan for safety/ }),
+      await screen.findByRole('heading', { level: 1, name: /Safety for the places/ }),
     ).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/en');
   });
@@ -58,6 +58,22 @@ describe('HomePage', () => {
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
       'href',
       'https://www.linkedin.com/company/wisesafety/',
+    );
+  });
+
+  it('shows described, responsive photos and loads only the first one eagerly', async () => {
+    renderApp('/en');
+    await screen.findByRole('heading', { level: 1 });
+
+    const hero = screen.getByRole('img', { name: /Audience at a concert/ });
+    expect(hero).toHaveAttribute('loading', 'eager');
+    expect(hero).toHaveAttribute(
+      'srcset',
+      expect.stringContaining('/brand/photos/hero-1600.webp 1600w'),
+    );
+    expect(screen.getByRole('img', { name: 'Pena Palace, in Sintra' })).toHaveAttribute(
+      'loading',
+      'lazy',
     );
   });
 
@@ -102,7 +118,7 @@ describe('public routes', () => {
   it('opens the Portuguese site at /', async () => {
     const { router } = renderApp('/');
 
-    await screen.findByRole('heading', { level: 1, name: /Planeamos a segurança/ });
+    await screen.findByRole('heading', { level: 1, name: /Segurança para os lugares/ });
     expect(router.state.location.pathname).toBe('/pt');
   });
 
@@ -116,7 +132,7 @@ describe('public routes', () => {
 describe('language preference', () => {
   it('reading a page in another language keeps the saved language', async () => {
     renderApp('/pt');
-    await screen.findByRole('heading', { level: 1, name: /Planeamos a segurança/ });
+    await screen.findByRole('heading', { level: 1, name: /Segurança para os lugares/ });
 
     expect(i18n.language).toBe('en');
   });

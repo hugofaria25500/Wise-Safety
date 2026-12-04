@@ -1,6 +1,7 @@
 {
   "nav": {
     "label": "Navegação do site",
+    "about": "Quem somos",
     "services": "Serviços",
     "experience": "Experiência",
     "academy": "Academia",
@@ -14,15 +15,31 @@
     "pt": "Português",
     "en": "English"
   },
+  "photos": {
+    "hero": "Público num concerto em recinto coberto, com o palco iluminado ao fundo",
+    "events": "Multidão num estádio durante um grande evento",
+    "buildings": "Fachada de um edifício contemporâneo",
+    "principles": "Três profissionais reunidos à volta de uma mesa",
+    "academy": "Formador a apresentar a um grupo numa sala de formação",
+    "sintra": "Palácio da Pena, em Sintra"
+  },
   "home": {
     "metaTitle": "WiseSafety | Segurança para eventos e edifícios",
-    "metaDescription": "Planos de segurança para eventos, gestão de multidões e segurança contra incêndio em edifícios. Consultoria, projetos, auditorias e formação em Portugal, Espanha e Angola.",
+    "metaDescription": "Consultoria em segurança para eventos e edifícios: planos de segurança, gestão de multidões, segurança contra incêndio, auditorias e formação em Portugal, Espanha e Angola.",
     "hero": {
       "eyebrow": "Segurança para eventos e edifícios",
-      "title": "Planeamos a segurança para que tudo o resto aconteça",
-      "lead": "Da avaliação de risco ao dia do evento, da conceção do edifício à inspeção: acompanhamos cada projeto com método, experiência no terreno e diálogo próximo com as autoridades.",
-      "primaryCta": "Pedir contacto",
-      "secondaryCta": "Conhecer os serviços"
+      "title": "Segurança para os lugares e momentos que reúnem pessoas",
+      "lead": "Acompanhamos promotores, instituições e empresas com rigor, discrição e respeito por quem mais importa: o público, as equipas e a comunidade.",
+      "primaryCta": "Fale connosco",
+      "secondaryCta": "Os nossos serviços"
+    },
+    "about": {
+      "eyebrow": "Quem somos",
+      "title": "Trabalhamos para que cada pessoa regresse a casa em segurança",
+      "paragraphs": [
+        "A WiseSafety nasceu da experiência no terreno, em grandes eventos e em edifícios com elevada ocupação. Trabalhamos lado a lado com quem organiza, gere e licencia, para que a segurança seja pensada desde o primeiro momento.",
+        "Acreditamos numa segurança discreta e bem preparada: planeada com antecedência, articulada com as autoridades e que se nota sobretudo pela tranquilidade que transmite."
+      ]
     },
     "facts": {
       "label": "A WiseSafety em números",
@@ -40,51 +57,71 @@
       }
     },
     "services": {
+      "eyebrow": "O que fazemos",
       "title": "Duas áreas, o mesmo rigor",
-      "lead": "Trabalhamos com promotores, municípios, empresas e gestores de espaços, desde a primeira reunião até ao último relatório.",
+      "lead": "Do planeamento ao acompanhamento no terreno, estamos presentes em cada fase do projeto.",
       "events": {
         "title": "Eventos",
-        "description": "Segurança para festivais, concertos, eventos desportivos e grandes ajuntamentos.",
+        "description": "Festivais, concertos, competições desportivas e grandes celebrações, preparados para que o público viva o momento em segurança.",
         "items": [
           "Planos de segurança e emergência",
-          "Gestão e modelação de multidões",
+          "Gestão de multidões",
           "Apoio ao licenciamento",
-          "Articulação com forças de segurança e proteção civil"
+          "Articulação com as autoridades e a proteção civil"
         ]
       },
       "buildings": {
         "title": "Edifícios",
-        "description": "Segurança contra incêndio ao longo de toda a vida do edifício.",
+        "description": "Segurança contra incêndio ao longo de toda a vida do edifício, da conceção à utilização diária.",
         "items": [
-          "Projetos de segurança contra incêndio (SCIE)",
+          "Projetos de segurança contra incêndio",
           "Medidas de autoproteção",
           "Auditorias e preparação para inspeções",
-          "Planos de emergência, formação e simulacros"
+          "Formação e simulacros"
         ]
       },
       "cta": "Falar sobre um projeto"
     },
+    "principles": {
+      "eyebrow": "Como trabalhamos",
+      "title": "Os valores que orientam cada projeto",
+      "rigor": {
+        "title": "Rigor",
+        "text": "Cada decisão é fundamentada, documentada e revista. Nada fica entregue ao acaso."
+      },
+      "responsibility": {
+        "title": "Responsabilidade",
+        "text": "A vida e o bem-estar das pessoas vêm antes de qualquer outra consideração."
+      },
+      "proximity": {
+        "title": "Proximidade",
+        "text": "Estamos ao lado dos nossos clientes e das autoridades, com diálogo aberto e respostas claras."
+      }
+    },
     "experience": {
-      "title": "Experiência onde a pressão é maior",
-      "lead": "Estivemos nos bastidores de alguns dos maiores eventos realizados na Península Ibérica, onde cada decisão conta e não há margem para improviso.",
+      "eyebrow": "Experiência",
+      "title": "Presentes onde a responsabilidade é maior",
+      "lead": "Acompanhámos alguns dos maiores eventos realizados na Península Ibérica, onde cada decisão conta e não há lugar a improvisos.",
       "items": [
         "Grandes festivais de música",
-        "Digressões internacionais de estádio",
+        "Digressões internacionais em estádios",
         "Grandes eventos desportivos e religiosos",
         "Recintos e edifícios com elevada ocupação"
       ]
     },
     "academy": {
       "eyebrow": "WiseSafety Academy",
-      "title": "Formação em segurança, ao ritmo de cada equipa",
-      "lead": "Cursos em vídeo, questionários e acompanhamento do progresso para colaboradores de empresas e estudantes parceiros.",
+      "title": "Partilhar conhecimento é também proteger",
+      "lead": "A nossa plataforma de formação reúne cursos em vídeo e questionários para colaboradores de empresas e estudantes de instituições parceiras, com acompanhamento do progresso de cada pessoa.",
       "cta": "Entrar na Academia"
     },
     "contact": {
-      "title": "Vamos falar sobre o seu projeto?",
-      "lead": "Conte-nos o que precisa. Respondemos com uma proposta clara e à medida.",
+      "eyebrow": "Contactos",
+      "title": "Vamos conversar sobre o seu projeto",
+      "lead": "Conte-nos o que precisa. Teremos todo o gosto em responder com uma proposta clara e ajustada.",
       "email": "Enviar email",
-      "call": "Ligar {{phone}}"
+      "call": "Ligar {{phone}}",
+      "photoCaption": "Sintra, onde estamos sediados"
     }
   },
   "footer": {
