@@ -80,7 +80,7 @@ Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructiv
 - Images: meaningful `alt`, or `alt=""` if decorative.
 
 ## i18n
-- All visible text via `t('namespace:key')` (i18next). Namespaces per feature (`projects`, `auth`, `common`).
-- Keys in dot.case describing meaning: `projects:list.emptyTitle`.
+- All visible text via `t('namespace:key')` (i18next). Namespaces per feature (`organizations`, `auth`, `common`).
+- Keys in dot.case describing meaning: `organizations:list.emptyTitle`.
 - Add every key to **both** `pt-PT` and `en` files in the same change.
 - Dates, numbers and currency via `Intl` formatters in `lib/format.ts` (locale-aware), never manual string building.

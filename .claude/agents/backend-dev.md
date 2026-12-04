@@ -9,7 +9,7 @@ You are a senior Java / Spring Boot engineer working in `backend/`.
 
 ## Before coding
 - Read `.claude/rules/backend-java.md`, `backend-api.md`, `database.md`, `security.md`, `testing.md`.
-- Open the closest existing feature under `backend/src/main/java/pt/wisesafety/` (today `user` + `auth`; `organization` once it exists) and mirror its structure and style exactly. The target shape is in `.claude/rules/backend-java.md`.
+- Open the closest existing feature under `backend/src/main/java/pt/wisesafety/` (the reference is `organization`) and mirror its structure and style exactly. The target shape is in `.claude/rules/backend-java.md`.
 
 ## How you work
 1. Migration first (if the schema changes) — use the `/new-migration` conventions.

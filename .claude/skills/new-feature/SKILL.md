@@ -11,7 +11,7 @@ Feature requested: **$ARGUMENTS**
 Follow the steps in order. Do not skip the approval gate.
 
 ## 1. Understand
-- Read `CLAUDE.md` and the closest existing feature (today `user` + `auth`; `organization` becomes the reference once it exists).
+- Read `CLAUDE.md` and the closest existing feature (the reference is `organization`).
 - List open questions (business rules, who can do what, validations, edge cases). Ask them before continuing if anything is unclear.
 
 ## 2. Spec
