@@ -29,7 +29,7 @@ class OpenApiContractIT extends IntegrationTest {
             .getResponse()
             .getContentAsString(StandardCharsets.UTF_8);
 
-    assertThat(spec).contains("/api/v1/projects", "/api/v1/auth/login", "bearerAuth");
+    assertThat(spec).contains("/api/v1/users/me", "/api/v1/auth/login", "bearerAuth");
 
     Files.createDirectories(CONTRACT.getParent());
     // The pretty printer uses the OS line separator; always write LF so the file is identical on

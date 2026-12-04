@@ -35,14 +35,14 @@ describe('httpClient', () => {
   });
 
   it('throws an ApiError carrying the backend error code', async () => {
-    server.use(http.get(PING, () => problem(409, 'project.nameAlreadyExists')));
+    server.use(http.get(PING, () => problem(409, 'user.emailAlreadyUsed')));
 
     const error = await httpClient('/api/v1/ping').catch((e: unknown) => e);
 
     expect(error).toBeInstanceOf(ApiError);
     expect(error).toMatchObject({
       status: 409,
-      code: 'project.nameAlreadyExists',
+      code: 'user.emailAlreadyUsed',
       correlationId: 'abc-123',
     });
   });

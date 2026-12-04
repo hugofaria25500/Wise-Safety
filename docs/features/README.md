@@ -9,7 +9,6 @@ Status flow: `Draft` → `Approved` → `Implemented`.
 | Feature | Status |
 |---|---|
 | [Authentication](authentication.md) | Implemented |
-| [Projects](projects.md) — **reference feature** | Implemented |
 | [Academy accounts and invitations](academy-accounts.md) | Approved |
 | [Academy courses, modules and videos](academy-courses.md) | Approved |
 | [Academy progress and unlocking](academy-progress.md) | Approved |

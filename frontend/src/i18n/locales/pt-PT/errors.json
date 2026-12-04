@@ -33,15 +33,5 @@
       "tooLong": "O nome é demasiado longo."
     }
   },
-  "user": { "emailAlreadyUsed": "Já existe uma conta com este email." },
-  "project": {
-    "notFound": "Projeto não encontrado.",
-    "nameAlreadyExists": "Já tens um projeto com este nome.",
-    "archived": "Projetos arquivados não podem ser alterados.",
-    "name": {
-      "required": "Indica um nome.",
-      "tooLong": "Usa no máximo 120 caracteres."
-    },
-    "description": { "tooLong": "Usa no máximo 2000 caracteres." }
-  }
+  "user": { "emailAlreadyUsed": "Já existe uma conta com este email." }
 }

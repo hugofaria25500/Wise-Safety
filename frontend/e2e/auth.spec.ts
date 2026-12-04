@@ -1,6 +1,6 @@
 import { expect, newUser, registerViaApi, test } from './fixtures';
 
-test('a new user registers and lands on an empty projects page', async ({ page }) => {
+test('a new user registers and lands on an empty courses page', async ({ page }) => {
   const user = newUser();
 
   await page.goto('/register');
@@ -10,8 +10,8 @@ test('a new user registers and lands on an empty projects page', async ({ page }
   await page.getByLabel('Confirm password').fill(user.password);
   await page.getByRole('button', { name: 'Create account' }).click();
 
-  await expect(page).toHaveURL(/\/projects$/);
-  await expect(page.getByText('No projects yet')).toBeVisible();
+  await expect(page).toHaveURL(/\/academia$/);
+  await expect(page.getByText('No courses yet')).toBeVisible();
 });
 
 test('a user logs in, stays logged in after a reload, and logs out', async ({ page }) => {
@@ -19,22 +19,22 @@ test('a user logs in, stays logged in after a reload, and logs out', async ({ pa
   await registerViaApi(page, user);
   await page.context().clearCookies(); // start logged out
 
-  await page.goto('/projects');
+  await page.goto('/academia');
   await expect(page).toHaveURL(/\/login/); // protected page redirects
   await page.getByLabel('Email').fill(user.email);
   await page.getByLabel('Password').fill(user.password);
   await page.getByRole('button', { name: 'Log in' }).click();
-  await expect(page.getByRole('heading', { name: 'Projects', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'My courses', level: 1 })).toBeVisible();
 
   // The access token lives in memory only; the httpOnly refresh cookie restores the session.
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Projects', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'My courses', level: 1 })).toBeVisible();
 
   await page.getByRole('button', { name: 'Account menu' }).click();
   await page.getByRole('menuitem', { name: 'Log out' }).click();
   await expect(page).toHaveURL(/\/login/);
 
-  await page.goto('/projects');
+  await page.goto('/academia');
   await expect(page).toHaveURL(/\/login/);
 });
 

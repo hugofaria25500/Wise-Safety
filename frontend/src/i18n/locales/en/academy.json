@@ -1,0 +1,10 @@
+{
+  "myCourses": {
+    "title": "My courses",
+    "description": "Your WiseSafety Academy training.",
+    "empty": {
+      "title": "No courses yet",
+      "description": "When WiseSafety enrolls you in a course, it will appear here."
+    }
+  }
+}

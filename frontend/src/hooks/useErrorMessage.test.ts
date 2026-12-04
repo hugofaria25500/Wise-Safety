@@ -7,9 +7,9 @@ describe('useErrorMessage', () => {
     const { result } = renderHook(() => useErrorMessage());
     const message = result.current;
 
-    expect(message('project.name.required')).toBe('Enter a name.');
-    expect(message(new ApiError({ status: 409, code: 'project.nameAlreadyExists' }))).toBe(
-      'You already have a project with this name.',
+    expect(message('auth.email.required')).toBe('Enter your email.');
+    expect(message(new ApiError({ status: 409, code: 'user.emailAlreadyUsed' }))).toBe(
+      'An account with this email already exists.',
     );
     expect(message('some.unknown.code')).toBe('Something went wrong. Please try again.');
     expect(message(new Error('boom'))).toBe('Something went wrong. Please try again.');

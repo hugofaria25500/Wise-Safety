@@ -18,7 +18,7 @@ pt.wisesafety
 │   └── web/                 # pagination, correlation-id filter
 ├── auth/                    # login, refresh, logout, register
 ├── user/
-└── project/                 # ← reference feature: copy this shape
+└── project/                 # ← example: the shape every feature follows
     ├── Project.java              # JPA entity
     ├── ProjectRepository.java    # Spring Data interface
     ├── ProjectService.java       # business logic + transactions

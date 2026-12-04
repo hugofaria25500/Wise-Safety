@@ -86,6 +86,8 @@ A few steps deserve a closer look:
 
 ## 3. Follow a request: listing projects
 
+> The `project` example feature this walkthrough uses came with the boilerplate and has been removed from this repository. The flow is the same for every list endpoint we build (organizations, courses, publications…).
+
 You're on `/projects?q=web&page=1`.
 
 ```
@@ -288,7 +290,7 @@ src/
 ├── components/   shared UI (ui/ = shadcn primitives)
 ├── features/
 │   ├── auth/
-│   └── projects/  ← reference feature: copy this shape
+│   └── academy/   ← one folder per feature
 ├── i18n/  lib/  hooks/  stores/  styles/
 ```
 Like the backend: **by feature**. A feature exposes a small public API through its `index.ts`.

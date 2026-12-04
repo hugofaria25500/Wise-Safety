@@ -20,11 +20,11 @@ export const test = base.extend<Fixtures>({
   user: async ({}, use) => {
     await use(newUser());
   },
-  // A page already logged in as `user` and showing the projects page.
+  // A page already logged in as `user` and showing the Academy home.
   signedInPage: async ({ page, user }, use) => {
     await registerViaApi(page, user);
-    await page.goto('/projects');
-    await expect(page.getByRole('heading', { name: 'Projects', level: 1 })).toBeVisible();
+    await page.goto('/academia');
+    await expect(page.getByRole('heading', { name: 'My courses', level: 1 })).toBeVisible();
     await use(page);
   },
 });

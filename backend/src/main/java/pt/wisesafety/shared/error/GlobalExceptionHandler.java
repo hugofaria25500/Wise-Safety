@@ -35,7 +35,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
   private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-  /** Validation messages that already are error codes, e.g. "project.name.required". */
+  /** Validation messages that already are error codes, e.g. "auth.email.required". */
   private static final Pattern ERROR_CODE =
       Pattern.compile("^[a-z][A-Za-z0-9]*(\\.[A-Za-z0-9]+)+$");
 
