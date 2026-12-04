@@ -1,10 +1,8 @@
-import { CheckIcon, ExternalLinkIcon } from 'lucide-react';
+import { CheckIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
-import { COMPANY } from '@/features/site/company';
 import { SiteEyebrow } from '../SiteEyebrow';
 
-/** Teaser of ProSafe, the company's safety software (its own site holds the details). */
+/** Teaser of ProSafe, the company's safety software. No link while prosafe.pt is offline. */
 export function HomeProSafe() {
   const { t } = useTranslation('site');
 
@@ -17,13 +15,6 @@ export function HomeProSafe() {
             {t('home.prosafe.title')}
           </h2>
           <p className="mt-4 text-lg text-pretty text-muted-foreground">{t('home.prosafe.lead')}</p>
-          <Button asChild size="xl" variant="outline" className="mt-8">
-            <a href={COMPANY.prosafeUrl} target="_blank" rel="noopener noreferrer">
-              {t('home.prosafe.cta')}
-              <span className="sr-only">{` ${t('home.prosafe.newTab')}`}</span>
-              <ExternalLinkIcon aria-hidden />
-            </a>
-          </Button>
         </div>
         <ul className="divide-y self-center border-y">
           {t('home.prosafe.features', { returnObjects: true }).map((feature) => (

@@ -5,6 +5,7 @@
     "services": "Serviços",
     "commitment": "Compromisso",
     "clients": "Clientes",
+    "news": "Notícias",
     "contact": "Contactos",
     "training": "Formação",
     "openMenu": "Abrir menu",
@@ -16,12 +17,11 @@
     "pt": "Português",
     "en": "English"
   },
+  "newTab": "(abre num novo separador)",
   "photos": {
     "hero": "Público num concerto em recinto coberto, com o palco iluminado ao fundo",
-    "events": "Multidão num estádio durante um grande evento",
     "principles": "Três profissionais reunidos à volta de uma mesa",
-    "training": "Formador a apresentar a um grupo numa sala de formação",
-    "sintra": "Palácio da Pena, em Sintra"
+    "training": "Formador a apresentar a um grupo numa sala de formação"
   },
   "home": {
     "metaTitle": "WiseSafety | Segurança para eventos e edifícios",
@@ -48,9 +48,9 @@
         "value": "20+",
         "label": "Anos de experiência da equipa"
       },
-      "software": {
-        "value": "2007",
-        "label": "Ano desde o qual desenvolvemos software de segurança"
+      "clients": {
+        "value": "+300",
+        "label": "Clientes acompanhados"
       },
       "countries": {
         "value": "3",
@@ -123,29 +123,6 @@
         "Inovação permanente"
       ]
     },
-    "experience": {
-      "eyebrow": "Experiência",
-      "title": "Presentes onde a responsabilidade é maior",
-      "lead": "Integrámos as equipas de alguns dos maiores eventos realizados em Portugal, onde cada decisão conta.",
-      "items": [
-        {
-          "name": "Festival Eurovisão da Canção",
-          "detail": "Lisboa 2018 · 4 eventos distintos"
-        },
-        {
-          "name": "Web Summit",
-          "detail": "60 000 participantes em 4 dias"
-        },
-        {
-          "name": "NOS Alive",
-          "detail": "Festival de música, Lisboa"
-        },
-        {
-          "name": "Diamond Jubilee",
-          "detail": "Lisboa 2018"
-        }
-      ]
-    },
     "prosafe": {
       "eyebrow": "Software",
       "title": "ProSafe",
@@ -155,9 +132,7 @@
         "Registos de Segurança sempre auditáveis",
         "Gestão de Facility Management",
         "Disponível em app para dispositivos móveis"
-      ],
-      "cta": "Conhecer o ProSafe",
-      "newTab": "(abre num novo separador)"
+      ]
     },
     "testimonials": {
       "eyebrow": "Testemunhos",
@@ -211,6 +186,32 @@
       "eyebrow": "Clientes de referência",
       "title": "Organizações que confiam em nós"
     },
+    "news": {
+      "eyebrow": "Notícias",
+      "title": "Por onde temos passado",
+      "items": [
+        {
+          "year": "2018",
+          "title": "Festival Eurovisão da Canção, Lisboa",
+          "summary": "A WiseSafety integrou a equipa de produção do Festival da Eurovisão 2018, em Lisboa, que abrangeu 4 eventos distintos."
+        },
+        {
+          "year": "2018",
+          "title": "NOS Alive",
+          "summary": "Mais uma edição de um dos maiores festivais de música do país, com a equipa WiseSafety presente."
+        },
+        {
+          "year": "2018",
+          "title": "Diamond Jubilee, Lisboa",
+          "summary": "Um grande evento internacional em Lisboa, com a participação da equipa WiseSafety."
+        },
+        {
+          "year": "2017",
+          "title": "Web Summit",
+          "summary": "Voltámos a colaborar na organização do Web Summit: 60 000 participantes, 1200 oradores e 2600 jornalistas em 4 dias."
+        }
+      ]
+    },
     "training": {
       "eyebrow": "Formação",
       "title": "Partilhar conhecimento é também proteger",
@@ -224,15 +225,19 @@
       "presence": "Portugal · Espanha · Angola",
       "email": "Enviar email",
       "call": "Ligar {{phone}}",
-      "photoCaption": "Sintra, onde estamos sediados"
+      "emailLabel": "Email",
+      "phone": "Telefone",
+      "address": "Sede",
+      "map": "Ver no mapa"
     }
   },
   "footer": {
     "tagline": "Segurança para eventos e edifícios.",
+    "explore": "Explorar",
     "contacts": "Contactos",
     "follow": "Siga-nos",
-    "training": "Formação",
-    "trainingLink": "Aceder à Formação",
+    "legal": "Informação legal",
+    "complaintsBook": "Livro de Reclamações",
     "rights": "© {{year}} WiseSafety. Todos os direitos reservados."
   }
 }

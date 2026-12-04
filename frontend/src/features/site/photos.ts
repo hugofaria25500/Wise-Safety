@@ -11,10 +11,8 @@ export const SITE_PHOTOS = {
     height: 1500,
     narrow: { widths: [640, 1024], width: 1024, height: 1365 },
   },
-  events: { widths: [640, 1024, 1600], width: 1600, height: 1067 },
   principles: { widths: [640, 1024, 1600], width: 1600, height: 900 },
   training: { widths: [640, 1024, 1600], width: 1600, height: 900 },
-  sintra: { widths: [640, 1024, 1600], width: 1600, height: 2000 },
 } as const;
 
 export type SitePhotoKey = keyof typeof SITE_PHOTOS;

@@ -5,7 +5,5 @@ Stock photos used as placeholders until WiseSafety provides its own. All come fr
 | File(s) in `photos/` | Use on the site    | Source                                  |
 | -------------------- | ------------------ | --------------------------------------- |
 | `hero-*.webp`        | Home hero          | https://unsplash.com/photos/KdHgDnhT59o |
-| `events-*.webp`      | Experience band    | https://unsplash.com/photos/JHsBV3nOF5k |
 | `principles-*.webp`  | Commitment section | https://unsplash.com/photos/Qzw2nMdXMMQ |
 | `training-*.webp`    | Training section   | https://unsplash.com/photos/SvYifX5HkeQ |
-| `sintra-*.webp`      | Contact section    | https://unsplash.com/photos/J6iO-LkYnUQ |

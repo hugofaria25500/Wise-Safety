@@ -4,8 +4,8 @@ import { HomeAbout } from '../components/home/HomeAbout';
 import { HomeClients } from '../components/home/HomeClients';
 import { HomeCommitment } from '../components/home/HomeCommitment';
 import { HomeContact } from '../components/home/HomeContact';
-import { HomeExperience } from '../components/home/HomeExperience';
 import { HomeHero } from '../components/home/HomeHero';
+import { HomeNews } from '../components/home/HomeNews';
 import { HomeProSafe } from '../components/home/HomeProSafe';
 import { HomeServices } from '../components/home/HomeServices';
 import { HomeTestimonials } from '../components/home/HomeTestimonials';
@@ -34,10 +34,10 @@ export function HomePage() {
       <HomeAbout />
       <HomeServices />
       <HomeCommitment />
-      <HomeExperience />
       <HomeProSafe />
       <HomeTestimonials />
       <HomeClients />
+      <HomeNews />
       <HomeTraining />
       <HomeContact />
     </>

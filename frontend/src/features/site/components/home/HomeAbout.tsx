@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { SiteEyebrow } from '../SiteEyebrow';
 
-const FACTS = ['experience', 'software', 'countries'] as const;
+const FACTS = ['experience', 'clients', 'countries'] as const;
 
 /** The company's presentation, in the words of the current site, and the key facts. */
 export function HomeAbout() {

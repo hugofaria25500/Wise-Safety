@@ -5,18 +5,10 @@ import { Link } from 'react-router';
 import { Wordmark } from '@/components/Wordmark';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { SITE_SECTIONS } from '../site-nav';
 import { useIsScrolled } from '../hooks/useIsScrolled';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { SiteLanguageLinks } from './SiteLanguageLinks';
-
-/** Sections of the home page linked from the menu (ids in the home page components). */
-const NAV_ITEMS = [
-  { id: 'about', labelKey: 'nav.about' },
-  { id: 'services', labelKey: 'nav.services' },
-  { id: 'commitment', labelKey: 'nav.commitment' },
-  { id: 'clients', labelKey: 'nav.clients' },
-  { id: 'contact', labelKey: 'nav.contact' },
-] as const;
 
 /**
  * Fixed header of the public site. Transparent over the dark photo hero that every public page starts
@@ -47,7 +39,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label={t('nav.label')} className="hidden flex-1 justify-center gap-1 lg:flex">
-          {NAV_ITEMS.map((item) => (
+          {SITE_SECTIONS.map((item) => (
             <Link
               key={item.id}
               to={`/${language}#${item.id}`}
@@ -96,7 +88,7 @@ export function SiteHeader() {
           className="border-t bg-background px-4 pt-2 pb-4 lg:hidden"
         >
           <ul className="flex flex-col">
-            {NAV_ITEMS.map((item) => (
+            {SITE_SECTIONS.map((item) => (
               <li key={item.id}>
                 <Link
                   to={`/${language}#${item.id}`}
