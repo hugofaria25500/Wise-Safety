@@ -78,7 +78,7 @@ Built with the existing design system (Tailwind + shadcn/ui tokens), re-themed w
 
 ## 10. Placeholders, open questions and out of scope
 **Built with placeholders until WiseSafety provides the real material.** Every placeholder lives in one place (tokens, `public/brand/`, i18n files), so swapping it doesn't touch components.
-| Item | Placeholder now |
+| Item | Status now |
 |---|---|
 | Logo | **Real** (from WiseSafety, 2026-12-04): the "WS" ring symbol, redrawn as SVG (`BrandMark`, `favicon.svg`), next to the name. A vector original from WiseSafety would replace the redraw |
 | Brand colors | **From the logo**: steel blue and lime green, sampled from it (no official brand guide yet) |

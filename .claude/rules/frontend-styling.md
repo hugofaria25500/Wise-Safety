@@ -29,7 +29,7 @@ Use the **semantic** name, never the raw palette (`bg-primary`, not `bg-indigo-6
 | `inverse` / `inverse-foreground` / `inverse-muted-foreground` / `inverse-primary` / `inverse-ring` | Dark bands of the public site (hero, footer), dark in both themes |
 | `logo-green` / `logo-blue` / `logo-lime` / `logo-ink` / `logo-paper` | Exact logo colours: only for `BrandMark` and decorative brand details (the footer's gradient line), never for text |
 
-Base palette: **zinc** neutrals + one brand color. Every token has a light and a dark value (`.dark` class on `<html>`).
+Base palette: **zinc** neutrals + the two logo colours (blue `primary`, green `highlight`). Every token has a light and a dark value (`.dark` class on `<html>`).
 Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructive">`.
 
 ## Typography
@@ -45,7 +45,7 @@ Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructiv
 | Secondary / helper | `text-sm text-muted-foreground` |
 | Caption / labels | `text-xs font-medium` |
 
-- **Public site** (`features/site`) uses a larger marketing scale: hero h1 `text-4xl sm:text-5xl lg:text-6xl`, section h2 `text-3xl md:text-4xl`, leads `text-lg`. Headings use the serif (`font-serif font-normal`, Source Serif 4); body text stays Inter. Sections start with a `SiteEyebrow`. Every public page starts with a dark `bg-inverse` hero (a photo under a navy gradient) below the fixed header.
+- **Public site** (`features/site`) uses a larger marketing scale: hero h1 `text-4xl sm:text-5xl lg:text-6xl`, section h2 `text-3xl md:text-4xl`, leads `text-lg`. Headings use the serif (`font-serif font-normal`, Source Serif 4); body text stays Inter. Sections start with a `SiteEyebrow`. Every public page starts with a dark `bg-inverse` hero (a photo under a steel-blue gradient) below the fixed header.
 - **Photos** (public site only): `<SitePhoto photo="key" sizes="..." />`, registered in `features/site/photos.ts`, files in `public/brand/photos/`, description in `site:photos.<key>`, credit in `public/brand/CREDITS.md`.
 - Weights: 400 (normal), 500 (medium), 600 (semibold). Avoid 700+ in UI.
 - One `h1` per page. Heading levels never skip (h1 → h2 → h3).

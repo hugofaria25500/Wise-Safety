@@ -7,7 +7,7 @@ The logo is real; photos are placeholders until WiseSafety provides its own ([pu
 | `og-image.png`              | Link preview on LinkedIn, WhatsApp… (1200×630) | Rendered from the logo, brand colours and the home headline |
 | `photos/<key>-<width>.webp` | Photos of the public site                      | Stock photos, see [CREDITS.md](CREDITS.md)                  |
 
-The logo symbol is redrawn as SVG in `src/components/BrandMark.tsx` (and `public/favicon.svg`), with its exact colours as `--logo-*` tokens in `src/styles/globals.css`. `Wordmark.tsx` puts it next to the name.
+The logo symbol is redrawn as SVG in `src/components/BrandMark.tsx` (and `public/favicon.svg`), with its exact colours as `--logo-*` tokens in `src/styles/globals.css`. `Wordmark.tsx` puts it next to the name. If those colours change, update `favicon.svg` and regenerate `og-image.png` too: both copy them.
 
 ## Replacing a photo
 
