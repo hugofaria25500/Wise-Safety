@@ -138,6 +138,18 @@ describe('HomePage', () => {
     expect(within(clients).getByText('Altice Arena')).toBeInTheDocument();
   });
 
+  it('names the landmark events the company worked on', async () => {
+    renderApp('/en');
+    const title = await screen.findByRole('heading', {
+      level: 2,
+      name: 'Present where responsibility is greatest',
+    });
+
+    const band = title.closest('section')!;
+    expect(within(band).getByText('Web Summit')).toBeInTheDocument();
+    expect(within(band).getByText('60,000 attendees over 4 days')).toBeInTheDocument();
+  });
+
   it('links to ProSafe in a new tab and says so', async () => {
     renderApp('/en');
     await screen.findByRole('heading', { level: 1 });

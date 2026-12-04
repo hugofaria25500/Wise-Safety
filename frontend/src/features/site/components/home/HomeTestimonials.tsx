@@ -1,5 +1,6 @@
 import { QuoteIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { cn } from '@/lib/utils';
 import { SiteEyebrow } from '../SiteEyebrow';
 
 type Testimonial = { quote: string; name: string; role: string; company: string };
@@ -23,7 +24,7 @@ export function HomeTestimonials() {
           <blockquote className="mt-6 font-serif text-2xl text-pretty md:text-3xl">
             <p>{featured.quote}</p>
           </blockquote>
-          <Attribution testimonial={featured} />
+          <Attribution testimonial={featured} className="mt-6" />
         </figure>
 
         <ul className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -43,9 +44,11 @@ export function HomeTestimonials() {
   );
 }
 
-function Attribution({ testimonial }: { testimonial: Testimonial }) {
+type AttributionProps = { testimonial: Testimonial; className?: string };
+
+function Attribution({ testimonial, className }: AttributionProps) {
   return (
-    <figcaption className="mt-6 text-sm">
+    <figcaption className={cn('text-sm', className)}>
       <span className="font-medium">{testimonial.name}</span>
       <span className="block text-muted-foreground">
         {`${testimonial.role} · ${testimonial.company}`}

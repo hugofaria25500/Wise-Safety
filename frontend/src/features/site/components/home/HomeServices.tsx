@@ -28,6 +28,7 @@ const SERVICES = [
   { key: 'civilProtection', Icon: MapIcon },
 ] as const;
 
+/** The services grid, with a call to request a proposal. */
 export function HomeServices() {
   const { t } = useTranslation('site');
   const language = useSiteLanguage();
