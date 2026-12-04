@@ -10,10 +10,10 @@ export function HomeTraining() {
   const { t } = useTranslation('site');
 
   return (
-    <section className="text-inverse-foreground">
+    <section>
       {/* Fades the page into the dark band and back, instead of a hard edge. */}
       <div className="h-32 bg-linear-to-b from-background to-inverse" aria-hidden />
-      <div className="bg-inverse">
+      <div className="bg-inverse text-inverse-foreground">
         <div className="mx-auto grid max-w-7xl animate-reveal items-center gap-12 px-4 py-12 md:px-6 md:py-16 lg:grid-cols-2 lg:gap-20 lg:px-8">
           <SitePhoto
             photo="training"
