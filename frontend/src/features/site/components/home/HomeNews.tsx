@@ -9,7 +9,7 @@ export function HomeNews() {
   const { t } = useTranslation('site');
 
   return (
-    <section id="news" className="mx-3 rounded-3xl bg-muted md:mx-4">
+    <section id="news" className="mx-3 rounded-panel bg-muted md:mx-4">
       <div className="mx-auto max-w-7xl animate-reveal px-4 py-24 md:px-6 md:py-32 lg:px-8">
         <SiteEyebrow>{t('home.news.eyebrow')}</SiteEyebrow>
         <h2 className="mt-6 font-serif text-3xl font-normal tracking-tight text-balance md:text-4xl">

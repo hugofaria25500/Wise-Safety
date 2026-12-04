@@ -26,7 +26,7 @@ Use the **semantic** name, never the raw palette (`bg-primary`, not `bg-indigo-6
 | `destructive` / `destructive-foreground` | Delete, errors |
 | `success`, `warning`, `info` (+ `-foreground`) | Status messages and badges |
 | `border`, `input`, `ring` | Borders, input borders, focus ring |
-| `inverse` / `inverse-foreground` / `inverse-muted-foreground` / `inverse-primary` / `inverse-ring` | Dark bands of the public site (hero, training, footer), dark in both themes |
+| `inverse` / `inverse-foreground` / `inverse-muted-foreground` / `inverse-primary` / `inverse-ring` | Dark areas of the public site (hero, training panel, footer), dark in both themes |
 | `logo-green` / `logo-blue` / `logo-lime` / `logo-ink` / `logo-paper` | Exact logo colours: only for `BrandMark` and decorative brand details (the footer's gradient line, the login glows), never for text |
 
 Base palette: **zinc** neutrals + the two logo colours (blue `primary`, green `highlight`). Every token has a light and a dark value (`.dark` class on `<html>`).
@@ -45,7 +45,7 @@ Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructiv
 | Secondary / helper | `text-sm text-muted-foreground` |
 | Caption / labels | `text-xs font-medium` |
 
-- **Public site** (`features/site`) uses a larger marketing scale: hero h1 `text-4xl sm:text-5xl lg:text-6xl`, section h2 `text-3xl md:text-4xl`, leads `text-lg`. Headings use the serif (`font-serif font-normal`, Source Serif 4); body text stays Inter. Sections start with a `SiteEyebrow`. Between the hero and the footer, a coloured section (`muted` or `inverse`) is an inset panel (`mx-3 rounded-3xl md:mx-4`), never a full-width band or a gradient between sections. Every public page starts with a dark `bg-inverse` hero (a photo under a steel-blue gradient) below the fixed header.
+- **Public site** (`features/site`) uses a larger marketing scale: hero h1 `text-4xl sm:text-5xl lg:text-6xl`, section h2 `text-3xl md:text-4xl`, leads `text-lg`. Headings use the serif (`font-serif font-normal`, Source Serif 4); body text stays Inter. Sections start with a `SiteEyebrow`. Between the hero and the footer, a coloured section (`muted` or `inverse`) is an inset panel (`mx-3 rounded-panel md:mx-4`), never a full-width band or a gradient between sections. Every public page starts with a dark `bg-inverse` hero (a photo under a steel-blue gradient) below the fixed header.
 - **Photos** (public site only): `<SitePhoto photo="key" sizes="..." />`, registered in `features/site/photos.ts`, files in `public/brand/photos/`, description in `site:photos.<key>`, credit in `public/brand/CREDITS.md`.
 - Weights: 400 (normal), 500 (medium), 600 (semibold). Avoid 700+ in UI.
 - One `h1` per page. Heading levels never skip (h1 → h2 → h3).
@@ -58,7 +58,7 @@ Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructiv
 - Mobile-first: base classes for mobile, then `sm: md: lg: xl:`.
 
 ## Shape & depth
-- Radius tokens: `rounded-sm` (badges), `rounded-md` (inputs, buttons), `rounded-lg` (cards, dialogs). Base `--radius: 0.5rem`.
+- Radius tokens: `rounded-sm` (badges), `rounded-md` (inputs, buttons), `rounded-lg` (cards, dialogs), `rounded-panel` (public-site section panels). Base `--radius: 0.5rem`.
 - Shadows: subtle only — `shadow-xs` (inputs), `shadow-sm` (cards), `shadow-lg` (popovers/dialogs).
 - Borders: `border` with `border-border` token, 1px.
 

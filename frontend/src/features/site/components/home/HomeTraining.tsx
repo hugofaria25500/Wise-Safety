@@ -5,12 +5,12 @@ import { Button } from '@/components/ui/button';
 import { SiteEyebrow } from '../SiteEyebrow';
 import { SitePhoto } from '../SitePhoto';
 
-/** Entry point to the private training area, on a dark band so it stands apart from the company sections. */
+/** Entry point to the private training area, on a dark panel so it stands apart. The top margin separates it from the news panel above. */
 export function HomeTraining() {
   const { t } = useTranslation('site');
 
   return (
-    <section className="mx-3 mt-3 rounded-3xl bg-inverse text-inverse-foreground md:mx-4 md:mt-4">
+    <section className="mx-3 mt-3 rounded-panel bg-inverse text-inverse-foreground md:mx-4 md:mt-4">
       <div className="mx-auto grid max-w-7xl animate-reveal items-center gap-12 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <SitePhoto
           photo="training"
