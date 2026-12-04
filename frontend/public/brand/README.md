@@ -1,13 +1,13 @@
-# Brand assets (placeholders)
+# Brand assets
 
-Placeholders until WiseSafety provides its real material ([public-website spec §10](../../../docs/features/public-website.md)). Swap the files here; components don't need to change.
+The logo is real; photos are placeholders until WiseSafety provides its own ([public-website spec §10](../../../docs/features/public-website.md)). Swap the files here; components don't need to change.
 
-| File                        | Use                                            | Notes                                               |
-| --------------------------- | ---------------------------------------------- | --------------------------------------------------- |
-| `og-image.png`              | Link preview on LinkedIn, WhatsApp… (1200×630) | Generated from the placeholder wordmark and colours |
-| `photos/<key>-<width>.webp` | Photos of the public site                      | Stock photos, see [CREDITS.md](CREDITS.md)          |
+| File                        | Use                                            | Notes                                                       |
+| --------------------------- | ---------------------------------------------- | ----------------------------------------------------------- |
+| `og-image.png`              | Link preview on LinkedIn, WhatsApp… (1200×630) | Rendered from the logo, brand colours and the home headline |
+| `photos/<key>-<width>.webp` | Photos of the public site                      | Stock photos, see [CREDITS.md](CREDITS.md)                  |
 
-The logo is the text wordmark in `src/components/Wordmark.tsx`; the colours are the tokens in `src/styles/globals.css`.
+The logo symbol is redrawn as SVG in `src/components/BrandMark.tsx` (and `public/favicon.svg`), with its exact colours as `--logo-*` tokens in `src/styles/globals.css`. `Wordmark.tsx` puts it next to the name. If those colours change, update `favicon.svg` and regenerate `og-image.png` too: both copy them.
 
 ## Replacing a photo
 

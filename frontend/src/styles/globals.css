@@ -3,8 +3,8 @@
  * Rebrand a project by changing the values below (see .claude/rules/frontend-styling.md).
  * Components use semantic names (bg-primary, text-muted-foreground), never raw colors.
  *
- * Palette: zinc neutrals + institutional navy brand, gold accent on dark bands (placeholder until the real WiseSafety
- * palette). Values are OKLCH; every pair
+ * Palette: zinc neutrals + the two colours of the WiseSafety logo (steel blue and lime green), sampled from the logo
+ * and darkened where text needs contrast. Values are OKLCH; every pair
  * (x / x-foreground) meets WCAG AA contrast (≥ 4.5:1) in light and dark mode.
  */
 @import 'tailwindcss';
@@ -51,6 +51,12 @@
   --color-inverse-muted-foreground: var(--inverse-muted-foreground);
   --color-inverse-primary: var(--inverse-primary);
   --color-inverse-ring: var(--inverse-ring);
+  --color-highlight: var(--highlight);
+  --color-logo-green: var(--logo-green);
+  --color-logo-blue: var(--logo-blue);
+  --color-logo-lime: var(--logo-lime);
+  --color-logo-ink: var(--logo-ink);
+  --color-logo-paper: var(--logo-paper);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -71,9 +77,14 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.141 0.005 285.823);
 
-  --primary: oklch(
-    0.379 0.1 262
-  ); /* navy — placeholder brand until WiseSafety provides its colors */
+  /* Logo colours, exact, the same in both themes. Only for the logo and decorative brand details. */
+  --logo-green: oklch(0.74 0.102 136.4); /* #8dba79, ring */
+  --logo-blue: oklch(0.545 0.079 258.3); /* #53719e, ring */
+  --logo-lime: oklch(0.787 0.138 127.9); /* #a0ca65, the "S" */
+  --logo-ink: oklch(0.141 0.005 285.823); /* the "W" */
+  --logo-paper: oklch(1 0 0);
+
+  --primary: oklch(0.474 0.076 260.8); /* logo blue, deeper (#435c87): 6.7:1 with white */
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.967 0.001 286.375); /* zinc-100 */
   --secondary-foreground: oklch(0.21 0.006 285.885); /* zinc-900 */
@@ -81,6 +92,8 @@
   --muted-foreground: oklch(0.552 0.016 285.938); /* zinc-500 */
   --accent: oklch(0.967 0.001 286.375);
   --accent-foreground: oklch(0.21 0.006 285.885);
+  /* Logo green, darkened for text: labels and small details on light backgrounds (≥ 4.5:1 on muted). */
+  --highlight: oklch(0.52 0.11 135);
 
   --destructive: oklch(0.577 0.245 27.325); /* red-600 */
   --destructive-foreground: oklch(0.985 0 0);
@@ -92,15 +105,15 @@
   --info-foreground: oklch(0.985 0 0);
 
   /* Dark bands of the public site (hero, footer), the same in light and dark mode. */
-  --inverse: oklch(0.225 0.045 262); /* deep navy */
+  --inverse: oklch(0.28 0.05 258); /* deep steel blue, from the logo blue */
   --inverse-foreground: oklch(0.985 0 0);
-  --inverse-muted-foreground: oklch(0.82 0.02 262); /* light navy grey */
-  --inverse-primary: oklch(0.83 0.095 80); /* warm gold */
-  --inverse-ring: oklch(0.83 0.095 80); /* focus ring on dark bands: navy would vanish */
+  --inverse-muted-foreground: oklch(0.84 0.02 258); /* light steel grey */
+  --inverse-primary: oklch(0.8 0.13 128); /* logo lime */
+  --inverse-ring: oklch(0.8 0.13 128); /* focus ring on dark bands: blue would vanish */
 
   --border: oklch(0.92 0.004 286.32); /* zinc-200 */
   --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.5 0.12 262); /* lighter navy */
+  --ring: oklch(0.545 0.079 258.3); /* logo blue */
 }
 
 .dark {
@@ -111,7 +124,7 @@
   --popover: oklch(0.21 0.006 285.885);
   --popover-foreground: oklch(0.985 0 0);
 
-  --primary: oklch(0.8 0.09 255); /* light navy blue */
+  --primary: oklch(0.76 0.08 258); /* light steel blue */
   --primary-foreground: oklch(0.141 0.005 285.823);
   --secondary: oklch(0.274 0.006 286.033); /* zinc-800 */
   --secondary-foreground: oklch(0.985 0 0);
@@ -119,6 +132,7 @@
   --muted-foreground: oklch(0.705 0.015 286.067); /* zinc-400 */
   --accent: oklch(0.274 0.006 286.033);
   --accent-foreground: oklch(0.985 0 0);
+  --highlight: oklch(0.8 0.13 128); /* logo lime */
 
   --destructive: oklch(0.704 0.191 22.216); /* red-400 */
   --destructive-foreground: oklch(0.141 0.005 285.823);
@@ -129,15 +143,23 @@
   --info: oklch(0.746 0.16 232.661); /* sky-400 */
   --info-foreground: oklch(0.141 0.005 285.823);
 
-  --inverse: oklch(0.24 0.045 262); /* deep navy: stands out from the zinc-950 page */
+  --inverse: oklch(0.3 0.05 258); /* deep steel blue: stands out from the zinc-950 page */
   --inverse-foreground: oklch(0.985 0 0);
-  --inverse-muted-foreground: oklch(0.82 0.02 262);
-  --inverse-primary: oklch(0.83 0.095 80);
-  --inverse-ring: oklch(0.83 0.095 80);
+  --inverse-muted-foreground: oklch(0.84 0.02 258);
+  --inverse-primary: oklch(0.8 0.13 128);
+  --inverse-ring: oklch(0.8 0.13 128);
 
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.8 0.09 255);
+  --ring: oklch(0.76 0.08 258);
+}
+
+/* SVG gradient stops of the logo ring (Tailwind has no stop-color utilities). */
+@utility stop-logo-green {
+  stop-color: var(--logo-green);
+}
+@utility stop-logo-blue {
+  stop-color: var(--logo-blue);
 }
 
 @layer base {

@@ -1,8 +1,7 @@
-import { ShieldCheckIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { BrandMark } from './BrandMark';
 
-// Placeholder logo until WiseSafety provides its own (public-website spec §10): a shield and
-// the brand name with "Wise" in bold. Brand names are not translated.
+// Brand names are not translated. "Safety" takes the green of the logo's "S".
 const WISE = 'Wise';
 const SAFETY = 'Safety';
 
@@ -12,17 +11,21 @@ type WordmarkProps = {
   tone?: 'default' | 'inverse';
 };
 
-/** The WiseSafety logo as text. Colors follow the surrounding text; the shield uses the brand. */
+/** The WiseSafety logo: the "WS" symbol and the brand name. */
 export function Wordmark({ className, tone = 'default' }: WordmarkProps) {
   return (
-    <span className={cn('inline-flex items-center gap-2 text-lg tracking-tight', className)}>
-      <ShieldCheckIcon
-        className={cn('size-6', tone === 'inverse' ? 'text-inverse-primary' : 'text-primary')}
-        aria-hidden
-      />
+    <span className={cn('inline-flex items-center gap-2.5 text-lg tracking-tight', className)}>
+      <BrandMark className="size-9" />
       <span>
         <span className="font-semibold">{WISE}</span>
-        <span className="font-normal">{SAFETY}</span>
+        <span
+          className={cn(
+            'font-medium',
+            tone === 'inverse' ? 'text-inverse-primary' : 'text-highlight',
+          )}
+        >
+          {SAFETY}
+        </span>
       </span>
     </span>
   );

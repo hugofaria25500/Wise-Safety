@@ -42,7 +42,7 @@ export function HomeServices() {
                 <ul className="mt-6 divide-y border-t">
                   {t(`home.services.${area}.items`, { returnObjects: true }).map((item) => (
                     <li key={item} className="flex gap-3 py-3 text-sm">
-                      <CheckIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                      <CheckIcon className="mt-0.5 size-4 shrink-0 text-highlight" aria-hidden />
                       {item}
                     </li>
                   ))}
