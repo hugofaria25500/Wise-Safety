@@ -13,6 +13,9 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,target=/root/.cache/pnpm pnpm install --frozen-lockfile
 
 COPY . .
+# Public origin for canonical URLs and link previews (e.g. https://wisesafety.pt). Empty = localhost.
+ARG VITE_SITE_URL=""
+ENV VITE_SITE_URL=$VITE_SITE_URL
 RUN pnpm build
 
 # ---- Runtime ----

@@ -35,8 +35,9 @@ beforeEach(() => {
   useAuthStore.setState({ status: 'anonymous', accessToken: null, user: null });
 });
 
-afterEach(() => {
+afterEach(async () => {
   cleanup();
+  await i18n.changeLanguage('en'); // public pages switch the language to their URL's
   server.resetHandlers();
   db.reset();
   localStorage.clear();

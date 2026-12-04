@@ -1,1 +1,1 @@
-export { NotFoundPage as default } from '../NotFoundPage';
+export { NotFoundPage as default } from '@/components/NotFoundPage';

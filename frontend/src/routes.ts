@@ -4,12 +4,14 @@ import { type RouteConfig, index, layout, route } from '@react-router/dev/routes
 import { academyRoutes } from './features/academy/routes';
 import { authRoutes } from './features/auth/routes';
 import { organizationRoutes } from './features/organizations/routes';
+import { siteRoutes } from './features/site/routes';
 
 /** All routes. Each feature exports its own; this file only assembles them. Paths are from src/. */
 export default [
+  index('app/routes/home.tsx'),
+  ...siteRoutes,
   layout('app/routes/guest.tsx', authRoutes),
   layout('app/routes/authenticated.tsx', [
-    index('app/routes/home.tsx'),
     ...academyRoutes,
     route('admin', 'app/routes/admin.tsx', [
       index('app/routes/admin-index.tsx'),

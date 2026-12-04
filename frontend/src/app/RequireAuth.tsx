@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router';
 import { FullPageLoader } from '@/components/FullPageLoader';
-import { useAuthStore } from '@/stores/auth-store';
+import { useRestoreSession } from '@/hooks/useRestoreSession';
 
 /** Protects a route: anonymous users go to /login and come back here after logging in. */
 export function RequireAuth({ children }: { children: ReactNode }) {
-  const status = useAuthStore((state) => state.status);
+  const status = useRestoreSession();
   const location = useLocation();
 
   if (status === 'unknown') return <FullPageLoader />;

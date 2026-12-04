@@ -18,7 +18,7 @@ describe('route guards', () => {
 
     renderApp('/academia');
     expect(await screen.findByRole('status')).toHaveTextContent('Loading…');
-    await refreshSession(); // what App does on start
+    await refreshSession(); // what the guard started on mount
 
     expect(
       await screen.findByRole('heading', { name: 'My courses', level: 1 }),

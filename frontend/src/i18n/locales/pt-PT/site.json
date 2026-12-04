@@ -1,0 +1,89 @@
+{
+  "nav": {
+    "label": "Navegação do site",
+    "services": "Serviços",
+    "experience": "Experiência",
+    "academy": "Academia",
+    "contact": "Contactos",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "home": "WiseSafety, página inicial"
+  },
+  "language": {
+    "label": "Idioma",
+    "pt": "Português",
+    "en": "English"
+  },
+  "home": {
+    "metaTitle": "WiseSafety | Segurança para eventos e edifícios",
+    "metaDescription": "Planos de segurança para eventos, gestão de multidões e segurança contra incêndio em edifícios. Consultoria, projetos, auditorias e formação em Portugal, Espanha e Angola.",
+    "hero": {
+      "eyebrow": "Segurança para eventos e edifícios",
+      "title": "Planeamos a segurança para que tudo o resto aconteça",
+      "lead": "Da avaliação de risco ao dia do evento, da conceção do edifício à inspeção: acompanhamos cada projeto com método, experiência no terreno e diálogo próximo com as autoridades.",
+      "primaryCta": "Pedir contacto",
+      "secondaryCta": "Conhecer os serviços"
+    },
+    "facts": {
+      "label": "A WiseSafety em números",
+      "since": { "value": "2014", "label": "Ano de fundação" },
+      "experience": { "value": "20+", "label": "Anos de experiência da equipa" },
+      "countries": { "value": "3", "label": "Países: Portugal, Espanha e Angola" }
+    },
+    "services": {
+      "title": "Duas áreas, o mesmo rigor",
+      "lead": "Trabalhamos com promotores, municípios, empresas e gestores de espaços, desde a primeira reunião até ao último relatório.",
+      "events": {
+        "title": "Eventos",
+        "description": "Segurança para festivais, concertos, eventos desportivos e grandes ajuntamentos.",
+        "items": [
+          "Planos de segurança e emergência",
+          "Gestão e modelação de multidões",
+          "Apoio ao licenciamento",
+          "Articulação com forças de segurança e proteção civil"
+        ]
+      },
+      "buildings": {
+        "title": "Edifícios",
+        "description": "Segurança contra incêndio ao longo de toda a vida do edifício.",
+        "items": [
+          "Projetos de segurança contra incêndio (SCIE)",
+          "Medidas de autoproteção",
+          "Auditorias e preparação para inspeções",
+          "Planos de emergência, formação e simulacros"
+        ]
+      },
+      "cta": "Falar sobre um projeto"
+    },
+    "experience": {
+      "title": "Experiência onde a pressão é maior",
+      "lead": "Estivemos nos bastidores de alguns dos maiores eventos realizados na Península Ibérica, onde cada decisão conta e não há margem para improviso.",
+      "items": [
+        "Grandes festivais de música",
+        "Digressões internacionais de estádio",
+        "Grandes eventos desportivos e religiosos",
+        "Recintos e edifícios com elevada ocupação"
+      ]
+    },
+    "academy": {
+      "eyebrow": "WiseSafety Academy",
+      "title": "Formação em segurança, ao ritmo de cada equipa",
+      "lead": "Cursos em vídeo, questionários e acompanhamento do progresso para colaboradores de empresas e estudantes parceiros.",
+      "cta": "Entrar na Academia"
+    },
+    "contact": {
+      "title": "Vamos falar sobre o seu projeto?",
+      "lead": "Conte-nos o que precisa. Respondemos com uma proposta clara e à medida.",
+      "email": "Enviar email",
+      "call": "Ligar"
+    }
+  },
+  "footer": {
+    "tagline": "Segurança para eventos e edifícios.",
+    "contacts": "Contactos",
+    "follow": "Siga-nos",
+    "academy": "WiseSafety Academy",
+    "academyLink": "Entrar na Academia",
+    "rights": "© {{year}} WiseSafety. Todos os direitos reservados."
+  }
+}

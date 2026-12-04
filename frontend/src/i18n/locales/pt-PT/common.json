@@ -1,11 +1,11 @@
 {
-  "appName": "WiseSafety",
   "skipToContent": "Saltar para o conteúdo",
   "loading": "A carregar…",
   "nav": {
     "main": "Navegação principal",
     "academy": "As minhas formações",
-    "admin": "Administração"
+    "admin": "Administração",
+    "site": "Site da WiseSafety"
   },
   "actions": {
     "save": "Guardar",

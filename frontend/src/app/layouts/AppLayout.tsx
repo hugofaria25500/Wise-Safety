@@ -1,8 +1,9 @@
-import { ShieldCheckIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet } from 'react-router';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { Wordmark } from '@/components/Wordmark';
+import { toSiteLanguage } from '@/features/site';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/stores/auth-store';
 import { UserMenu } from './UserMenu';
@@ -15,7 +16,7 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 
 /** Layout for logged-in pages: header with navigation + page content. */
 export function AppLayout() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const isAdmin = useAuthStore((state) => state.user?.role === 'ADMIN');
 
   return (
@@ -28,9 +29,9 @@ export function AppLayout() {
       </a>
       <header className="border-b">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4 md:px-6 lg:px-8">
-          <Link to="/" className="flex items-center gap-2 font-semibold">
-            <ShieldCheckIcon className="size-5 text-primary" aria-hidden />
-            {t('appName')}
+          {/* The logo leads back to the public site, in the user's language. */}
+          <Link to={`/${toSiteLanguage(i18n.language)}`} aria-label={t('nav.site')}>
+            <Wordmark />
           </Link>
           <nav aria-label={t('nav.main')} className="flex flex-1 gap-1">
             <NavLink to="/academia" className={navLinkClass}>

@@ -78,7 +78,7 @@ export default defineConfig([
 
   // Route modules: the router reads these named exports next to the component.
   {
-    files: ['src/root.tsx'],
+    files: ['src/root.tsx', 'src/features/*/pages/**', 'src/features/*/layouts/**'],
     rules: {
       'react-refresh/only-export-components': ['error', { allowExportNames: ['meta', 'links'] }],
     },
