@@ -64,6 +64,7 @@
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
+  --radius-panel: calc(var(--radius) * 3);
   --radius-xl: calc(var(--radius) * 1.5);
 }
 

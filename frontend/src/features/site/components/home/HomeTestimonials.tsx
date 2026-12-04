@@ -21,7 +21,7 @@ export function HomeTestimonials() {
   });
 
   return (
-    <section id="testimonials" className="bg-linear-to-b from-background via-muted to-background">
+    <section id="testimonials" className="mx-3 rounded-panel bg-muted md:mx-4">
       <div className="mx-auto grid max-w-7xl animate-reveal gap-12 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-12 lg:gap-16 lg:px-8">
         <div className="lg:col-span-4">
           <SiteEyebrow>{t('home.testimonials.eyebrow')}</SiteEyebrow>
