@@ -1,5 +1,11 @@
 # Test profile. The database comes from Testcontainers (see support/TestcontainersConfiguration).
+spring:
+  messages:
+    basename: i18n/messages,i18n/test-messages # adds a test-only email
+
 app:
+  mail:
+    scheduler-enabled: false # tests call EmailOutboxService directly
   security:
     jwt:
       secret: test-only-secret-not-used-anywhere-else-0123456789

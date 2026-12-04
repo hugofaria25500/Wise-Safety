@@ -30,6 +30,9 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  messages:
+    basename: i18n/messages
+    fallback-to-system-locale: false # unknown language → messages.properties (English)
   mail: # SMTP: Brevo in prod, Mailpit in dev (ADR 0007)
     host: ${MAIL_HOST:localhost}
     port: ${MAIL_PORT:1025}
@@ -80,6 +83,10 @@ app:
       allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
     refresh-cookie:
       secure: ${COOKIE_SECURE:true}
+  mail: # outbox sender (ADR 0007); SMTP is under spring.mail
+    from: ${MAIL_FROM:WiseSafety <no-reply@wisesafety.local>}
+    daily-limit: ${MAIL_DAILY_LIMIT:280}
+    batch-size: 20
   storage: # S3 API: Cloudflare R2 in prod, RustFS in dev/tests (ADR 0006, 0012)
     endpoint: ${STORAGE_ENDPOINT:}
     public-endpoint: ${STORAGE_PUBLIC_ENDPOINT:}
