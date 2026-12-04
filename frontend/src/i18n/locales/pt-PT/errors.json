@@ -1,0 +1,47 @@
+{
+  "unknown": "Algo correu mal. Tenta novamente.",
+  "network": { "unavailable": "Não foi possível contactar o servidor. Verifica a ligação." },
+  "server": { "error": "O servidor teve um problema. Tenta mais tarde." },
+  "request": {
+    "failed": "O pedido falhou. Tenta novamente.",
+    "invalid": "O pedido é inválido.",
+    "invalidSort": "Opção de ordenação inválida."
+  },
+  "resource": {
+    "notFound": "Não encontrado.",
+    "conflict": "Isto entra em conflito com dados existentes.",
+    "stale": "Outra pessoa alterou isto entretanto. Foi carregada a versão mais recente."
+  },
+  "validation": { "failed": "Alguns campos são inválidos." },
+  "auth": {
+    "unauthorized": "A tua sessão expirou. Inicia sessão novamente.",
+    "forbidden": "Não tens permissão para fazer isto.",
+    "invalidCredentials": "Email ou palavra-passe errados.",
+    "invalidRefreshToken": "A tua sessão expirou. Inicia sessão novamente.",
+    "email": {
+      "required": "Indica o teu email.",
+      "invalid": "Indica um email válido.",
+      "tooLong": "O email é demasiado longo."
+    },
+    "password": {
+      "required": "Indica a tua palavra-passe.",
+      "length": "Usa entre 8 e 128 caracteres.",
+      "mismatch": "As palavras-passe não coincidem."
+    },
+    "displayName": {
+      "required": "Indica o teu nome.",
+      "tooLong": "O nome é demasiado longo."
+    }
+  },
+  "user": { "emailAlreadyUsed": "Já existe uma conta com este email." },
+  "project": {
+    "notFound": "Projeto não encontrado.",
+    "nameAlreadyExists": "Já tens um projeto com este nome.",
+    "archived": "Projetos arquivados não podem ser alterados.",
+    "name": {
+      "required": "Indica um nome.",
+      "tooLong": "Usa no máximo 120 caracteres."
+    },
+    "description": { "tooLong": "Usa no máximo 2000 caracteres." }
+  }
+}

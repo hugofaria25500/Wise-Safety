@@ -1,0 +1,53 @@
+import { screen } from '@testing-library/react';
+import { DEMO_PASSWORD, DEMO_USER } from '@/test/msw/db';
+import { renderApp } from '@/test/render';
+
+async function goToLogin(route = '/login') {
+  const view = renderApp(route);
+  await screen.findByRole('heading', { name: 'Welcome back' });
+  return view;
+}
+
+describe('LoginPage', () => {
+  it('shows field errors when submitted empty', async () => {
+    const { user } = await goToLogin();
+
+    await user.click(screen.getByRole('button', { name: 'Log in' }));
+
+    expect(await screen.findByText('Enter your email.')).toBeInTheDocument();
+    expect(screen.getByText('Enter your password.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('shows one generic message for wrong credentials', async () => {
+    const { user } = await goToLogin();
+
+    await user.type(screen.getByLabelText('Email'), DEMO_USER.email);
+    await user.type(screen.getByLabelText('Password'), 'WrongPassword!');
+    await user.click(screen.getByRole('button', { name: 'Log in' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Wrong email or password.');
+  });
+
+  it('logs in and goes to the page the user wanted', async () => {
+    const { user, router } = await goToLogin('/login?redirect=%2Fprojects%3Fq%3Dsite');
+
+    await user.type(screen.getByLabelText('Email'), DEMO_USER.email);
+    await user.type(screen.getByLabelText('Password'), DEMO_PASSWORD);
+    await user.click(screen.getByRole('button', { name: 'Log in' }));
+
+    expect(await screen.findByRole('heading', { name: 'Projects', level: 1 })).toBeInTheDocument();
+    expect(router.state.location.search).toBe('?q=site');
+  });
+
+  it('ignores redirects to other sites', async () => {
+    const { user, router } = await goToLogin('/login?redirect=https%3A%2F%2Fevil.example');
+
+    await user.type(screen.getByLabelText('Email'), DEMO_USER.email);
+    await user.type(screen.getByLabelText('Password'), DEMO_PASSWORD);
+    await user.click(screen.getByRole('button', { name: 'Log in' }));
+
+    await screen.findByRole('heading', { name: 'Projects', level: 1 });
+    expect(router.state.location.pathname).toBe('/projects');
+  });
+});

@@ -1,0 +1,10 @@
+# Test profile. The database comes from Testcontainers (see support/TestcontainersConfiguration).
+app:
+  security:
+    jwt:
+      secret: test-only-secret-not-used-anywhere-else-0123456789
+
+logging:
+  level:
+    root: WARN
+    com.example.app: INFO

@@ -1,0 +1,49 @@
+{
+  "list": {
+    "title": "Projetos",
+    "description": "Organiza o teu trabalho em projetos.",
+    "create": "Novo projeto",
+    "emptyTitle": "Ainda não há projetos",
+    "emptyDescription": "Cria o teu primeiro projeto para começar.",
+    "noResultsTitle": "Nenhum projeto encontrado",
+    "noResultsDescription": "Experimenta outra pesquisa ou filtro.",
+    "clearFilters": "Limpar filtros",
+    "updated": "Atualizado {{date}}",
+    "noDescription": "Sem descrição"
+  },
+  "filters": {
+    "search": "Pesquisar projetos",
+    "searchPlaceholder": "Pesquisar pelo nome…",
+    "status": "Estado",
+    "all": "Todos os estados"
+  },
+  "status": {
+    "ACTIVE": "Ativo",
+    "ARCHIVED": "Arquivado"
+  },
+  "actions": {
+    "menu": "Ações para {{name}}",
+    "edit": "Editar",
+    "archive": "Arquivar",
+    "delete": "Eliminar"
+  },
+  "form": {
+    "createTitle": "Novo projeto",
+    "editTitle": "Editar projeto",
+    "description": "Os projetos agrupam trabalho relacionado.",
+    "name": "Nome",
+    "descriptionField": "Descrição",
+    "descriptionHint": "Opcional."
+  },
+  "delete": {
+    "title": "Eliminar \"{{name}}\"?",
+    "description": "O projeto será eliminado permanentemente. Esta ação não pode ser anulada.",
+    "confirm": "Eliminar projeto"
+  },
+  "toast": {
+    "created": "Projeto criado.",
+    "updated": "Projeto guardado.",
+    "archived": "Projeto arquivado.",
+    "deleted": "Projeto eliminado."
+  }
+}

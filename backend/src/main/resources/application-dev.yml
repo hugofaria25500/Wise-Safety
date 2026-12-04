@@ -1,0 +1,17 @@
+# Local development. Activated by docker compose / `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev`.
+
+spring:
+  datasource:
+    password: ${DB_PASSWORD:app}
+
+app:
+  security:
+    jwt:
+      # DEV ONLY — insecure, public value. Production must set JWT_SECRET (validated at startup).
+      secret: ${JWT_SECRET:dev-only-insecure-secret-change-me-0123456789}
+    refresh-cookie:
+      secure: ${COOKIE_SECURE:false} # local dev runs on http
+
+logging:
+  level:
+    com.example.app: DEBUG

@@ -1,0 +1,46 @@
+{
+  "appName": "App",
+  "skipToContent": "Skip to content",
+  "loading": "Loading…",
+  "nav": {
+    "main": "Main navigation",
+    "projects": "Projects"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "retry": "Try again",
+    "back": "Back"
+  },
+  "userMenu": {
+    "label": "Account menu",
+    "logout": "Log out"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "label": "Language",
+    "pt-PT": "Português",
+    "en": "English"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{total}}"
+  },
+  "errorState": {
+    "title": "Something went wrong"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for doesn't exist or was moved.",
+    "home": "Go to the home page"
+  }
+}

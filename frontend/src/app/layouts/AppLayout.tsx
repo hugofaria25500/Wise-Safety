@@ -1,0 +1,52 @@
+import { FolderKanbanIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Link, NavLink, Outlet } from 'react-router';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { ThemeToggle } from '@/components/ThemeToggle';
+import { cn } from '@/lib/utils';
+import { UserMenu } from './UserMenu';
+
+/** Layout for logged-in pages: header with navigation + page content. */
+export function AppLayout() {
+  const { t } = useTranslation();
+
+  return (
+    <div className="min-h-svh bg-background">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
+      >
+        {t('skipToContent')}
+      </a>
+      <header className="border-b">
+        <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4 md:px-6 lg:px-8">
+          <Link to="/" className="flex items-center gap-2 font-semibold">
+            <FolderKanbanIcon className="size-5 text-primary" aria-hidden />
+            {t('appName')}
+          </Link>
+          <nav aria-label={t('nav.main')} className="flex flex-1 gap-1">
+            <NavLink
+              to="/projects"
+              className={({ isActive }) =>
+                cn(
+                  'rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
+                  isActive && 'bg-accent text-accent-foreground',
+                )
+              }
+            >
+              {t('nav.projects')}
+            </NavLink>
+          </nav>
+          <div className="flex items-center gap-1">
+            <LanguageSwitcher />
+            <ThemeToggle />
+            <UserMenu />
+          </div>
+        </div>
+      </header>
+      <main id="main" className="mx-auto max-w-7xl space-y-6 px-4 py-8 md:px-6 lg:px-8">
+        <Outlet />
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,46 @@
+{
+  "appName": "App",
+  "skipToContent": "Saltar para o conteúdo",
+  "loading": "A carregar…",
+  "nav": {
+    "main": "Navegação principal",
+    "projects": "Projetos"
+  },
+  "actions": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "retry": "Tentar novamente",
+    "back": "Voltar"
+  },
+  "userMenu": {
+    "label": "Menu da conta",
+    "logout": "Terminar sessão"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
+  "language": {
+    "label": "Idioma",
+    "pt-PT": "Português",
+    "en": "English"
+  },
+  "pagination": {
+    "label": "Paginação",
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "pageOf": "Página {{page}} de {{total}}"
+  },
+  "errorState": {
+    "title": "Algo correu mal"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "A página que procuras não existe ou foi movida.",
+    "home": "Ir para o início"
+  }
+}

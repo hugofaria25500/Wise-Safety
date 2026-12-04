@@ -1,0 +1,51 @@
+# Weekly dependency update PRs. Minor/patch updates are grouped to keep the noise low;
+# majors come one by one (they may need code changes or an ADR).
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /backend
+    schedule: { interval: weekly }
+    groups:
+      backend-minor:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm # works with pnpm-lock.yaml
+    directory: /frontend
+    schedule: { interval: weekly }
+    groups:
+      frontend-minor:
+        update-types: [minor, patch]
+    ignore:
+      # Pinned on purpose — see docs/adr/0003-frontend-api-contract-and-tooling.md.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+      - dependency-name: "@eslint/js"
+        update-types: [version-update:semver-major]
+
+  # Major versions of runtimes and the database are upgraded by hand, on purpose:
+  # - Node and Java: stay on LTS releases (Node 24, Java 25), not every new major.
+  # - PostgreSQL: a major upgrade needs a data migration (pg_upgrade or dump/restore).
+  - package-ecosystem: docker
+    directories: [/infra/backend, /infra/frontend]
+    schedule: { interval: weekly }
+    ignore:
+      - dependency-name: node
+        update-types: [version-update:semver-major]
+      - dependency-name: eclipse-temurin
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule: { interval: weekly }
+    ignore:
+      - dependency-name: postgres
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions:
+        patterns: ["*"]

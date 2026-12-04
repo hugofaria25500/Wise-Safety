@@ -1,0 +1,37 @@
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ---- Secrets (never commit) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# ---- Claude Code (personal settings) ----
+.claude/settings.local.json
+CLAUDE.local.md
+
+# ---- Backend (Maven) ----
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# ---- Frontend (Node) ----
+node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+*.tsbuildinfo
+
+# ---- Logs ----
+*.log
+logs/

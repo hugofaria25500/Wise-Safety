@@ -1,0 +1,86 @@
+---
+paths:
+  - "frontend/**"
+---
+
+# Styling & design system rules
+
+The design system lives in **tokens** (CSS variables in `frontend/src/styles/globals.css`, exposed to Tailwind via `@theme`).
+To rebrand a project, change the tokens — never hunt for hardcoded values in components.
+
+## Golden rule
+**No hardcoded design values in components.** No hex colors, no `px` values, no arbitrary Tailwind values (`w-[37px]`, `text-[#333]`), no inline styles. If a value is missing, add a token.
+
+## Colors (semantic tokens)
+Use the **semantic** name, never the raw palette (`bg-primary`, not `bg-indigo-600`). Values are OKLCH in `globals.css`, with the Tailwind color they come from in a comment.
+
+| Token | Use for |
+|---|---|
+| `background` / `foreground` | Page background / default text |
+| `card` / `card-foreground` | Surfaces (cards, panels) |
+| `muted` / `muted-foreground` | Subtle backgrounds, secondary text |
+| `primary` / `primary-foreground` | Main actions, brand (default: indigo) |
+| `secondary` / `secondary-foreground` | Secondary actions |
+| `accent` / `accent-foreground` | Hover/selected states |
+| `destructive` / `destructive-foreground` | Delete, errors |
+| `success`, `warning`, `info` (+ `-foreground`) | Status messages and badges |
+| `border`, `input`, `ring` | Borders, input borders, focus ring |
+
+Base palette: **zinc** neutrals + one brand color. Every token has a light and a dark value (`.dark` class on `<html>`).
+Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructive">`.
+
+## Typography
+- **UI font:** Inter (variable). **Code/numbers in tables:** JetBrains Mono. Both self-hosted via `@fontsource-variable` (no external font requests).
+- Use only this scale (Tailwind defaults):
+
+| Use | Class |
+|---|---|
+| Page title (h1) | `text-2xl font-semibold tracking-tight` (mobile) → `md:text-3xl` |
+| Section title (h2) | `text-xl font-semibold tracking-tight` |
+| Card title (h3) | `text-lg font-medium` |
+| Body | `text-sm` (app UI default) / `text-base` (long reading) |
+| Secondary / helper | `text-sm text-muted-foreground` |
+| Caption / labels | `text-xs font-medium` |
+
+- Weights: 400 (normal), 500 (medium), 600 (semibold). Avoid 700+ in UI.
+- One `h1` per page. Heading levels never skip (h1 → h2 → h3).
+- Numbers in tables: `tabular-nums`.
+
+## Spacing & layout
+- **4px grid** — Tailwind spacing scale only (`p-4` = 16px). Common steps: `1, 2, 3, 4, 6, 8, 12, 16`.
+- Prefer `gap-*` on flex/grid over margins between siblings.
+- Page container: `mx-auto max-w-7xl px-4 md:px-6 lg:px-8`. Vertical page rhythm: `space-y-6`.
+- Mobile-first: base classes for mobile, then `sm: md: lg: xl:`.
+
+## Shape & depth
+- Radius tokens: `rounded-sm` (badges), `rounded-md` (inputs, buttons), `rounded-lg` (cards, dialogs). Base `--radius: 0.5rem`.
+- Shadows: subtle only — `shadow-xs` (inputs), `shadow-sm` (cards), `shadow-lg` (popovers/dialogs).
+- Borders: `border` with `border-border` token, 1px.
+
+## Components
+- Use **shadcn/ui** primitives from `components/ui/`. Add new ones with `pnpm dlx shadcn@latest add <name>`.
+- Need a variant? Extend the component's `cva` variants — don't fork the component or override with one-off classes everywhere.
+- Icons: **lucide-react**, sized `size-4` (inline) or `size-5` (standalone). Decorative icons get `aria-hidden`.
+- Feedback: toasts (sonner) for async results; inline messages for form errors; dialogs only for confirmation of destructive actions.
+
+## Motion
+- Short and purposeful: `transition-colors` / `duration-150`–`200`. No animation longer than 300ms in UI.
+- Respect `prefers-reduced-motion` (`motion-safe:` / `motion-reduce:`).
+
+## Dark mode
+- Class strategy (`.dark` on `<html>`), stored in the Zustand theme store, default follows the system.
+- Never use `dark:` with raw colors — semantic tokens already switch. `dark:` only for rare exceptions.
+
+## Accessibility (WCAG 2.2 AA — mandatory)
+- Text contrast ≥ 4.5:1 (≥ 3:1 for large text and UI borders). Tokens are chosen to pass; don't lower opacity on text.
+- Everything works with keyboard only. Visible focus: `focus-visible:ring-2 ring-ring ring-offset-2` (built into ui components).
+- Semantic HTML first: `<button>` for actions, `<a>` for navigation, `<label>` for inputs, landmarks (`header`, `nav`, `main`).
+- Every input has a label; errors linked with `aria-describedby`; icon-only buttons have `aria-label`.
+- Touch targets ≥ 24×24px (prefer 40px for primary actions).
+- Images: meaningful `alt`, or `alt=""` if decorative.
+
+## i18n
+- All visible text via `t('namespace:key')` (i18next). Namespaces per feature (`projects`, `auth`, `common`).
+- Keys in dot.case describing meaning: `projects:list.emptyTitle`.
+- Add every key to **both** `pt-PT` and `en` files in the same change.
+- Dates, numbers and currency via `Intl` formatters in `lib/format.ts` (locale-aware), never manual string building.

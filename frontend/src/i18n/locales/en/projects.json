@@ -1,0 +1,49 @@
+{
+  "list": {
+    "title": "Projects",
+    "description": "Organize your work in projects.",
+    "create": "New project",
+    "emptyTitle": "No projects yet",
+    "emptyDescription": "Create your first project to get started.",
+    "noResultsTitle": "No projects found",
+    "noResultsDescription": "Try a different search or filter.",
+    "clearFilters": "Clear filters",
+    "updated": "Updated {{date}}",
+    "noDescription": "No description"
+  },
+  "filters": {
+    "search": "Search projects",
+    "searchPlaceholder": "Search by name…",
+    "status": "Status",
+    "all": "All statuses"
+  },
+  "status": {
+    "ACTIVE": "Active",
+    "ARCHIVED": "Archived"
+  },
+  "actions": {
+    "menu": "Actions for {{name}}",
+    "edit": "Edit",
+    "archive": "Archive",
+    "delete": "Delete"
+  },
+  "form": {
+    "createTitle": "New project",
+    "editTitle": "Edit project",
+    "description": "Projects group related work.",
+    "name": "Name",
+    "descriptionField": "Description",
+    "descriptionHint": "Optional."
+  },
+  "delete": {
+    "title": "Delete \"{{name}}\"?",
+    "description": "This permanently deletes the project. This can't be undone.",
+    "confirm": "Delete project"
+  },
+  "toast": {
+    "created": "Project created.",
+    "updated": "Project saved.",
+    "archived": "Project archived.",
+    "deleted": "Project deleted."
+  }
+}

@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+  "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+  "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<!--
+  Project rules that the formatter (google-java-format via Spotless) cannot enforce.
+  Layout/whitespace is NOT checked here: Spotless owns formatting.
+  Rules mirror .claude/rules/backend-java.md.
+-->
+<module name="Checker">
+  <property name="severity" value="error"/>
+  <property name="charset" value="UTF-8"/>
+
+  <module name="BeforeExecutionExclusionFileFilter">
+    <property name="fileNamePattern" value=".*[\\/]generated-sources[\\/].*"/>
+  </module>
+
+  <module name="TreeWalker">
+    <!-- Imports -->
+    <module name="AvoidStarImport"/>
+    <module name="UnusedImports"/>
+    <module name="IllegalImport">
+      <!-- No Lombok (ADR 0001) -->
+      <property name="illegalPkgs" value="lombok"/>
+    </module>
+
+    <!-- Naming -->
+    <module name="TypeName"/>
+    <module name="MethodName"/>
+    <module name="LocalVariableName"/>
+    <module name="MemberName"/>
+    <module name="ParameterName"/>
+    <module name="ConstantName">
+      <!-- Allow the conventional SLF4J logger name -->
+      <property name="format" value="^(log|[A-Z][A-Z0-9]*(_[A-Z0-9]+)*)$"/>
+    </module>
+
+    <!-- Code smells -->
+    <module name="EmptyCatchBlock"/>
+    <module name="EqualsHashCode"/>
+    <module name="SimplifyBooleanExpression"/>
+    <module name="SimplifyBooleanReturn"/>
+    <module name="OneStatementPerLine"/>
+    <module name="MissingSwitchDefault"/>
+    <module name="FallThrough"/>
+
+    <!-- Use SLF4J, not System.out / printStackTrace -->
+    <module name="RegexpSinglelineJava">
+      <property name="format" value="System\.(out|err)\.print"/>
+      <property name="message" value="Use an SLF4J logger instead of System.out/err."/>
+      <property name="ignoreComments" value="true"/>
+    </module>
+    <module name="RegexpSinglelineJava">
+      <property name="format" value="\.printStackTrace\(\)"/>
+      <property name="message" value="Log the exception with SLF4J instead of printStackTrace()."/>
+      <property name="ignoreComments" value="true"/>
+    </module>
+  </module>
+
+  <!-- Field injection is accepted in tests (Spring test convention) -->
+  <module name="SuppressionSingleFilter">
+    <property name="files" value="[\\/]src[\\/]test[\\/]"/>
+    <property name="id" value="noAutowired"/>
+  </module>
+
+  <!-- Constructor injection only: no @Autowired in production code -->
+  <module name="RegexpSingleline">
+    <property name="id" value="noAutowired"/>
+    <property name="format" value="^\s*@Autowired"/>
+    <property name="message" value="Use constructor injection (single constructor, no @Autowired)."/>
+  </module>
+</module>

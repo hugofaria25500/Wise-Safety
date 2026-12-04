@@ -1,0 +1,22 @@
+# Production. Every secret comes from the environment; the app fails to start if one is missing.
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+management:
+  server:
+    port: 8081 # actuator on an internal-only port (not published by Docker)
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  structured:
+    format:
+      console: ecs # JSON logs, correlationId included from MDC
