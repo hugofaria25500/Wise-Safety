@@ -4,14 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FormAlert } from '@/components/FormAlert';
 import { TextField } from '@/components/TextField';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { FieldGroup } from '@/components/ui/field';
 import { applyServerErrors } from '@/lib/form-errors';
 import { useLogin } from '../hooks/useAuthActions';
@@ -38,10 +31,10 @@ export function LoginPage() {
   });
 
   return (
-    <Card>
-      <CardHeader>
+    <Card size="lg" className="shadow-sm">
+      <CardHeader className="text-center">
         <CardTitle>
-          <h1 className="text-xl font-semibold tracking-tight">{t('login.title')}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{t('login.title')}</h1>
         </CardTitle>
         <CardDescription>{t('login.description')}</CardDescription>
       </CardHeader>
@@ -64,12 +57,10 @@ export function LoginPage() {
               {...form.register('password')}
             />
           </FieldGroup>
-        </CardContent>
-        <CardFooter className="mt-6">
-          <Button type="submit" className="w-full" disabled={login.isPending}>
+          <Button type="submit" size="lg" className="mt-8 w-full" disabled={login.isPending}>
             {t('login.submit')}
           </Button>
-        </CardFooter>
+        </CardContent>
       </form>
     </Card>
   );

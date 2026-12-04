@@ -5,14 +5,7 @@ import { Link, useSearchParams } from 'react-router';
 import { FormAlert } from '@/components/FormAlert';
 import { TextField } from '@/components/TextField';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { FieldGroup } from '@/components/ui/field';
 import { applyServerErrors } from '@/lib/form-errors';
 import { useRegister } from '../hooks/useAuthActions';
@@ -40,10 +33,10 @@ export function RegisterPage() {
   });
 
   return (
-    <Card>
-      <CardHeader>
+    <Card size="lg" className="shadow-sm">
+      <CardHeader className="text-center">
         <CardTitle>
-          <h1 className="text-xl font-semibold tracking-tight">{t('register.title')}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{t('register.title')}</h1>
         </CardTitle>
         <CardDescription>{t('register.description')}</CardDescription>
       </CardHeader>
@@ -80,12 +73,10 @@ export function RegisterPage() {
               {...form.register('confirmPassword')}
             />
           </FieldGroup>
-        </CardContent>
-        <CardFooter className="mt-6 flex flex-col gap-4">
-          <Button type="submit" className="w-full" disabled={register.isPending}>
+          <Button type="submit" size="lg" className="mt-8 w-full" disabled={register.isPending}>
             {t('register.submit')}
           </Button>
-          <p className="text-sm text-muted-foreground">
+          <p className="mt-6 text-center text-sm text-muted-foreground">
             {t('register.hasAccount')}{' '}
             <Link
               to={{ pathname: '/login', search: searchParams.toString() }}
@@ -94,7 +85,7 @@ export function RegisterPage() {
               {t('register.loginLink')}
             </Link>
           </p>
-        </CardFooter>
+        </CardContent>
       </form>
     </Card>
   );
