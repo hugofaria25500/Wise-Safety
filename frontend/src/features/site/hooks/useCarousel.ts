@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type FocusEvent } from 'react';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 type CarouselOptions = {
@@ -15,20 +15,21 @@ export function useCarousel(count: number, { intervalMs }: CarouselOptions) {
   const [isPaused, setIsPaused] = useState(false);
   const [isHeld, setIsHeld] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
-  const isPlaying = !isPaused && !prefersReducedMotion;
+  const canPlay = !prefersReducedMotion && count > 1;
+  const isPlaying = !isPaused && canPlay;
   const isMoving = isPlaying && !isHeld;
 
   const goTo = useCallback(
     (target: number) => {
-      setIndex(((target % count) + count) % count);
+      if (count > 0) setIndex(((target % count) + count) % count);
     },
     [count],
   );
   const next = useCallback(() => {
-    setIndex((current) => (current + 1) % count);
+    if (count > 0) setIndex((current) => (current + 1) % count);
   }, [count]);
   const previous = useCallback(() => {
-    setIndex((current) => (current - 1 + count) % count);
+    if (count > 0) setIndex((current) => (current - 1 + count) % count);
   }, [count]);
 
   useEffect(() => {
@@ -48,9 +49,11 @@ export function useCarousel(count: number, { intervalMs }: CarouselOptions) {
     isPlaying,
     /** Whether it is advancing right now: screen readers hear the changes only when it isn't. */
     isMoving,
-    canPlay: !prefersReducedMotion,
+    canPlay,
     togglePlaying: () => {
-      setIsPaused((paused) => !paused);
+      // Pressing play is an explicit request to rotate, so it overrides the hover/focus hold.
+      if (isPaused) setIsHeld(false);
+      setIsPaused(!isPaused);
     },
     /** Spread on the carousel: hovering or focusing it holds the current slide. */
     holdHandlers: {
@@ -63,8 +66,9 @@ export function useCarousel(count: number, { intervalMs }: CarouselOptions) {
       onFocus: () => {
         setIsHeld(true);
       },
-      onBlur: () => {
-        setIsHeld(false);
+      onBlur: (event: FocusEvent<HTMLElement>) => {
+        // Moving focus between the carousel's own buttons keeps it held.
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsHeld(false);
       },
     },
   };

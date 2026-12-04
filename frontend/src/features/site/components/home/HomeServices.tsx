@@ -56,7 +56,7 @@ export function HomeServices() {
             >
               {/* The logo gradient slides in along the top edge on hover. */}
               <span
-                className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-logo-green to-logo-blue transition-transform duration-300 group-hover:scale-x-100"
+                className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-logo-green to-logo-blue transition-transform duration-300 group-hover:scale-x-100 motion-reduce:transition-none"
                 aria-hidden
               />
               <span className="flex size-12 items-center justify-center rounded-lg bg-highlight/10 text-highlight transition-colors duration-300 group-hover:bg-highlight group-hover:text-background">

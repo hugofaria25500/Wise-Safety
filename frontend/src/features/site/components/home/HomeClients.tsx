@@ -58,11 +58,11 @@ export function HomeClients() {
       <div className="group mt-12 space-y-6 overflow-hidden motion-reduce:hidden">
         {ROWS.map((row, rowIndex) => (
           <div
-            key={row[0]}
+            key={rowIndex}
             className={cn(
               'flex w-max',
               rowIndex === 0 ? 'animate-marquee' : 'animate-marquee-reverse',
-              'group-focus-within:motion-paused group-hover:motion-paused',
+              'group-hover:motion-paused',
               isPaused && 'motion-paused',
             )}
           >

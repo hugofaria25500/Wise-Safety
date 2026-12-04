@@ -1,4 +1,5 @@
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon, QuoteIcon } from 'lucide-react';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { useCarousel } from '@/features/site/hooks/useCarousel';
@@ -11,6 +12,7 @@ const SLIDE_MS = 8000;
 export function HomeTestimonials() {
   const { t } = useTranslation('site');
   const testimonials = t('home.testimonials.items', { returnObjects: true });
+  const titleId = useId();
   const carousel = useCarousel(testimonials.length, { intervalMs: SLIDE_MS });
   const current = testimonials[carousel.index] ?? testimonials[0];
   const position = t('home.testimonials.position', {
@@ -23,7 +25,10 @@ export function HomeTestimonials() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-12 lg:gap-16 lg:px-8">
         <div className="lg:col-span-4">
           <SiteEyebrow>{t('home.testimonials.eyebrow')}</SiteEyebrow>
-          <h2 className="mt-6 font-serif text-3xl font-normal tracking-tight text-balance md:text-4xl">
+          <h2
+            id={titleId}
+            className="mt-6 font-serif text-3xl font-normal tracking-tight text-balance md:text-4xl"
+          >
             {t('home.testimonials.title')}
           </h2>
         </div>
@@ -31,7 +36,7 @@ export function HomeTestimonials() {
         <div
           className="lg:col-span-8"
           aria-roledescription={t('home.testimonials.carousel')}
-          aria-label={t('home.testimonials.title')}
+          aria-labelledby={titleId}
           role="region"
           {...carousel.holdHandlers}
         >

@@ -1,4 +1,5 @@
 import { act, renderHook } from '@testing-library/react';
+import type { FocusEvent } from 'react';
 import { useCarousel } from './useCarousel';
 
 describe('useCarousel', () => {
@@ -65,6 +66,42 @@ describe('useCarousel', () => {
     act(() => {
       vi.advanceTimersByTime(1000);
     });
+    expect(result.current.index).toBe(1);
+  });
+
+  it('holds while focus moves inside it and resumes when focus leaves', () => {
+    const { result } = renderHook(() => useCarousel(3, { intervalMs: 1000 }));
+    const carousel = document.createElement('div');
+    const button = carousel.appendChild(document.createElement('button'));
+    const blur = (relatedTarget: Element | null) =>
+      ({ currentTarget: carousel, relatedTarget }) as unknown as FocusEvent<HTMLElement>;
+
+    act(() => {
+      result.current.holdHandlers.onFocus();
+      result.current.holdHandlers.onBlur(blur(button));
+    });
+    expect(result.current.isMoving).toBe(false);
+
+    act(() => {
+      result.current.holdHandlers.onBlur(blur(null));
+    });
+    expect(result.current.isMoving).toBe(true);
+  });
+
+  it('starts moving when play is pressed, even while hovered', () => {
+    const { result } = renderHook(() => useCarousel(3, { intervalMs: 1000 }));
+    act(() => {
+      result.current.togglePlaying();
+      result.current.holdHandlers.onMouseEnter();
+    });
+
+    act(() => {
+      result.current.togglePlaying();
+    });
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+
     expect(result.current.index).toBe(1);
   });
 

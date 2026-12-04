@@ -142,21 +142,18 @@ describe('HomePage', () => {
     );
   });
 
-  it('lists the reference clients once for screen readers', async () => {
+  it('hides the repeated marquee copy of the reference clients from screen readers', async () => {
     renderApp('/pt');
     await screen.findByRole('heading', { level: 1 });
 
     const clients = screen
       .getByRole('heading', { level: 2, name: 'Organizações que confiam em nós' })
       .closest('section')!;
-    // The still list and the first marquee copy are both in the DOM (CSS shows one); the second
-    // marquee copy is hidden from assistive tech.
-    expect(within(clients).getAllByText('Altice Arena')).toHaveLength(3);
-    expect(
-      within(clients)
-        .getAllByRole('listitem')
-        .filter((item) => item.textContent === 'Altice Arena'),
-    ).toHaveLength(2);
+    // Three copies in the DOM: the still list, the moving list and its repeat (CSS shows either
+    // the still list or the moving one, depending on reduced motion).
+    const copies = within(clients).getAllByText('Altice Arena');
+    expect(copies).toHaveLength(3);
+    expect(copies.filter((copy) => copy.closest('[aria-hidden="true"]'))).toHaveLength(1);
     expect(
       within(clients).getByRole('button', { name: 'Pausar animação dos clientes' }),
     ).toBeInTheDocument();
