@@ -6,17 +6,17 @@ import { renderApp, signIn } from '@/test/render';
 
 describe('route guards', () => {
   it('sends anonymous users to login, remembering where they wanted to go', async () => {
-    const { router } = renderApp('/academia?q=site');
+    const { router } = renderApp('/formacao?q=site');
 
     expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
-    expect(router.state.location.search).toBe('?redirect=%2Facademia%3Fq%3Dsite');
+    expect(router.state.location.search).toBe('?redirect=%2Fformacao%3Fq%3Dsite');
   });
 
   it('waits for the session to be restored from the refresh cookie', async () => {
     db.state.hasRefreshCookie = true;
     useAuthStore.setState({ status: 'unknown' }); // page just loaded
 
-    renderApp('/academia');
+    renderApp('/formacao');
     expect(await screen.findByRole('status')).toHaveTextContent('Loading…');
     await refreshSession(); // what the guard started on mount
 
@@ -43,7 +43,7 @@ describe('route guards', () => {
 
   it('logs out from the user menu', async () => {
     signIn();
-    const { user } = renderApp('/academia');
+    const { user } = renderApp('/formacao');
     await screen.findByRole('heading', { name: 'My courses', level: 1 });
 
     await user.click(screen.getByRole('button', { name: 'Account menu' }));

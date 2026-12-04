@@ -2,7 +2,7 @@ import { safeRedirectPath } from './safe-redirect';
 
 describe('safeRedirectPath', () => {
   it('accepts paths inside the app', () => {
-    expect(safeRedirectPath('/academia?q=a')).toBe('/academia?q=a');
+    expect(safeRedirectPath('/formacao?q=a')).toBe('/formacao?q=a');
   });
 
   it.each([null, undefined, '', 'https://evil.example', '//evil.example', '/\\evil.example'])(

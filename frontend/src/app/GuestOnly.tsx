@@ -11,7 +11,7 @@ export function GuestOnly({ children }: { children: ReactNode }) {
 
   if (status === 'unknown') return <FullPageLoader />;
   if (status === 'authenticated') {
-    return <Navigate to={safeRedirectPath(searchParams.get('redirect'), '/academia')} replace />;
+    return <Navigate to={safeRedirectPath(searchParams.get('redirect'), '/formacao')} replace />;
   }
   return children;
 }

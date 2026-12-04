@@ -1,7 +1,7 @@
 import type { MetaFunction } from 'react-router';
 import i18n from '@/i18n';
 import { HomeAbout } from '../components/home/HomeAbout';
-import { HomeAcademy } from '../components/home/HomeAcademy';
+import { HomeTraining } from '../components/home/HomeTraining';
 import { HomeClients } from '../components/home/HomeClients';
 import { HomeCommitment } from '../components/home/HomeCommitment';
 import { HomeContact } from '../components/home/HomeContact';
@@ -38,7 +38,7 @@ export function HomePage() {
       <HomeProSafe />
       <HomeTestimonials />
       <HomeClients />
-      <HomeAcademy />
+      <HomeTraining />
       <HomeContact />
     </>
   );

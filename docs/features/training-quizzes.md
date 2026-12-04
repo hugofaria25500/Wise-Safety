@@ -1,4 +1,4 @@
-# Feature: Academy quizzes and final exams
+# Feature: Training quizzes and final exams
 
 - **Status:** Approved
 - **Owner:** Hugo Faria
@@ -34,7 +34,7 @@ Each module ends with a quiz, and each course can end with a final exam. Both dr
 | Action | Who |
 |---|---|
 | Manage question banks and quiz settings | ADMIN |
-| Start / answer / submit an attempt | Enrolled USER, quiz unlocked ([Progress](academy-progress.md)) |
+| Start / answer / submit an attempt | Enrolled USER, quiz unlocked ([Progress](training-progress.md)) |
 | See own attempts | USER |
 | See all attempts and question stats | ADMIN |
 

@@ -15,6 +15,6 @@ export function RequireRole({
   children: ReactNode;
 }) {
   const userRole = useAuthStore((state) => state.user?.role);
-  if (userRole !== requiredRole) return <Navigate to="/academia" replace />;
+  if (userRole !== requiredRole) return <Navigate to="/formacao" replace />;
   return children;
 }

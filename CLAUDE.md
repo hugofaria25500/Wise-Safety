@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-**WiseSafety**: the company's public website and the private **WiseSafety Academy** (video training, quizzes, progress, admin metrics).
+**WiseSafety**: the company's public website and the private **training area** ("Formação": video training, quizzes, progress, admin metrics).
 **React + TypeScript (Vite)** frontend, **Java 25 / Spring Boot 4** backend, **PostgreSQL**, all wired with **Docker**. Started from an AI-ready boilerplate ([ADR 0011](docs/adr/0011-project-initialized.md)).
 Keep it consistent: copy existing patterns, never invent new ones silently. What we're building: [docs/features/](docs/features/README.md).
 

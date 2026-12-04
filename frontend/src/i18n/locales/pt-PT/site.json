@@ -6,7 +6,7 @@
     "commitment": "Compromisso",
     "clients": "Clientes",
     "contact": "Contactos",
-    "academy": "Academia",
+    "training": "Formação",
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu",
     "home": "WiseSafety, página inicial"
@@ -20,7 +20,7 @@
     "hero": "Público num concerto em recinto coberto, com o palco iluminado ao fundo",
     "events": "Multidão num estádio durante um grande evento",
     "principles": "Três profissionais reunidos à volta de uma mesa",
-    "academy": "Formador a apresentar a um grupo numa sala de formação",
+    "training": "Formador a apresentar a um grupo numa sala de formação",
     "sintra": "Palácio da Pena, em Sintra"
   },
   "home": {
@@ -211,11 +211,11 @@
       "eyebrow": "Clientes de referência",
       "title": "Organizações que confiam em nós"
     },
-    "academy": {
-      "eyebrow": "WiseSafety Academy",
+    "training": {
+      "eyebrow": "Formação",
       "title": "Partilhar conhecimento é também proteger",
       "lead": "A nossa plataforma de formação reúne cursos em vídeo e questionários para colaboradores de empresas e estudantes de instituições parceiras, com acompanhamento do progresso de cada pessoa.",
-      "cta": "Entrar na Academia"
+      "cta": "Aceder à Formação"
     },
     "contact": {
       "eyebrow": "Contactos",
@@ -231,8 +231,8 @@
     "tagline": "Segurança para eventos e edifícios.",
     "contacts": "Contactos",
     "follow": "Siga-nos",
-    "academy": "WiseSafety Academy",
-    "academyLink": "Entrar na Academia",
+    "training": "Formação",
+    "trainingLink": "Aceder à Formação",
     "rights": "© {{year}} WiseSafety. Todos os direitos reservados."
   }
 }

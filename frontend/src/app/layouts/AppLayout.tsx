@@ -34,8 +34,8 @@ export function AppLayout() {
             <Wordmark />
           </Link>
           <nav aria-label={t('nav.main')} className="flex flex-1 gap-1">
-            <NavLink to="/academia" className={navLinkClass}>
-              {t('nav.academy')}
+            <NavLink to="/formacao" className={navLinkClass}>
+              {t('nav.training')}
             </NavLink>
             {isAdmin && (
               <NavLink to="/admin" className={navLinkClass}>

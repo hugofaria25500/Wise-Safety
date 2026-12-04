@@ -7,5 +7,5 @@ Stock photos used as placeholders until WiseSafety provides its own. All come fr
 | `hero-*.webp`        | Home hero          | https://unsplash.com/photos/KdHgDnhT59o |
 | `events-*.webp`      | Experience band    | https://unsplash.com/photos/JHsBV3nOF5k |
 | `principles-*.webp`  | Commitment section | https://unsplash.com/photos/Qzw2nMdXMMQ |
-| `academy-*.webp`     | Academy section    | https://unsplash.com/photos/SvYifX5HkeQ |
+| `training-*.webp`    | Training section   | https://unsplash.com/photos/SvYifX5HkeQ |
 | `sintra-*.webp`      | Contact section    | https://unsplash.com/photos/J6iO-LkYnUQ |

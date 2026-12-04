@@ -1,11 +1,11 @@
-# Feature: Academy accounts and invitations
+# Feature: Training accounts and invitations
 
 - **Status:** Approved
 - **Owner:** Hugo Faria
 - **Date:** 2026-12-04
 
 ## 1. Goal
-Only people invited by WiseSafety can use the Academy. Staff create accounts in the admin panel. The trainee gets an email link to set a password. Nobody can sign up alone.
+Only people invited by WiseSafety can use the training area. Staff create accounts in the admin panel. The trainee gets an email link to set a password. Nobody can sign up alone.
 
 ## 2. User stories
 - As a WiseSafety admin, I want to invite a trainee by email, choosing their organization and courses, so that they get access without me handling passwords.

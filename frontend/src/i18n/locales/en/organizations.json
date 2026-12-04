@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Organizations",
-    "description": "Companies and universities whose people take the Academy courses.",
+    "description": "Companies and universities whose people take our training courses.",
     "create": "New organization",
     "loading": "Loading organizations",
     "emptyTitle": "No organizations yet",

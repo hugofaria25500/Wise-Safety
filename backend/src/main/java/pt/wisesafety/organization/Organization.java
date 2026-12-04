@@ -8,8 +8,9 @@ import jakarta.persistence.Table;
 import pt.wisesafety.shared.persistence.BaseEntity;
 
 /**
- * A company or university whose people are trained in the Academy. This is the reference feature:
- * copy its shape (entity, repository, service, controller, mapper, DTOs, tests) for new features.
+ * A company or university whose people are trained in the training area. This is the reference
+ * feature: copy its shape (entity, repository, service, controller, mapper, DTOs, tests) for new
+ * features.
  */
 @Entity
 @Table(name = "organizations")

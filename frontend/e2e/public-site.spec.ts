@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('a visitor lands on the Portuguese home page and goes to the Academy login', async ({
+test('a visitor lands on the Portuguese home page and goes to the Training login', async ({
   page,
 }) => {
   await page.goto('/');
@@ -20,8 +20,8 @@ test('a visitor lands on the Portuguese home page and goes to the Academy login'
     'Safety for the places and moments that bring people together',
   );
 
-  await page.getByRole('link', { name: 'Academy', exact: true }).first().click();
-  await expect(page).toHaveURL(/\/login\?redirect=%2Facademia$/);
+  await page.getByRole('link', { name: 'Training', exact: true }).first().click();
+  await expect(page).toHaveURL(/\/login\?redirect=%2Fformacao$/);
   await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
 });
 
@@ -52,6 +52,6 @@ test('old and root URLs redirect to the right language', async ({ request }) => 
 test('robots.txt keeps the private areas out of search engines', async ({ request }) => {
   const robots = await (await request.get('/robots.txt')).text();
 
-  expect(robots).toContain('Disallow: /academia');
+  expect(robots).toContain('Disallow: /formacao');
   expect(robots).toContain('Disallow: /admin');
 });

@@ -1,4 +1,4 @@
-# Feature: Academy metrics dashboard
+# Feature: Training metrics dashboard
 
 - **Status:** Approved
 - **Owner:** Hugo Faria

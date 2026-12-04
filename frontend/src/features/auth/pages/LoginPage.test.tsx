@@ -30,7 +30,7 @@ describe('LoginPage', () => {
   });
 
   it('logs in and goes to the page the user wanted', async () => {
-    const { user, router } = await goToLogin('/login?redirect=%2Facademia%3Fq%3Dsite');
+    const { user, router } = await goToLogin('/login?redirect=%2Fformacao%3Fq%3Dsite');
 
     await user.type(screen.getByLabelText('Email'), DEMO_USER.email);
     await user.type(screen.getByLabelText('Password'), DEMO_PASSWORD);
@@ -50,6 +50,6 @@ describe('LoginPage', () => {
     await user.click(screen.getByRole('button', { name: 'Log in' }));
 
     await screen.findByRole('heading', { name: 'My courses', level: 1 });
-    expect(router.state.location.pathname).toBe('/academia');
+    expect(router.state.location.pathname).toBe('/formacao');
   });
 });

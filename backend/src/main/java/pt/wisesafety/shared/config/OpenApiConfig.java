@@ -31,7 +31,7 @@ public class OpenApiConfig {
             new Info()
                 .title("WiseSafety API")
                 .version("v1")
-                .description("REST API of the WiseSafety website and Academy."))
+                .description("REST API of the WiseSafety website and training area."))
         .components(
             new Components()
                 .addSecuritySchemes(

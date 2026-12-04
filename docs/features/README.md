@@ -9,10 +9,10 @@ Status flow: `Draft` → `Approved` → `Implemented`.
 | Feature | Status |
 |---|---|
 | [Authentication](authentication.md) | Implemented |
-| [Academy accounts and invitations](academy-accounts.md) | Approved |
-| [Academy courses, modules and videos](academy-courses.md) | Approved |
-| [Academy progress and unlocking](academy-progress.md) | Approved |
-| [Academy quizzes and final exams](academy-quizzes.md) | Approved |
-| [Academy metrics dashboard](academy-metrics.md) | Approved |
+| [Training accounts and invitations](training-accounts.md) | Approved |
+| [Training courses, modules and videos](training-courses.md) | Approved |
+| [Training progress and unlocking](training-progress.md) | Approved |
+| [Training quizzes and final exams](training-quizzes.md) | Approved |
+| [Training metrics dashboard](training-metrics.md) | Approved |
 | [Public website](public-website.md) | Approved |
 | [Publications (news, case studies, events)](publications.md) | Approved |

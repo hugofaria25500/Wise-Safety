@@ -14,7 +14,7 @@
   <artifactId>wise-safety</artifactId>
   <version>0.0.1-SNAPSHOT</version>
   <name>wise-safety</name>
-  <description>WiseSafety website and Academy API</description>
+  <description>WiseSafety website and training API</description>
 
   <properties>
     <java.version>25</java.version>

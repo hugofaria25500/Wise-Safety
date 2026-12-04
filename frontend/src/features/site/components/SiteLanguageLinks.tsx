@@ -20,7 +20,7 @@ export function SiteLanguageLinks({ className }: SiteLanguageLinksProps) {
           key={language}
           to={switchLanguagePath(pathname, language)}
           onClick={() => {
-            // Choosing a language here is a real preference: the Academy follows it too.
+            // Choosing a language here is a real preference: the training area follows it too.
             void i18n.changeLanguage(SITE_LANGUAGES[language]);
           }}
           lang={SITE_LANGUAGES[language]}

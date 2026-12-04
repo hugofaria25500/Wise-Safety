@@ -71,7 +71,7 @@ export function SiteHeader() {
             variant={isSolid ? 'default' : 'inverse'}
             className="hidden lg:inline-flex"
           >
-            <Link to="/academia">{t('nav.academy')}</Link>
+            <Link to="/formacao">{t('nav.training')}</Link>
           </Button>
           <Button
             variant="ghost"
@@ -111,7 +111,7 @@ export function SiteHeader() {
           <div className="mt-3 flex items-center justify-between gap-3 border-t pt-4">
             <SiteLanguageLinks />
             <Button asChild>
-              <Link to="/academia">{t('nav.academy')}</Link>
+              <Link to="/formacao">{t('nav.training')}</Link>
             </Button>
           </div>
         </nav>

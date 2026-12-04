@@ -1,7 +1,7 @@
 {
   "openapi" : "3.1.0",
   "info" : {
-    "description" : "REST API of the WiseSafety website and Academy.",
+    "description" : "REST API of the WiseSafety website and training area.",
     "title" : "WiseSafety API",
     "version" : "v1"
   },
