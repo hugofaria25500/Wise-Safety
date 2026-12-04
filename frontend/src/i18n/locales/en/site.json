@@ -6,7 +6,7 @@
     "commitment": "Commitment",
     "clients": "Clients",
     "contact": "Contact",
-    "academy": "Academy",
+    "training": "Training",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "home": "WiseSafety, home page"
@@ -20,7 +20,7 @@
     "hero": "Audience at a concert in a covered arena, with the lit stage in the background",
     "events": "Crowd in a stadium during a major event",
     "principles": "Three professionals meeting around a table",
-    "academy": "Trainer presenting to a group in a training room",
+    "training": "Trainer presenting to a group in a training room",
     "sintra": "Pena Palace, in Sintra"
   },
   "home": {
@@ -211,11 +211,11 @@
       "eyebrow": "Reference clients",
       "title": "Organisations that trust us"
     },
-    "academy": {
-      "eyebrow": "WiseSafety Academy",
+    "training": {
+      "eyebrow": "Training",
       "title": "Sharing knowledge is also a way to protect",
       "lead": "Our training platform brings together video courses and quizzes for company staff and students of partner institutions, following each person's progress.",
-      "cta": "Enter the Academy"
+      "cta": "Go to Training"
     },
     "contact": {
       "eyebrow": "Contact",
@@ -231,8 +231,8 @@
     "tagline": "Safety for events and buildings.",
     "contacts": "Contact",
     "follow": "Follow us",
-    "academy": "WiseSafety Academy",
-    "academyLink": "Enter the Academy",
+    "training": "Training",
+    "trainingLink": "Go to Training",
     "rights": "© {{year}} WiseSafety. All rights reserved."
   }
 }

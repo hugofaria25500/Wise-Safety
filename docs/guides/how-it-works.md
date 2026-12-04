@@ -291,7 +291,7 @@ src/
 ├── components/   shared UI (ui/ = shadcn primitives)
 ├── features/
 │   ├── auth/
-│   └── academy/   ← one folder per feature
+│   └── training/   ← one folder per feature
 ├── i18n/  lib/  hooks/  stores/  styles/
 ```
 Like the backend: **by feature**. A feature exposes a small public API through its `index.ts`.

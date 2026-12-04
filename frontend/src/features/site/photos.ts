@@ -13,7 +13,7 @@ export const SITE_PHOTOS = {
   },
   events: { widths: [640, 1024, 1600], width: 1600, height: 1067 },
   principles: { widths: [640, 1024, 1600], width: 1600, height: 900 },
-  academy: { widths: [640, 1024, 1600], width: 1600, height: 900 },
+  training: { widths: [640, 1024, 1600], width: 1600, height: 900 },
   sintra: { widths: [640, 1024, 1600], width: 1600, height: 2000 },
 } as const;
 

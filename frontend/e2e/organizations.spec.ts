@@ -35,5 +35,5 @@ test('a trainee cannot open the admin area', async ({ signedInPage: page }) => {
 
   await page.goto('/admin/organizacoes');
 
-  await expect(page).toHaveURL(/\/academia$/);
+  await expect(page).toHaveURL(/\/formacao$/);
 });

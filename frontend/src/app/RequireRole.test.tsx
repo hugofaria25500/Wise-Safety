@@ -7,7 +7,7 @@ describe('RequireRole', () => {
     const { router } = renderApp('/admin/organizacoes');
 
     await vi.waitFor(() => {
-      expect(router.state.location.pathname).toBe('/academia');
+      expect(router.state.location.pathname).toBe('/formacao');
     });
     expect(screen.queryByRole('link', { name: 'Administration' })).not.toBeInTheDocument();
   });

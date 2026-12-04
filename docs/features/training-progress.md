@@ -1,4 +1,4 @@
-# Feature: Academy progress and unlocking
+# Feature: Training progress and unlocking
 
 - **Status:** Approved
 - **Owner:** Hugo Faria
@@ -43,18 +43,18 @@ Trainees see clearly how far they are in each course. The rules make sure conten
 | course_completions | user_id, course_id, completed_at, final_score |
 
 - Heartbeats **update one row per user/video** in place. No raw event log, so the table stays small: ≈5,000 users × ≈15 videos = 75k rows.
-- `watched_segments` is used for the drop-off metrics ([Metrics](academy-metrics.md)).
+- `watched_segments` is used for the drop-off metrics ([Metrics](training-metrics.md)).
 
 ## 6. API
 | Method | Path | Notes |
 |---|---|---|
 | PUT | /api/v1/videos/{id}/progress | Heartbeat every 15 s, on pause and on leaving: `{positionSeconds, playbackRate}`. 403 `video.locked`, 422 `progress.implausible` |
-| GET | /api/v1/courses/{id} | Includes lock state and progress (see [Courses](academy-courses.md)) |
+| GET | /api/v1/courses/{id} | Includes lock state and progress (see [Courses](training-courses.md)) |
 
 ## 7. UI
 - Course page: a progress bar and a list of modules with their state (concluído / em curso / bloqueado + reason "Conclui o módulo anterior").
 - Player: resumes at `last_position`, the seek bar shows the watched part, a "Concluído ✓" toast at 95%, and a "Próximo vídeo" / "Fazer o quiz" button at the end.
-- Dashboard `/academia`: courses in progress first, then a "continue where you left off" card.
+- Dashboard `/formacao`: courses in progress first, then a "continue where you left off" card.
 
 ## 8. Edge cases & errors
 - Two tabs playing the same video → the higher `max_position` wins and segments are merged (OR of bits).

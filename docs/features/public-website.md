@@ -10,7 +10,7 @@ Replace the current one-page site with a modern, fast, multilingual site that:
 - ranks for its services,
 - turns visitors into contact requests.
 
-The navbar links to the private **WiseSafety Academy**.
+The navbar links to the private **training area** ("Formação").
 
 ## 2. Problems with the current site (analysis 2026-12-04)
 - A one-page site with anchors: no indexable page per service.
@@ -21,7 +21,7 @@ The navbar links to the private **WiseSafety Academy**.
 ## 3. Sitemap
 | Route (`/pt/...`, `/en/...`) | Content |
 |---|---|
-| `/` Home | Hero (event video or photo), presentation with the key numbers, the nine services, our commitment and values, landmark events, ProSafe teaser, testimonials, reference clients, Academy, contact CTA. Latest publications and featured case studies join when [Publications](publications.md) exists |
+| `/` Home | Hero (event video or photo), presentation with the key numbers, the nine services, our commitment and values, landmark events, ProSafe teaser, testimonials, reference clients, training (Formação) teaser, contact CTA. Latest publications and featured case studies join when [Publications](publications.md) exists |
 | `/servicos/eventos` + one page per service | Event safety plans, crowd management, licensing support, liaison with authorities |
 | `/servicos/edificios` + one page per service | Internal safety plans (SCIE), self-protection measures, fire-safety projects, SCIE audits, ANPC inspection, civil-protection plans, training and drills |
 | `/casos` and `/casos/:slug` | Case studies (from [Publications](publications.md)) |
@@ -30,7 +30,7 @@ The navbar links to the private **WiseSafety Academy**.
 | `/sobre` | History (since 2014), team, values, certifications if any |
 | `/contactos` | Form by request type, phones, email, map (Sintra) |
 | `/privacidade`, `/termos`, `/cookies` | Real legal texts (to be written or reviewed by WiseSafety) |
-| Navbar → **Academia** | Goes to `/academia` (login if not authenticated) |
+| Navbar → **Formação** | Goes to `/formacao` (login if not authenticated) |
 
 ## 4. Business rules
 - Languages: `pt-PT` (default) and `en`, with every text translated through i18n. The Spanish version is dropped: old `/es/` URLs redirect (301) to `/en/`.
@@ -38,7 +38,7 @@ The navbar links to the private **WiseSafety Academy**.
   - unique title and description per page,
   - one `h1`,
   - `hreflang`, Open Graph image, sitemap and JSON-LD `Organization`.
-- **Contact form:** name, email, phone (optional), organization, request type (Eventos / Edifícios / Software / Academia / Outro), message, consent checkbox.
+- **Contact form:** name, email, phone (optional), organization, request type (Eventos / Edifícios / Software / Formação / Outro), message, consent checkbox.
   - Spam protection: **Cloudflare Turnstile** (free) + a honeypot field.
   - Saved to the DB **and** emailed to WiseSafety ([ADR 0007](../adr/0007-transactional-email.md)).
   - Visible in the admin panel `/admin/contactos`.
@@ -49,7 +49,7 @@ The navbar links to the private **WiseSafety Academy**.
   - Images in AVIF/WebP with `srcset`; the hero video muted, compressed and lazy.
 - **Accessibility:** WCAG 2.2 AA (contrast, keyboard, alt text, no auto-advancing carousels without a pause button).
 - **Design:**
-  - The brand stays "WiseSafety". The training area is branded "WiseSafety Academy".
+  - The brand stays "WiseSafety". The training area is called "Formação" (en: "Training"; renamed from "Academy" on 2026-12-04).
   - New visual identity on the existing logo. A design proposal is approved before implementation (`ui-designer` agent).
 
 ## 5. Permissions
@@ -64,7 +64,7 @@ All public pages are public. Contact messages are visible to ADMIN only.
 | GET | /robots.txt | A static file in `frontend/public/`: it never changes at runtime. It will point to the sitemap once that exists. |
 
 ## 7. UI
-Built with the existing design system (Tailwind + shadcn/ui tokens), re-themed with WiseSafety colors. Public layout: transparent-on-hero sticky navbar, language switcher, "Academia" button, rich footer (contacts, social links: LinkedIn, Instagram).
+Built with the existing design system (Tailwind + shadcn/ui tokens), re-themed with WiseSafety colors. Public layout: transparent-on-hero sticky navbar, language switcher, "Formação" button, rich footer (contacts, social links: LinkedIn, Instagram).
 
 ## 8. Edge cases
 - Turnstile unavailable → the form shows a friendly error and the email/phone as an alternative.

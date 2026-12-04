@@ -83,10 +83,10 @@ export function SiteFooter() {
 
         <div className="space-y-3 text-sm">
           <h2 className="text-xs font-semibold tracking-wide text-inverse-foreground uppercase">
-            {t('footer.academy')}
+            {t('footer.training')}
           </h2>
-          <Link to="/academia" className={linkClass}>
-            {t('footer.academyLink')}
+          <Link to="/formacao" className={linkClass}>
+            {t('footer.trainingLink')}
           </Link>
         </div>
       </div>

@@ -7,13 +7,13 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1)
 
-The new **wisesafety.pt** website and the private **WiseSafety Academy**: video training for company employees and university students, with module quizzes, final exams, progress tracking and an admin panel with metrics.
+The new **wisesafety.pt** website and the private **training area** ("Formação"): video training for company employees and university students, with module quizzes, final exams, progress tracking and an admin panel with metrics.
 
 | Part | What it does | Spec |
 |---|---|---|
 | Public website | Services, case studies, news and events, contacts (PT/EN) | [public-website](docs/features/public-website.md), [publications](docs/features/publications.md) |
-| Academy | Invite-only training: courses of shared modules, videos, quizzes, final exam | [accounts](docs/features/academy-accounts.md), [courses](docs/features/academy-courses.md), [progress](docs/features/academy-progress.md), [quizzes](docs/features/academy-quizzes.md) |
-| Admin panel | Users, organizations, content, publications, metrics | [metrics](docs/features/academy-metrics.md) |
+| Training | Invite-only training: courses of shared modules, videos, quizzes, final exam | [accounts](docs/features/training-accounts.md), [courses](docs/features/training-courses.md), [progress](docs/features/training-progress.md), [quizzes](docs/features/training-quizzes.md) |
+| Admin panel | Users, organizations, content, publications, metrics | [metrics](docs/features/training-metrics.md) |
 
 Built for **AI-assisted development** with [Claude Code](https://docs.claude.com/en/docs/claude-code): the rules, agents, skills and guardrails are in `.claude/`.
 
@@ -78,7 +78,7 @@ cd Wise-Safety-Academy
 docker compose up --build
 ```
 
-Open **http://localhost:3000** for the public site (it redirects to `/pt`). Click **Academia** and sign in with a demo account (password **Password123!**): **demo@example.com** (trainee) or **admin@example.com** (WiseSafety admin, sees **Administration**).
+Open **http://localhost:3000** for the public site (it redirects to `/pt`). Click **Formação** and sign in with a demo account (password **Password123!**): **demo@example.com** (trainee) or **admin@example.com** (WiseSafety admin, sees **Administration**).
 
 | Service | URL |
 |---|---|
@@ -135,7 +135,7 @@ Jobs only run when their area changed. `main` only accepts pull requests whose c
 
 ```
 ├── backend/            Spring Boot API, organised by feature (auth, user, shared, …)
-├── frontend/           React SPA, organised by feature (features/auth, features/academy, …)
+├── frontend/           React SPA, organised by feature (features/auth, features/training, …)
 │   └── e2e/            Playwright end-to-end tests
 ├── infra/              Dockerfiles and nginx configuration
 ├── docs/

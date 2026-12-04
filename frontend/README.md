@@ -37,7 +37,7 @@ src/
 │   └── *.tsx             shared app components (PageHeader, EmptyState, TextField, ...)
 ├── features/
 │   ├── auth/             login, register, logout
-│   ├── academy/          the trainee's courses
+│   ├── training/         the trainee's courses
 │   └── organizations/    ← REFERENCE FEATURE — copy this shape
 ├── hooks/                shared hooks (useErrorMessage, useDebouncedValue, useApplyTheme)
 ├── i18n/                 i18next setup + locales/{pt-PT,en}/<namespace>.json

@@ -1,4 +1,4 @@
-# Feature: Academy courses, modules and videos
+# Feature: Training courses, modules and videos
 
 - **Status:** Approved
 - **Owner:** Hugo Faria
@@ -15,7 +15,7 @@ WiseSafety staff build training courses (formações) out of reusable modules, u
 - As a trainee, I want to see the courses I'm enrolled in and open the next thing to do.
 
 ## 3. Business rules
-- **Module:** title (max 160), description (max 2000), ordered videos, and a quiz config ([Quizzes](academy-quizzes.md)). A module can belong to **many courses**.
+- **Module:** title (max 160), description (max 2000), ordered videos, and a quiz config ([Quizzes](training-quizzes.md)). A module can belong to **many courses**.
 - **Course:** title, description, cover image, status `DRAFT` | `PUBLISHED` | `ARCHIVED`, ordered list of modules, optional final exam config.
   - Trainees only see `PUBLISHED` courses.
   - `ARCHIVED` courses stay visible to trainees already enrolled but accept no new enrollments.
@@ -59,9 +59,9 @@ WiseSafety staff build training courses (formações) out of reusable modules, u
 
 ## 7. UI
 - Admin `/admin/formacoes`, `/admin/modulos`: lists, editors with drag-and-drop ordering, video upload with a progress bar and processing status, storage-usage meter.
-- Trainee `/academia`: "As minhas formações" cards with progress rings and a "Continuar" button.
-- Trainee `/academia/formacoes/:id`: module list (completed ✓, current, locked 🔒) with each module's videos and quiz.
-- Trainee `/academia/videos/:id`: player ([Progress](academy-progress.md)).
+- Trainee `/formacao`: "As minhas formações" cards with progress rings and a "Continuar" button.
+- Trainee `/formacao/cursos/:id`: module list (completed ✓, current, locked 🔒) with each module's videos and quiz.
+- Trainee `/formacao/videos/:id`: player ([Progress](training-progress.md)).
 
 ## 8. Edge cases & errors
 - Upload interrupted → the video stays `UPLOADING`. The admin can retry, and stale uploads are cleaned up after 24 h.

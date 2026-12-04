@@ -46,13 +46,13 @@ describe('HomePage', () => {
     expect(router.state.location.pathname).toBe('/en');
   });
 
-  it('links to the Academy and the company contacts', async () => {
+  it('links to Training and the company contacts', async () => {
     renderApp('/en');
     await screen.findByRole('heading', { level: 1 });
 
-    expect(screen.getAllByRole('link', { name: 'Academy' })[0]).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'Training' })[0]).toHaveAttribute(
       'href',
-      '/academia',
+      '/formacao',
     );
     expect(screen.getByRole('link', { name: 'Send an email' })).toHaveAttribute(
       'href',

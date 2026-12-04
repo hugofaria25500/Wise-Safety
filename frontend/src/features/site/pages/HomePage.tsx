@@ -1,7 +1,6 @@
 import type { MetaFunction } from 'react-router';
 import i18n from '@/i18n';
 import { HomeAbout } from '../components/home/HomeAbout';
-import { HomeAcademy } from '../components/home/HomeAcademy';
 import { HomeClients } from '../components/home/HomeClients';
 import { HomeCommitment } from '../components/home/HomeCommitment';
 import { HomeContact } from '../components/home/HomeContact';
@@ -10,6 +9,7 @@ import { HomeHero } from '../components/home/HomeHero';
 import { HomeProSafe } from '../components/home/HomeProSafe';
 import { HomeServices } from '../components/home/HomeServices';
 import { HomeTestimonials } from '../components/home/HomeTestimonials';
+import { HomeTraining } from '../components/home/HomeTraining';
 import { organizationJsonLd, pageMeta } from '../seo';
 import { DEFAULT_SITE_LANGUAGE, SITE_LANGUAGES, isSiteLanguage } from '../site-language';
 
@@ -38,7 +38,7 @@ export function HomePage() {
       <HomeProSafe />
       <HomeTestimonials />
       <HomeClients />
-      <HomeAcademy />
+      <HomeTraining />
       <HomeContact />
     </>
   );

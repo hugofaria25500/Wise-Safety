@@ -5,7 +5,7 @@ describe('MyCoursesPage', () => {
   it('tells a trainee with no courses that none are assigned yet', async () => {
     signIn();
 
-    renderApp('/academia');
+    renderApp('/formacao');
 
     expect(
       await screen.findByRole('heading', { name: 'My courses', level: 1 }),

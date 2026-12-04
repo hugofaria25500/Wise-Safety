@@ -4,11 +4,11 @@ import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
 
 /**
- * The trainee's home in the Academy. Courses arrive with the courses feature
- * (docs/features/academy-courses.md); until then it shows the empty state.
+ * The trainee's home in the training area. Courses arrive with the courses feature
+ * (docs/features/training-courses.md); until then it shows the empty state.
  */
 export function MyCoursesPage() {
-  const { t } = useTranslation('academy');
+  const { t } = useTranslation('training');
 
   return (
     <>

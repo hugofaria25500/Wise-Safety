@@ -10,7 +10,7 @@ test('a new user registers and lands on an empty courses page', async ({ page })
   await page.getByLabel('Confirm password').fill(user.password);
   await page.getByRole('button', { name: 'Create account' }).click();
 
-  await expect(page).toHaveURL(/\/academia$/);
+  await expect(page).toHaveURL(/\/formacao$/);
   await expect(page.getByText('No courses yet')).toBeVisible();
 });
 
@@ -19,7 +19,7 @@ test('a user logs in, stays logged in after a reload, and logs out', async ({ pa
   await registerViaApi(page, user);
   await page.context().clearCookies(); // start logged out
 
-  await page.goto('/academia');
+  await page.goto('/formacao');
   await expect(page).toHaveURL(/\/login/); // protected page redirects
   await page.getByLabel('Email').fill(user.email);
   await page.getByLabel('Password').fill(user.password);
@@ -34,7 +34,7 @@ test('a user logs in, stays logged in after a reload, and logs out', async ({ pa
   await page.getByRole('menuitem', { name: 'Log out' }).click();
   await expect(page).toHaveURL(/\/login/);
 
-  await page.goto('/academia');
+  await page.goto('/formacao');
   await expect(page).toHaveURL(/\/login/);
 });
 
