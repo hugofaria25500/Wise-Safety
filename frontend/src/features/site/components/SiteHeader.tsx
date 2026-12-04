@@ -34,7 +34,12 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 md:px-6 lg:px-8">
-        <Link to={`/${language}`} aria-label={t('nav.home')} onClick={closeMenu}>
+        <Link
+          to={`/${language}`}
+          aria-label={t('nav.home')}
+          onClick={closeMenu}
+          className={cn('rounded-md', !isSolid && 'focus-visible:outline-inverse-ring')}
+        >
           <Wordmark tone={isSolid ? 'default' : 'inverse'} />
         </Link>
 
