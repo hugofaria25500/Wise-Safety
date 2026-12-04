@@ -21,7 +21,7 @@ The navbar links to the private **training area** ("Formação").
 ## 3. Sitemap
 | Route (`/pt/...`, `/en/...`) | Content |
 |---|---|
-| `/` Home | Hero (event video or photo), presentation with the key numbers, the nine services, our commitment and values, ProSafe teaser, testimonials, reference clients, news highlights, training (Formação) teaser, contact details. News cards become links to articles when [Publications](publications.md) exists |
+| `/` Home | Hero (event video or photo), presentation with the key numbers, the nine services, our commitment and values, testimonials, reference clients, news highlights, training (Formação) teaser on a dark band, contact details. News cards become links to articles when [Publications](publications.md) exists |
 | `/servicos/eventos` + one page per service | Event safety plans, crowd management, licensing support, liaison with authorities |
 | `/servicos/edificios` + one page per service | Internal safety plans (SCIE), self-protection measures, fire-safety projects, SCIE audits, ANPC inspection, civil-protection plans, training and drills |
 | `/casos` and `/casos/:slug` | Case studies (from [Publications](publications.md)) |
@@ -84,7 +84,7 @@ Built with the existing design system (Tailwind + shadcn/ui tokens), re-themed w
 | Brand colors | **From the logo**: steel blue and lime green, sampled from it (no official brand guide yet) |
 | Photos / hero video | Free-licence stock (e.g. Unsplash/Pexels), credited in `public/brand/CREDITS.md` |
 | Key numbers | 20+ years and 3 countries from the current site; **"+300 clientes" is provisional** (user, 2026-12-04): confirm with WiseSafety before launch |
-| ProSafe | Teaser without a link while prosafe.pt is offline; add the link when it is back |
+| ProSafe | Removed from Home (user, 2026-12-04) while prosafe.pt is offline; it returns on `/software` |
 | News on Home | Highlights from the current site (2017–2018), shown as track record until Publications brings dated, current news |
 | Legal links in the footer | Livro de Reclamações now; Terms and Privacy join with the legal pages |
 | Clients, events and testimonials | **From the current wisesafety.pt** (user asked to stay faithful to it, 2026-12-04): client names as text, landmark events from its news, testimonials quoted with their attribution. Client logos when WiseSafety provides files it may use |

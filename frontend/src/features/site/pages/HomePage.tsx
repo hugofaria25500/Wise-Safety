@@ -6,7 +6,6 @@ import { HomeCommitment } from '../components/home/HomeCommitment';
 import { HomeContact } from '../components/home/HomeContact';
 import { HomeHero } from '../components/home/HomeHero';
 import { HomeNews } from '../components/home/HomeNews';
-import { HomeProSafe } from '../components/home/HomeProSafe';
 import { HomeServices } from '../components/home/HomeServices';
 import { HomeTestimonials } from '../components/home/HomeTestimonials';
 import { HomeTraining } from '../components/home/HomeTraining';
@@ -34,7 +33,6 @@ export function HomePage() {
       <HomeAbout />
       <HomeServices />
       <HomeCommitment />
-      <HomeProSafe />
       <HomeTestimonials />
       <HomeClients />
       <HomeNews />

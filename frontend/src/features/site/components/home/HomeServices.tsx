@@ -10,9 +10,6 @@ import {
   UsersIcon,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
-import { Button } from '@/components/ui/button';
-import { useSiteLanguage } from '@/features/site/hooks/useSiteLanguage';
 import { SiteEyebrow } from '../SiteEyebrow';
 
 /** The company's nine services, in the order of the current site. */
@@ -28,10 +25,9 @@ const SERVICES = [
   { key: 'civilProtection', Icon: MapIcon },
 ] as const;
 
-/** The services grid, with a call to request a proposal. */
+/** The services grid. */
 export function HomeServices() {
   const { t } = useTranslation('site');
-  const language = useSiteLanguage();
 
   return (
     <section id="services" className="bg-muted">
@@ -71,12 +67,6 @@ export function HomeServices() {
             </li>
           ))}
         </ul>
-
-        <div className="mt-12">
-          <Button asChild size="xl">
-            <Link to={`/${language}#contact`}>{t('home.services.cta')}</Link>
-          </Button>
-        </div>
       </div>
     </section>
   );

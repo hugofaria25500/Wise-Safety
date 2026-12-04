@@ -12,10 +12,7 @@ export function HomeContact() {
   const [street, locality] = addressLines();
 
   return (
-    <section
-      id="contact"
-      className="mx-auto max-w-7xl border-t px-4 py-24 md:px-6 md:py-32 lg:px-8"
-    >
+    <section id="contact" className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32 lg:px-8">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <SiteEyebrow>{t('home.contact.eyebrow')}</SiteEyebrow>

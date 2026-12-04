@@ -96,8 +96,7 @@
       "civilProtection": {
         "title": "Civil Protection Plans",
         "description": "Municipal, external and special-risk plans, pre-intervention plans and GIS risk mapping."
-      },
-      "cta": "Request a proposal"
+      }
     },
     "commitment": {
       "eyebrow": "Our commitment",
@@ -121,17 +120,6 @@
         "Sharing knowledge",
         "Technical skill",
         "Constant innovation"
-      ]
-    },
-    "prosafe": {
-      "eyebrow": "Software",
-      "title": "ProSafe",
-      "lead": "An application created by WiseSafety and a technical team that has been building safety software since 2007.",
-      "features": [
-        "ANEPC regular inspection readiness",
-        "Safety records, always audit-ready",
-        "Facility management",
-        "Mobile app"
       ]
     },
     "testimonials": {

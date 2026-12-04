@@ -118,6 +118,14 @@ describe('HomePage', () => {
     expect(
       within(services).getByRole('heading', { name: 'Planos de Segurança de Eventos' }),
     ).toBeInTheDocument();
+    expect(within(services).queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('leaves ProSafe off the home page while its site is offline', async () => {
+    renderApp('/pt');
+    await screen.findByRole('heading', { level: 1 });
+
+    expect(screen.queryByText(/ProSafe/)).not.toBeInTheDocument();
   });
 
   it('shows one testimonial at a time and lets the visitor move between them', async () => {
