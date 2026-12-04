@@ -78,10 +78,9 @@ describe('HomePage', () => {
       'srcset',
       expect.stringContaining('/brand/photos/hero-narrow-640.webp 640w'),
     );
-    expect(screen.getByRole('img', { name: 'Pena Palace, in Sintra' })).toHaveAttribute(
-      'loading',
-      'lazy',
-    );
+    expect(
+      screen.getByRole('img', { name: 'Trainer presenting to a group in a training room' }),
+    ).toHaveAttribute('loading', 'lazy');
   });
 
   it('presents the company, its key numbers and its commitment', async () => {
@@ -138,29 +137,43 @@ describe('HomePage', () => {
     expect(within(clients).getByText('Altice Arena')).toBeInTheDocument();
   });
 
-  it('names the landmark events the company worked on', async () => {
-    renderApp('/en');
-    const title = await screen.findByRole('heading', {
-      level: 2,
-      name: 'Present where responsibility is greatest',
-    });
-
-    const band = title.closest('section')!;
-    expect(within(band).getByText('Web Summit')).toBeInTheDocument();
-    expect(within(band).getByText('60,000 attendees over 4 days')).toBeInTheDocument();
-  });
-
-  it('links to ProSafe in a new tab and says so', async () => {
+  it('shows the latest news, linked from the menu', async () => {
     renderApp('/en');
     await screen.findByRole('heading', { level: 1 });
 
-    const link = screen.getByRole('link', {
-      // jsdom trims the space before the hidden note; browsers keep it.
-      name: /^Discover ProSafe\s*\(opens in a new tab\)$/,
-    });
-    expect(link).toHaveAttribute('href', 'https://www.prosafe.pt/');
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(screen.getAllByRole('link', { name: 'News' })[0]).toHaveAttribute('href', '/en#news');
+    const news = screen
+      .getByRole('heading', { level: 2, name: 'Where we have been' })
+      .closest('section')!;
+    expect(within(news).getAllByRole('article')).toHaveLength(4);
+    expect(within(news).getByRole('heading', { level: 3, name: 'Web Summit' })).toBeInTheDocument();
+  });
+
+  it('lists every way to reach the company', async () => {
+    renderApp('/en');
+    await screen.findByRole('heading', { level: 1 });
+
+    const contact = screen
+      .getByRole('heading', { level: 2, name: 'Talk to us' })
+      .closest('section')!;
+    expect(within(contact).getByRole('link', { name: '+351 219 290 199' })).toHaveAttribute(
+      'href',
+      'tel:+351219290199',
+    );
+    expect(within(contact).getByRole('link', { name: /View on map/ })).toHaveAttribute(
+      'target',
+      '_blank',
+    );
+  });
+
+  it('links to the official complaints book in the footer', async () => {
+    renderApp('/pt');
+    await screen.findByRole('heading', { level: 1 });
+
+    expect(screen.getByRole('link', { name: /Livro de Reclamações/ })).toHaveAttribute(
+      'href',
+      'https://www.livroreclamacoes.pt/Inicio/',
+    );
   });
 
   it('opens and closes the mobile menu', async () => {

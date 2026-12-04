@@ -1,26 +1,28 @@
-import { MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
+import { type LucideIcon, MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { COMPANY, addressLines, phoneHref } from '@/features/site/company';
 import { SiteEyebrow } from '../SiteEyebrow';
-import { SitePhoto } from '../SitePhoto';
 
-/** Contact call to action. The contact form comes with its own feature (public-website spec). */
+/** Contact call to action and details. The contact form comes with its own feature. */
 export function HomeContact() {
   const { t } = useTranslation('site');
   const [mainPhone] = COMPANY.phones;
+  const [street, locality] = addressLines();
 
   return (
-    <section id="contact" className="bg-muted">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-12 lg:gap-16 lg:px-8">
-        <div className="lg:col-span-7">
+    <section
+      id="contact"
+      className="mx-auto max-w-7xl border-t px-4 py-24 md:px-6 md:py-32 lg:px-8"
+    >
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
           <SiteEyebrow>{t('home.contact.eyebrow')}</SiteEyebrow>
           <h2 className="mt-6 font-serif text-3xl font-normal tracking-tight text-balance md:text-4xl">
             {t('home.contact.title')}
           </h2>
-          <p className="mt-4 max-w-xl text-lg text-pretty text-muted-foreground">
-            {t('home.contact.lead')}
-          </p>
+          <p className="mt-4 text-lg text-pretty text-muted-foreground">{t('home.contact.lead')}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="xl">
               <a href={`mailto:${COMPANY.email}`}>
@@ -35,25 +37,58 @@ export function HomeContact() {
               </a>
             </Button>
           </div>
-          <address className="mt-10 flex gap-2 text-muted-foreground not-italic">
-            <MapPinIcon className="mt-1 size-4 shrink-0" aria-hidden />
-            <span>{addressLines().join(', ')}</span>
-          </address>
-          <p className="mt-3 text-sm font-medium tracking-widest text-highlight uppercase">
+          <p className="mt-10 text-sm font-medium tracking-widest text-highlight uppercase">
             {t('home.contact.presence')}
           </p>
         </div>
-        <figure className="lg:col-span-5">
-          <SitePhoto
-            photo="sintra"
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="aspect-4/5 w-full rounded-lg"
-          />
-          <figcaption className="mt-3 text-sm text-muted-foreground">
-            {t('home.contact.photoCaption')}
-          </figcaption>
-        </figure>
+
+        <ul className="grid gap-4 lg:col-span-6 lg:col-start-7">
+          <ContactCard Icon={MailIcon} label={t('home.contact.emailLabel')}>
+            <a href={`mailto:${COMPANY.email}`} className="hover:text-primary">
+              {COMPANY.email}
+            </a>
+          </ContactCard>
+          <ContactCard Icon={PhoneIcon} label={t('home.contact.phone')}>
+            {COMPANY.phones.map((phone) => (
+              <a key={phone} href={phoneHref(phone)} className="block hover:text-primary">
+                {phone}
+              </a>
+            ))}
+          </ContactCard>
+          <ContactCard Icon={MapPinIcon} label={t('home.contact.address')}>
+            <address className="not-italic">
+              {street}
+              <br />
+              {locality}
+            </address>
+            <a
+              href={COMPANY.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-block text-sm text-primary underline-offset-4 hover:underline"
+            >
+              {t('home.contact.map')}
+              <span className="sr-only">{` ${t('home.contact.newTab')}`}</span>
+            </a>
+          </ContactCard>
+        </ul>
       </div>
     </section>
+  );
+}
+
+type ContactCardProps = { Icon: LucideIcon; label: string; children: ReactNode };
+
+function ContactCard({ Icon, label, children }: ContactCardProps) {
+  return (
+    <li className="flex gap-5 rounded-lg border bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-highlight/10 text-highlight">
+        <Icon className="size-5" aria-hidden />
+      </span>
+      <div className="min-w-0">
+        <h3 className="text-sm font-medium text-muted-foreground">{label}</h3>
+        <div className="mt-1 text-lg break-words">{children}</div>
+      </div>
+    </li>
   );
 }

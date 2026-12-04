@@ -21,7 +21,7 @@ The navbar links to the private **training area** ("Formação").
 ## 3. Sitemap
 | Route (`/pt/...`, `/en/...`) | Content |
 |---|---|
-| `/` Home | Hero (event video or photo), presentation with the key numbers, the nine services, our commitment and values, landmark events, ProSafe teaser, testimonials, reference clients, training (Formação) teaser, contact CTA. Latest publications and featured case studies join when [Publications](publications.md) exists |
+| `/` Home | Hero (event video or photo), presentation with the key numbers, the nine services, our commitment and values, ProSafe teaser, testimonials, reference clients, news highlights, training (Formação) teaser, contact details. News cards become links to articles when [Publications](publications.md) exists |
 | `/servicos/eventos` + one page per service | Event safety plans, crowd management, licensing support, liaison with authorities |
 | `/servicos/edificios` + one page per service | Internal safety plans (SCIE), self-protection measures, fire-safety projects, SCIE audits, ANPC inspection, civil-protection plans, training and drills |
 | `/casos` and `/casos/:slug` | Case studies (from [Publications](publications.md)) |
@@ -83,6 +83,9 @@ Built with the existing design system (Tailwind + shadcn/ui tokens), re-themed w
 | Logo | **Real** (from WiseSafety, 2026-12-04): the "WS" ring symbol, redrawn as SVG (`BrandMark`, `favicon.svg`), next to the name. A vector original from WiseSafety would replace the redraw |
 | Brand colors | **From the logo**: steel blue and lime green, sampled from it (no official brand guide yet) |
 | Photos / hero video | Free-licence stock (e.g. Unsplash/Pexels), credited in `public/brand/CREDITS.md` |
+| Key numbers | 20+ years and 3 countries from the current site; **"+300 clientes" is provisional** (user, 2026-12-04): confirm with WiseSafety before launch |
+| ProSafe | Teaser without a link while prosafe.pt is offline; add the link when it is back |
+| Legal links in the footer | Livro de Reclamações now; Terms and Privacy join with the legal pages |
 | Clients, events and testimonials | **From the current wisesafety.pt** (user asked to stay faithful to it, 2026-12-04): client names as text, landmark events from its news, testimonials quoted with their attribution. Client logos when WiseSafety provides files it may use |
 | Certifications | Section hidden (none to show for now) |
 | Company presentation, services, commitment and values | **From the current wisesafety.pt**, tightened for the web. ANPC is written as ANEPC (its name since 2019) |

@@ -5,6 +5,7 @@
     "services": "Services",
     "commitment": "Commitment",
     "clients": "Clients",
+    "news": "News",
     "contact": "Contact",
     "training": "Training",
     "openMenu": "Open menu",
@@ -18,10 +19,8 @@
   },
   "photos": {
     "hero": "Audience at a concert in a covered arena, with the lit stage in the background",
-    "events": "Crowd in a stadium during a major event",
     "principles": "Three professionals meeting around a table",
-    "training": "Trainer presenting to a group in a training room",
-    "sintra": "Pena Palace, in Sintra"
+    "training": "Trainer presenting to a group in a training room"
   },
   "home": {
     "metaTitle": "WiseSafety | Safety for events and buildings",
@@ -48,9 +47,9 @@
         "value": "20+",
         "label": "Years of team experience"
       },
-      "software": {
-        "value": "2007",
-        "label": "Year since which we have built safety software"
+      "clients": {
+        "value": "300+",
+        "label": "Clients served"
       },
       "countries": {
         "value": "3",
@@ -123,29 +122,6 @@
         "Constant innovation"
       ]
     },
-    "experience": {
-      "eyebrow": "Experience",
-      "title": "Present where responsibility is greatest",
-      "lead": "We have been part of the teams behind some of the largest events held in Portugal, where every decision counts.",
-      "items": [
-        {
-          "name": "Eurovision Song Contest",
-          "detail": "Lisbon 2018 · 4 separate events"
-        },
-        {
-          "name": "Web Summit",
-          "detail": "60,000 attendees over 4 days"
-        },
-        {
-          "name": "NOS Alive",
-          "detail": "Music festival, Lisbon"
-        },
-        {
-          "name": "Diamond Jubilee",
-          "detail": "Lisbon 2018"
-        }
-      ]
-    },
     "prosafe": {
       "eyebrow": "Software",
       "title": "ProSafe",
@@ -155,9 +131,7 @@
         "Safety records, always audit-ready",
         "Facility management",
         "Mobile app"
-      ],
-      "cta": "Discover ProSafe",
-      "newTab": "(opens in a new tab)"
+      ]
     },
     "testimonials": {
       "eyebrow": "Testimonials",
@@ -211,6 +185,32 @@
       "eyebrow": "Reference clients",
       "title": "Organisations that trust us"
     },
+    "news": {
+      "eyebrow": "News",
+      "title": "Where we have been",
+      "items": [
+        {
+          "year": "2018",
+          "title": "Eurovision Song Contest, Lisbon",
+          "summary": "WiseSafety joined the production team of the 2018 Eurovision Song Contest in Lisbon, which spanned 4 separate events."
+        },
+        {
+          "year": "2018",
+          "title": "NOS Alive",
+          "summary": "Another edition of one of the country’s largest music festivals, with the WiseSafety team on site."
+        },
+        {
+          "year": "2018",
+          "title": "Diamond Jubilee, Lisbon",
+          "summary": "A major international event in Lisbon, with the WiseSafety team taking part."
+        },
+        {
+          "year": "2017",
+          "title": "Web Summit",
+          "summary": "We again helped organise Web Summit: 60,000 attendees, 1,200 speakers and 2,600 journalists over 4 days."
+        }
+      ]
+    },
     "training": {
       "eyebrow": "Training",
       "title": "Sharing knowledge is also a way to protect",
@@ -224,15 +224,21 @@
       "presence": "Portugal · Spain · Angola",
       "email": "Send an email",
       "call": "Call {{phone}}",
-      "photoCaption": "Sintra, where we are based"
+      "emailLabel": "Email",
+      "phone": "Phone",
+      "address": "Head office",
+      "map": "View on map",
+      "newTab": "(opens in a new tab)"
     }
   },
   "footer": {
     "tagline": "Safety for events and buildings.",
+    "explore": "Explore",
     "contacts": "Contact",
     "follow": "Follow us",
-    "training": "Training",
-    "trainingLink": "Go to Training",
+    "legal": "Legal",
+    "complaintsBook": "Complaints Book",
+    "newTab": "(opens in a new tab)",
     "rights": "© {{year}} WiseSafety. All rights reserved."
   }
 }

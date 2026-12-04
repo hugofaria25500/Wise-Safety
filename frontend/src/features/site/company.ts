@@ -12,8 +12,10 @@ export const COMPANY = {
     locality: 'Sintra',
     country: 'PT',
   },
-  /** WiseSafety's safety software. */
-  prosafeUrl: 'https://www.prosafe.pt/',
+  /** Directions to the head office. */
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Rua+de+S.+Pedro+10,+2705-157+Sintra',
+  /** Official complaints book: every business serving consumers in Portugal must link to it. */
+  complaintsBookUrl: 'https://www.livroreclamacoes.pt/Inicio/',
   social: {
     linkedin: 'https://www.linkedin.com/company/wisesafety/',
     instagram: 'https://www.instagram.com/wisesafetyevents/',
