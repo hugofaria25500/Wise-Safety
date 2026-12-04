@@ -68,7 +68,7 @@ export function HomeContact() {
               className="mt-2 inline-block text-sm text-primary underline-offset-4 hover:underline"
             >
               {t('home.contact.map')}
-              <span className="sr-only">{` ${t('home.contact.newTab')}`}</span>
+              <span className="sr-only">{` ${t('newTab')}`}</span>
             </a>
           </ContactCard>
         </ul>
@@ -81,7 +81,7 @@ type ContactCardProps = { Icon: LucideIcon; label: string; children: ReactNode }
 
 function ContactCard({ Icon, label, children }: ContactCardProps) {
   return (
-    <li className="flex gap-5 rounded-lg border bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
+    <li className="flex gap-5 rounded-lg border bg-card p-6 shadow-sm">
       <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-highlight/10 text-highlight">
         <Icon className="size-5" aria-hidden />
       </span>

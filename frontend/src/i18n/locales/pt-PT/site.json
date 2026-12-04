@@ -17,6 +17,7 @@
     "pt": "Português",
     "en": "English"
   },
+  "newTab": "(abre num novo separador)",
   "photos": {
     "hero": "Público num concerto em recinto coberto, com o palco iluminado ao fundo",
     "principles": "Três profissionais reunidos à volta de uma mesa",
@@ -227,8 +228,7 @@
       "emailLabel": "Email",
       "phone": "Telefone",
       "address": "Sede",
-      "map": "Ver no mapa",
-      "newTab": "(abre num novo separador)"
+      "map": "Ver no mapa"
     }
   },
   "footer": {
@@ -238,7 +238,6 @@
     "follow": "Siga-nos",
     "legal": "Informação legal",
     "complaintsBook": "Livro de Reclamações",
-    "newTab": "(abre num novo separador)",
     "rights": "© {{year}} WiseSafety. Todos os direitos reservados."
   }
 }

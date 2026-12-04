@@ -17,6 +17,7 @@
     "pt": "Português",
     "en": "English"
   },
+  "newTab": "(opens in a new tab)",
   "photos": {
     "hero": "Audience at a concert in a covered arena, with the lit stage in the background",
     "principles": "Three professionals meeting around a table",
@@ -227,8 +228,7 @@
       "emailLabel": "Email",
       "phone": "Phone",
       "address": "Head office",
-      "map": "View on map",
-      "newTab": "(opens in a new tab)"
+      "map": "View on map"
     }
   },
   "footer": {
@@ -238,7 +238,6 @@
     "follow": "Follow us",
     "legal": "Legal",
     "complaintsBook": "Complaints Book",
-    "newTab": "(opens in a new tab)",
     "rights": "© {{year}} WiseSafety. All rights reserved."
   }
 }

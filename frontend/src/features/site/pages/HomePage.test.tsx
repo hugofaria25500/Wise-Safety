@@ -58,7 +58,7 @@ describe('HomePage', () => {
       'href',
       'mailto:info@wisesafety.pt',
     );
-    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'LinkedIn (opens in a new tab)' })).toHaveAttribute(
       'href',
       'https://www.linkedin.com/company/wisesafety/',
     );
@@ -137,7 +137,7 @@ describe('HomePage', () => {
     expect(within(clients).getByText('Altice Arena')).toBeInTheDocument();
   });
 
-  it('shows the latest news, linked from the menu', async () => {
+  it('shows the news highlights, linked from the menu', async () => {
     renderApp('/en');
     await screen.findByRole('heading', { level: 1 });
 
@@ -164,6 +164,13 @@ describe('HomePage', () => {
       'target',
       '_blank',
     );
+    expect(
+      within(contact).getByRole('link', { name: /View on map\s*\(opens in a new tab\)/ }),
+    ).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(within(contact).getByRole('link', { name: 'info@wisesafety.pt' })).toHaveAttribute(
+      'href',
+      'mailto:info@wisesafety.pt',
+    );
   });
 
   it('links to the official complaints book in the footer', async () => {
@@ -173,6 +180,14 @@ describe('HomePage', () => {
     expect(screen.getByRole('link', { name: /Livro de Reclamações/ })).toHaveAttribute(
       'href',
       'https://www.livroreclamacoes.pt/Inicio/',
+    );
+    expect(screen.getByRole('link', { name: /Livro de Reclamações/ })).toHaveAttribute(
+      'rel',
+      'noopener noreferrer',
+    );
+    expect(screen.getByRole('link', { name: /LinkedIn.*novo separador/ })).toHaveAttribute(
+      'target',
+      '_blank',
     );
   });
 

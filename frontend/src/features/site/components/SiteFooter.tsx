@@ -35,7 +35,7 @@ export function SiteFooter() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={name}
+                  aria-label={`${name} ${t('newTab')}`}
                   className={`flex size-10 items-center justify-center rounded-full border border-inverse-muted-foreground/30 ${linkClass}`}
                 >
                   <Icon className="size-5" />
@@ -45,8 +45,10 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <nav aria-label={t('footer.explore')} className="space-y-4 lg:col-span-2">
-          <h2 className={headingClass}>{t('footer.explore')}</h2>
+        <nav aria-labelledby="footer-explore" className="space-y-4 lg:col-span-2">
+          <h2 id="footer-explore" className={headingClass}>
+            {t('footer.explore')}
+          </h2>
           <ul className="space-y-2">
             {SITE_SECTIONS.map((section) => (
               <li key={section.id}>
@@ -90,7 +92,7 @@ export function SiteFooter() {
             className={linkClass}
           >
             {t('footer.complaintsBook')}
-            <span className="sr-only">{` ${t('footer.newTab')}`}</span>
+            <span className="sr-only">{` ${t('newTab')}`}</span>
           </a>
         </div>
       </div>

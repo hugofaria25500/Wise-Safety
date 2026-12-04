@@ -64,7 +64,7 @@ All public pages are public. Contact messages are visible to ADMIN only.
 | GET | /robots.txt | A static file in `frontend/public/`: it never changes at runtime. It will point to the sitemap once that exists. |
 
 ## 7. UI
-Built with the existing design system (Tailwind + shadcn/ui tokens), re-themed with WiseSafety colors. Public layout: transparent-on-hero sticky navbar, language switcher, "Formação" button, rich footer (contacts, social links: LinkedIn, Instagram).
+Built with the existing design system (Tailwind + shadcn/ui tokens), re-themed with WiseSafety colors. Public layout: transparent-on-hero sticky navbar, language switcher, "Formação" button, footer in four columns (brand and social links: LinkedIn, Instagram; links to the home sections; contacts; legal).
 
 ## 8. Edge cases
 - Turnstile unavailable → the form shows a friendly error and the email/phone as an alternative.
@@ -85,6 +85,7 @@ Built with the existing design system (Tailwind + shadcn/ui tokens), re-themed w
 | Photos / hero video | Free-licence stock (e.g. Unsplash/Pexels), credited in `public/brand/CREDITS.md` |
 | Key numbers | 20+ years and 3 countries from the current site; **"+300 clientes" is provisional** (user, 2026-12-04): confirm with WiseSafety before launch |
 | ProSafe | Teaser without a link while prosafe.pt is offline; add the link when it is back |
+| News on Home | Highlights from the current site (2017–2018), shown as track record until Publications brings dated, current news |
 | Legal links in the footer | Livro de Reclamações now; Terms and Privacy join with the legal pages |
 | Clients, events and testimonials | **From the current wisesafety.pt** (user asked to stay faithful to it, 2026-12-04): client names as text, landmark events from its news, testimonials quoted with their attribution. Client logos when WiseSafety provides files it may use |
 | Certifications | Section hidden (none to show for now) |
