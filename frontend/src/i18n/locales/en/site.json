@@ -1,6 +1,7 @@
 {
   "nav": {
     "label": "Site navigation",
+    "about": "About us",
     "services": "Services",
     "experience": "Experience",
     "academy": "Academy",
@@ -14,15 +15,31 @@
     "pt": "Português",
     "en": "English"
   },
+  "photos": {
+    "hero": "Audience at a concert in a covered arena, with the lit stage in the background",
+    "events": "Crowd in a stadium during a major event",
+    "buildings": "Facade of a contemporary building",
+    "principles": "Three professionals meeting around a table",
+    "academy": "Trainer presenting to a group in a training room",
+    "sintra": "Pena Palace, in Sintra"
+  },
   "home": {
     "metaTitle": "WiseSafety | Safety for events and buildings",
-    "metaDescription": "Event safety plans, crowd management and fire safety for buildings. Consulting, design, audits and training in Portugal, Spain and Angola.",
+    "metaDescription": "Safety consultancy for events and buildings: safety plans, crowd management, fire safety, audits and training in Portugal, Spain and Angola.",
     "hero": {
       "eyebrow": "Safety for events and buildings",
-      "title": "We plan for safety so everything else can happen",
-      "lead": "From risk assessment to event day, from building design to inspection: we support every project with a clear method, field experience and close dialogue with the authorities.",
-      "primaryCta": "Get in touch",
-      "secondaryCta": "Explore our services"
+      "title": "Safety for the places and moments that bring people together",
+      "lead": "We work with promoters, institutions and companies with rigour, discretion and respect for those who matter most: the public, the teams and the community.",
+      "primaryCta": "Talk to us",
+      "secondaryCta": "Our services"
+    },
+    "about": {
+      "eyebrow": "About us",
+      "title": "We work so that everyone gets home safely",
+      "paragraphs": [
+        "WiseSafety was born from experience in the field, at major events and in high-occupancy buildings. We work side by side with those who organise, manage and license, so that safety is considered from the very first moment.",
+        "We believe in safety that is discreet and well prepared: planned in advance, coordinated with the authorities and noticed above all for the peace of mind it brings."
+      ]
     },
     "facts": {
       "label": "WiseSafety in numbers",
@@ -40,51 +57,71 @@
       }
     },
     "services": {
+      "eyebrow": "What we do",
       "title": "Two areas, the same rigour",
-      "lead": "We work with promoters, municipalities, companies and venue managers, from the first meeting to the final report.",
+      "lead": "From planning to support on the ground, we are there at every stage of the project.",
       "events": {
         "title": "Events",
-        "description": "Safety for festivals, concerts, sports events and mass gatherings.",
+        "description": "Festivals, concerts, sporting competitions and large celebrations, prepared so that the public can enjoy the moment safely.",
         "items": [
           "Safety and emergency plans",
-          "Crowd management and modelling",
+          "Crowd management",
           "Licensing support",
-          "Liaison with police and civil protection"
+          "Coordination with the authorities and civil protection"
         ]
       },
       "buildings": {
         "title": "Buildings",
-        "description": "Fire safety across the whole life of a building.",
+        "description": "Fire safety throughout the life of a building, from design to everyday use.",
         "items": [
-          "Fire safety design (SCIE)",
+          "Fire safety projects",
           "Self-protection measures",
           "Audits and inspection readiness",
-          "Emergency plans, training and drills"
+          "Training and drills"
         ]
       },
-      "cta": "Talk to us about a project"
+      "cta": "Discuss a project"
+    },
+    "principles": {
+      "eyebrow": "How we work",
+      "title": "The values behind every project",
+      "rigor": {
+        "title": "Rigour",
+        "text": "Every decision is reasoned, documented and reviewed. Nothing is left to chance."
+      },
+      "responsibility": {
+        "title": "Responsibility",
+        "text": "People's lives and well-being come before any other consideration."
+      },
+      "proximity": {
+        "title": "Closeness",
+        "text": "We stand beside our clients and the authorities, with open dialogue and clear answers."
+      }
     },
     "experience": {
-      "title": "Experience where the pressure is highest",
-      "lead": "We have worked behind the scenes of some of the largest events held in the Iberian Peninsula, where every decision counts and there is no room for improvisation.",
+      "eyebrow": "Experience",
+      "title": "Present where responsibility is greatest",
+      "lead": "We have supported some of the largest events held in the Iberian Peninsula, where every decision counts and there is no room for improvisation.",
       "items": [
         "Major music festivals",
         "International stadium tours",
-        "Large sports and religious gatherings",
+        "Major sporting and religious events",
         "High-occupancy venues and buildings"
       ]
     },
     "academy": {
       "eyebrow": "WiseSafety Academy",
-      "title": "Safety training at each team's pace",
-      "lead": "Video courses, quizzes and progress tracking for company staff and partner students.",
-      "cta": "Go to the Academy"
+      "title": "Sharing knowledge is also a way to protect",
+      "lead": "Our training platform brings together video courses and quizzes for company staff and students of partner institutions, following each person's progress.",
+      "cta": "Enter the Academy"
     },
     "contact": {
-      "title": "Shall we talk about your project?",
-      "lead": "Tell us what you need. We reply with a clear proposal that fits.",
+      "eyebrow": "Contact",
+      "title": "Let's talk about your project",
+      "lead": "Tell us what you need. We will be glad to reply with a clear, tailored proposal.",
       "email": "Send an email",
-      "call": "Call {{phone}}"
+      "call": "Call {{phone}}",
+      "photoCaption": "Sintra, where we are based"
     }
   },
   "footer": {
@@ -92,7 +129,7 @@
     "contacts": "Contact",
     "follow": "Follow us",
     "academy": "WiseSafety Academy",
-    "academyLink": "Go to the Academy",
+    "academyLink": "Enter the Academy",
     "rights": "© {{year}} WiseSafety. All rights reserved."
   }
 }

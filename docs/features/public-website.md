@@ -21,7 +21,7 @@ The navbar links to the private **WiseSafety Academy**.
 ## 3. Sitemap
 | Route (`/pt/...`, `/en/...`) | Content |
 |---|---|
-| `/` Home | Hero (event video or photo), key numbers, the two service areas, featured case studies, client logos, testimonials, latest publications, contact CTA |
+| `/` Home | Hero (event video or photo), who we are with the key numbers, the two service areas, how we work (values), featured case studies, client logos, testimonials, latest publications, contact CTA |
 | `/servicos/eventos` + one page per service | Event safety plans, crowd management, licensing support, liaison with authorities |
 | `/servicos/edificios` + one page per service | Internal safety plans (SCIE), self-protection measures, fire-safety projects, SCIE audits, ANPC inspection, civil-protection plans, training and drills |
 | `/casos` and `/casos/:slug` | Case studies (from [Publications](publications.md)) |
@@ -85,6 +85,7 @@ Built with the existing design system (Tailwind + shadcn/ui tokens), re-themed w
 | Photos / hero video | Free-licence stock (e.g. Unsplash/Pexels), credited in `public/brand/CREDITS.md` |
 | Event clients | Generic wording ("major music festivals", "international tours", "large sports and religious gatherings") with no client names or logos |
 | Certifications | Section hidden (none to show for now) |
+| Company story and values on Home | Draft copy ("Quem somos", Rigor / Responsabilidade / Proximidade) until WiseSafety approves the wording |
 
 - **Open:** who controls the DMNS and InMotion accounts is unknown, so we develop and launch on the temporary-domain path of [ADR 0009](../adr/0009-hosting-dns-and-free-tier-infrastructure.md) and move to `wisesafety.pt` when access is sorted.
 - Out of scope: Spanish version, blog comments, newsletter, online booking, chat.

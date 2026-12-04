@@ -11,13 +11,14 @@ import { SiteLanguageLinks } from './SiteLanguageLinks';
 
 /** Sections of the home page linked from the menu (ids in the home page components). */
 const NAV_ITEMS = [
+  { id: 'about', labelKey: 'nav.about' },
   { id: 'services', labelKey: 'nav.services' },
   { id: 'experience', labelKey: 'nav.experience' },
   { id: 'contact', labelKey: 'nav.contact' },
 ] as const;
 
 /**
- * Fixed header of the public site. Transparent over the dark hero that every public page starts
+ * Fixed header of the public site. Transparent over the dark photo hero that every public page starts
  * with; solid once the page scrolls or the mobile menu opens.
  */
 export function SiteHeader() {
@@ -50,10 +51,10 @@ export function SiteHeader() {
               key={item.id}
               to={`/${language}#${item.id}`}
               className={cn(
-                'rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                'rounded-md px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors lg:px-3',
                 isSolid
                   ? 'text-muted-foreground hover:text-foreground'
-                  : 'text-inverse-muted-foreground hover:text-inverse-foreground',
+                  : 'text-inverse-foreground hover:text-inverse-primary focus-visible:outline-inverse-ring',
               )}
             >
               {t(item.labelKey)}
@@ -63,7 +64,12 @@ export function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2 md:ml-0">
           <SiteLanguageLinks className="hidden md:flex" />
-          <Button asChild size="sm" className="hidden md:inline-flex">
+          <Button
+            asChild
+            size="sm"
+            variant={isSolid ? 'default' : 'inverse'}
+            className="hidden md:inline-flex"
+          >
             <Link to="/academia">{t('nav.academy')}</Link>
           </Button>
           <Button

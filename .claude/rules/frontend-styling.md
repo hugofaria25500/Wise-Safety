@@ -19,7 +19,7 @@ Use the **semantic** name, never the raw palette (`bg-primary`, not `bg-indigo-6
 | `background` / `foreground` | Page background / default text |
 | `card` / `card-foreground` | Surfaces (cards, panels) |
 | `muted` / `muted-foreground` | Subtle backgrounds, secondary text |
-| `primary` / `primary-foreground` | Main actions, brand (default: indigo) |
+| `primary` / `primary-foreground` | Main actions, brand (placeholder: navy) |
 | `secondary` / `secondary-foreground` | Secondary actions |
 | `accent` / `accent-foreground` | Hover/selected states |
 | `destructive` / `destructive-foreground` | Delete, errors |
@@ -31,7 +31,7 @@ Base palette: **zinc** neutrals + one brand color. Every token has a light and a
 Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructive">`.
 
 ## Typography
-- **UI font:** Inter (variable). **Code/numbers in tables:** JetBrains Mono. Both self-hosted via `@fontsource-variable` (no external font requests).
+- **UI font:** Inter (variable). **Code/numbers in tables:** JetBrains Mono. **Public site headings:** Source Serif 4. All self-hosted via `@fontsource-variable` (no external font requests).
 - Use only this scale (Tailwind defaults):
 
 | Use | Class |
@@ -43,7 +43,8 @@ Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructiv
 | Secondary / helper | `text-sm text-muted-foreground` |
 | Caption / labels | `text-xs font-medium` |
 
-- **Public site** (`features/site`) uses a larger marketing scale: hero h1 `text-4xl sm:text-5xl lg:text-6xl`, section h2 `text-3xl md:text-4xl`, leads `text-lg`. Every public page starts with a dark `bg-inverse` hero under the fixed header. Backgrounds: `bg-grid` and `bg-glow` utilities.
+- **Public site** (`features/site`) uses a larger marketing scale: hero h1 `text-4xl sm:text-5xl lg:text-6xl`, section h2 `text-3xl md:text-4xl`, leads `text-lg`. Headings use the serif (`font-serif font-normal`, Source Serif 4); body text stays Inter. Sections start with a `SiteEyebrow`. Every public page starts with a dark `bg-inverse` hero (a photo under a navy gradient) below the fixed header.
+- **Photos** (public site only): `<SitePhoto photo="key" sizes="..." />`, registered in `features/site/photos.ts`, files in `public/brand/photos/`, description in `site:photos.<key>`, credit in `public/brand/CREDITS.md`.
 - Weights: 400 (normal), 500 (medium), 600 (semibold). Avoid 700+ in UI.
 - One `h1` per page. Heading levels never skip (h1 → h2 → h3).
 - Numbers in tables: `tabular-nums`.

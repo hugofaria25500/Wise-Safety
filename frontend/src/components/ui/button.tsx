@@ -18,9 +18,11 @@ const buttonVariants = cva(
         destructive:
           'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40',
         link: 'text-primary underline-offset-4 hover:underline',
-        // Additions to shadcn: secondary action on the public site's dark bands.
+        // Additions to shadcn: main and secondary actions on the public site's dark bands.
+        inverse:
+          'bg-inverse-foreground text-inverse hover:bg-inverse-foreground/90 focus-visible:border-inverse-ring focus-visible:ring-inverse-ring/60',
         'inverse-outline':
-          'border-inverse-foreground/30 text-inverse-foreground hover:bg-inverse-foreground/10',
+          'border-inverse-foreground/30 text-inverse-foreground hover:bg-inverse-foreground/10 focus-visible:border-inverse-ring focus-visible:ring-inverse-ring/60',
       },
       size: {
         default:

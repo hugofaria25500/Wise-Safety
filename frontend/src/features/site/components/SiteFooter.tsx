@@ -2,7 +2,7 @@ import { MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Wordmark } from '@/components/Wordmark';
-import { COMPANY, phoneHref } from '../company';
+import { COMPANY, addressLines, phoneHref } from '../company';
 import { InstagramIcon } from './InstagramIcon';
 import { LinkedInIcon } from './LinkedInIcon';
 
@@ -15,7 +15,7 @@ const linkClass = 'transition-colors hover:text-inverse-foreground';
 
 export function SiteFooter() {
   const { t } = useTranslation('site');
-  const { address } = COMPANY;
+  const [street, locality] = addressLines();
 
   return (
     <footer className="bg-inverse text-inverse-muted-foreground">
@@ -33,9 +33,9 @@ export function SiteFooter() {
             <p className="flex gap-2">
               <MapPinIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
               <span>
-                {address.street}
+                {street}
                 <br />
-                {`${address.postalCode} ${address.locality}`}
+                {locality}
               </span>
             </p>
             {COMPANY.phones.map((phone) => (

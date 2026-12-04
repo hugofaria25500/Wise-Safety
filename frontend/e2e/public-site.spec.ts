@@ -7,7 +7,7 @@ test('a visitor lands on the Portuguese home page and goes to the Academy login'
 
   await expect(page).toHaveURL(/\/pt$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Planeamos a segurança para que tudo o resto aconteça',
+    'Segurança para os lugares e momentos que reúnem pessoas',
   );
 
   await page
@@ -17,7 +17,7 @@ test('a visitor lands on the Portuguese home page and goes to the Academy login'
     .click();
   await expect(page).toHaveURL(/\/en$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'We plan for safety so everything else can happen',
+    'Safety for the places and moments that bring people together',
   );
 
   await page.getByRole('link', { name: 'Academy', exact: true }).first().click();
@@ -33,7 +33,7 @@ test('public pages are served as full HTML with their meta tags', async ({ reque
   expect(response.status()).toBe(200);
   expect(html).toContain('<html lang="en"');
   expect(html).toContain('<title>WiseSafety | Safety for events and buildings</title>');
-  expect(html).toContain('We plan for safety so everything else can happen</h1>');
+  expect(html).toContain('Safety for the places and moments that bring people together</h1>');
   expect(html).toMatch(/rel="alternate" hrefLang="pt-PT" href="[^"]+\/pt"/);
   expect(html).toContain('property="og:image"');
   expect(html).toContain('"@type":"Organization"');

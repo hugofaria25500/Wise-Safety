@@ -18,6 +18,12 @@ export const COMPANY = {
   },
 } as const;
 
+/** The address as display lines: street, then postal code and locality. */
+export function addressLines(): [string, string] {
+  const { street, postalCode, locality } = COMPANY.address;
+  return [street, `${postalCode} ${locality}`];
+}
+
 /** "+351 926 894 703" → "tel:+351926894703". */
 export function phoneHref(phone: string): string {
   return `tel:${phone.replaceAll(' ', '')}`;

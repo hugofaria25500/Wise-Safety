@@ -1,9 +1,11 @@
 import type { MetaFunction } from 'react-router';
 import i18n from '@/i18n';
+import { HomeAbout } from '../components/home/HomeAbout';
 import { HomeAcademy } from '../components/home/HomeAcademy';
 import { HomeContact } from '../components/home/HomeContact';
 import { HomeExperience } from '../components/home/HomeExperience';
 import { HomeHero } from '../components/home/HomeHero';
+import { HomePrinciples } from '../components/home/HomePrinciples';
 import { HomeServices } from '../components/home/HomeServices';
 import { organizationJsonLd, pageMeta } from '../seo';
 import { DEFAULT_SITE_LANGUAGE, SITE_LANGUAGES, isSiteLanguage } from '../site-language';
@@ -26,7 +28,9 @@ export function HomePage() {
   return (
     <>
       <HomeHero />
+      <HomeAbout />
       <HomeServices />
+      <HomePrinciples />
       <HomeExperience />
       <HomeAcademy />
       <HomeContact />

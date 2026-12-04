@@ -3,7 +3,8 @@
  * Rebrand a project by changing the values below (see .claude/rules/frontend-styling.md).
  * Components use semantic names (bg-primary, text-muted-foreground), never raw colors.
  *
- * Palette: zinc neutrals + emerald brand (placeholder until the real WiseSafety palette). Values are OKLCH; every pair
+ * Palette: zinc neutrals + institutional navy brand, gold accent on dark bands (placeholder until the real WiseSafety
+ * palette). Values are OKLCH; every pair
  * (x / x-foreground) meets WCAG AA contrast (≥ 4.5:1) in light and dark mode.
  */
 @import 'tailwindcss';
@@ -11,6 +12,7 @@
 @import 'shadcn/tailwind.css';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/source-serif-4';
 
 /* Dark mode is driven by the `dark` class on <html> (set by the theme store). */
 @custom-variant dark (&:is(.dark *));
@@ -19,6 +21,8 @@
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  /* Headings of the public site: a serif gives it an institutional, editorial tone. */
+  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -46,6 +50,7 @@
   --color-inverse-foreground: var(--inverse-foreground);
   --color-inverse-muted-foreground: var(--inverse-muted-foreground);
   --color-inverse-primary: var(--inverse-primary);
+  --color-inverse-ring: var(--inverse-ring);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -67,8 +72,8 @@
   --popover-foreground: oklch(0.141 0.005 285.823);
 
   --primary: oklch(
-    0.508 0.118 165.612
-  ); /* emerald-700 — placeholder brand until WiseSafety provides its colors */
+    0.379 0.1 262
+  ); /* navy — placeholder brand until WiseSafety provides its colors */
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.967 0.001 286.375); /* zinc-100 */
   --secondary-foreground: oklch(0.21 0.006 285.885); /* zinc-900 */
@@ -87,14 +92,15 @@
   --info-foreground: oklch(0.985 0 0);
 
   /* Dark bands of the public site (hero, footer), the same in light and dark mode. */
-  --inverse: oklch(0.141 0.005 285.823); /* zinc-950 */
+  --inverse: oklch(0.225 0.045 262); /* deep navy */
   --inverse-foreground: oklch(0.985 0 0);
-  --inverse-muted-foreground: oklch(0.705 0.015 286.067); /* zinc-400 */
-  --inverse-primary: oklch(0.765 0.177 163.223); /* emerald-400 */
+  --inverse-muted-foreground: oklch(0.82 0.02 262); /* light navy grey */
+  --inverse-primary: oklch(0.83 0.095 80); /* warm gold */
+  --inverse-ring: oklch(0.83 0.095 80); /* focus ring on dark bands: navy would vanish */
 
   --border: oklch(0.92 0.004 286.32); /* zinc-200 */
   --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.596 0.145 163.225); /* emerald-600 */
+  --ring: oklch(0.5 0.12 262); /* lighter navy */
 }
 
 .dark {
@@ -105,7 +111,7 @@
   --popover: oklch(0.21 0.006 285.885);
   --popover-foreground: oklch(0.985 0 0);
 
-  --primary: oklch(0.765 0.177 163.223); /* emerald-400 */
+  --primary: oklch(0.8 0.09 255); /* light navy blue */
   --primary-foreground: oklch(0.141 0.005 285.823);
   --secondary: oklch(0.274 0.006 286.033); /* zinc-800 */
   --secondary-foreground: oklch(0.985 0 0);
@@ -123,31 +129,15 @@
   --info: oklch(0.746 0.16 232.661); /* sky-400 */
   --info-foreground: oklch(0.141 0.005 285.823);
 
-  --inverse: oklch(0.21 0.006 285.885); /* zinc-900: stands out from the zinc-950 page */
+  --inverse: oklch(0.24 0.045 262); /* deep navy: stands out from the zinc-950 page */
   --inverse-foreground: oklch(0.985 0 0);
-  --inverse-muted-foreground: oklch(0.705 0.015 286.067);
-  --inverse-primary: oklch(0.765 0.177 163.223);
+  --inverse-muted-foreground: oklch(0.82 0.02 262);
+  --inverse-primary: oklch(0.83 0.095 80);
+  --inverse-ring: oklch(0.83 0.095 80);
 
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.765 0.177 163.223);
-}
-
-/* Faint grid behind the public site's dark bands. */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, oklch(1 0 0 / 5%) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 5%) 1px, transparent 1px);
-  background-size: 3rem 3rem;
-}
-
-/* Soft brand-colored light at the top of a dark band. */
-@utility bg-glow {
-  background-image: radial-gradient(
-    ellipse 60% 50% at 70% 0%,
-    color-mix(in oklch, var(--inverse-primary) 22%, transparent),
-    transparent
-  );
+  --ring: oklch(0.8 0.09 255);
 }
 
 @layer base {
