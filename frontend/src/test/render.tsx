@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactElement } from 'react';
 import { RouterProvider, createMemoryRouter, useLocation } from 'react-router';
-import { routes } from '@/app/router';
+import { routes } from './routes';
 import { Toaster } from '@/components/ui/sonner';
 import { useAuthStore } from '@/stores/auth-store';
 import { DEMO_ADMIN, DEMO_USER, TEST_ADMIN_TOKEN, TEST_TOKEN } from './msw/db';

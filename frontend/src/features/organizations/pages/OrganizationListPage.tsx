@@ -123,3 +123,6 @@ export function OrganizationListPage() {
     </>
   );
 }
+
+// Route module: the router loads the default export (see src/routes.ts).
+export default OrganizationListPage;

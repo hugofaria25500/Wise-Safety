@@ -11,7 +11,8 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig([
   globalIgnores([
-    'dist',
+    'build',
+    '.react-router',
     'coverage',
     'playwright-report',
     'test-results',
@@ -72,6 +73,14 @@ export default defineConfig([
     rules: {
       'react-refresh/only-export-components': 'off',
       '@typescript-eslint/no-unnecessary-condition': 'off',
+    },
+  },
+
+  // Route modules: the router reads these named exports next to the component.
+  {
+    files: ['src/root.tsx'],
+    rules: {
+      'react-refresh/only-export-components': ['error', { allowExportNames: ['meta', 'links'] }],
     },
   },
 

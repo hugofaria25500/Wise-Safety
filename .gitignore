@@ -26,7 +26,8 @@ backend/.mvn/wrapper/maven-wrapper.jar
 
 # ---- Frontend (Node) ----
 node_modules/
-frontend/dist/
+frontend/build/
+frontend/.react-router/
 frontend/coverage/
 frontend/playwright-report/
 frontend/test-results/
