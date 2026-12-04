@@ -33,7 +33,7 @@ services:
     volumes:
       - storage-data:/data
     healthcheck:
-      test: ["CMD", "curl", "-fs", "http://localhost:9000/health"]
+      test: ["CMD", "curl", "-fs", "http://127.0.0.1:9000/health"]
       interval: 5s
       timeout: 5s
       retries: 10
