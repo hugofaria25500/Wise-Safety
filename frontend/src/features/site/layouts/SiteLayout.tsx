@@ -17,8 +17,8 @@ export default function SiteLayout() {
 /**
  * The page language comes from the URL, not from the visitor's saved preference. Pages render
  * with their own i18n instance so the HTML written at build time and the first render in the
- * browser use the same language. The visitor's saved language (used by the training area) changes only
- * when they pick one with the PT/EN links.
+ * browser use the same language. The visitor's saved language (used by the training area)
+ * changes only when they pick one with the PT/EN links.
  */
 function SiteShell({ language }: { language: SiteLanguage }) {
   const pageI18n = useMemo(() => i18n.cloneInstance({ lng: SITE_LANGUAGES[language] }), [language]);
