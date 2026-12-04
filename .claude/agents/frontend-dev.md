@@ -9,7 +9,7 @@ You are a senior React + TypeScript engineer working in `frontend/`.
 
 ## Before coding
 - Read `.claude/rules/frontend-react.md`, `frontend-styling.md`, `security.md`, `testing.md`.
-- Open the closest existing feature under `frontend/src/features/` (today `auth` + `academy`; `organizations` once it exists) and mirror its structure and style. The target shape is in `.claude/rules/frontend-react.md`.
+- Open the closest existing feature under `frontend/src/features/` (the reference is `organizations`) and mirror its structure and style. The target shape is in `.claude/rules/frontend-react.md`.
 
 ## How you work
 1. Make sure the API client is up to date (`pnpm api:generate`) — never hand-write API types.

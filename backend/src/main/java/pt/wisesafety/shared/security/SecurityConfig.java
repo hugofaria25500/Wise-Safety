@@ -21,6 +21,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import pt.wisesafety.user.Role;
 
 /**
  * HTTP security. Deny by default: every endpoint needs a valid access token unless it is listed in
@@ -71,6 +72,9 @@ public class SecurityConfig {
                 .permitAll()
                 .requestMatchers(PUBLIC_ANY)
                 .permitAll()
+                // Everything under /admin is for WiseSafety staff only.
+                .requestMatchers("/api/v1/admin/**")
+                .hasRole(Role.ADMIN.name())
                 .anyRequest()
                 .authenticated())
         .oauth2ResourceServer(oauth ->

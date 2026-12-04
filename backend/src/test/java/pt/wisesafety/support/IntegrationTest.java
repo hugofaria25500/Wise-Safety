@@ -13,6 +13,8 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import pt.wisesafety.user.Role;
+import pt.wisesafety.user.UserService;
 
 /**
  * Base class for integration tests ({@code *IT}): full Spring context, real PostgreSQL, MockMvc.
@@ -27,6 +29,7 @@ public abstract class IntegrationTest {
   protected static final String PASSWORD = "Password123!";
 
   @Autowired protected MockMvc mockMvc;
+  @Autowired private UserService userService;
 
   /** A unique email so each test works with its own user. */
   protected static String uniqueEmail() {
@@ -51,6 +54,25 @@ public abstract class IntegrationTest {
   /** Registers a new user and returns an {@code Authorization} header value. */
   protected String newUserBearer() throws Exception {
     return bearer(register(uniqueEmail()));
+  }
+
+  /** Creates a new ADMIN account (WiseSafety staff) and returns an {@code Authorization} value. */
+  protected String newAdminBearer() throws Exception {
+    String email = uniqueEmail();
+    userService.register(email, PASSWORD, "Test Admin", Role.ADMIN);
+    MvcResult login =
+        mockMvc
+            .perform(
+                post("/api/v1/auth/login")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(
+                        """
+                        {"email": "%s", "password": "%s"}
+                        """
+                            .formatted(email, PASSWORD)))
+            .andExpect(status().isOk())
+            .andReturn();
+    return bearer(login);
   }
 
   protected static String bearer(MvcResult authResult) throws Exception {

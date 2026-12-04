@@ -6,19 +6,22 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
+import pt.wisesafety.user.Role;
 import pt.wisesafety.user.UserService;
 
 /**
- * Creates a demo account on startup — <b>only in the {@code dev} profile</b>. Runs once: skipped
- * when the demo user already exists.
+ * Creates demo accounts on startup — <b>only in the {@code dev} profile</b>. Each is skipped when
+ * it already exists.
  *
- * <p>Login: {@value #DEMO_EMAIL} / {@value #DEMO_PASSWORD}
+ * <p>Trainee: {@value #DEMO_EMAIL} / {@value #DEMO_PASSWORD}. Admin: {@value #ADMIN_EMAIL} /
+ * {@value #DEMO_PASSWORD}
  */
 @Component
 @Profile("dev")
 class DevDataSeeder implements ApplicationRunner {
 
   static final String DEMO_EMAIL = "demo@example.com";
+  static final String ADMIN_EMAIL = "admin@example.com";
   static final String DEMO_PASSWORD = "Password123!";
 
   private static final Logger log = LoggerFactory.getLogger(DevDataSeeder.class);
@@ -31,10 +34,14 @@ class DevDataSeeder implements ApplicationRunner {
 
   @Override
   public void run(ApplicationArguments args) {
-    if (userService.findByEmail(DEMO_EMAIL).isPresent()) {
-      return;
+    createIfMissing(DEMO_EMAIL, "Demo User", Role.USER);
+    createIfMissing(ADMIN_EMAIL, "Demo Admin", Role.ADMIN);
+  }
+
+  private void createIfMissing(String email, String displayName, Role role) {
+    if (userService.findByEmail(email).isEmpty()) {
+      userService.register(email, DEMO_PASSWORD, displayName, role);
+      log.info("Dev account created: {} / {} ({})", email, DEMO_PASSWORD, role);
     }
-    userService.register(DEMO_EMAIL, DEMO_PASSWORD, "Demo User");
-    log.info("Dev data created. Login with {} / {}", DEMO_EMAIL, DEMO_PASSWORD);
   }
 }

@@ -27,14 +27,24 @@ public class UserService {
   /** Creates a USER account. The email is stored trimmed and in lower case. */
   @Transactional
   public User register(String email, String rawPassword, String displayName) {
+    return register(email, rawPassword, displayName, Role.USER);
+  }
+
+  /** Creates an account with the given role. The email is stored trimmed and in lower case. */
+  @Transactional
+  public User register(String email, String rawPassword, String displayName, Role role) {
     String normalizedEmail = normalizeEmail(email);
     if (repository.existsByEmailIgnoreCase(normalizedEmail)) {
       throw new EmailAlreadyUsedException();
     }
     User user =
-        new User(
-            normalizedEmail, passwordEncoder.encode(rawPassword), displayName.trim(), Role.USER);
+        new User(normalizedEmail, passwordEncoder.encode(rawPassword), displayName.trim(), role);
     return repository.save(user);
+  }
+
+  /** Whether any user belongs to the organization (it can't be deleted then). */
+  public boolean existsInOrganization(UUID organizationId) {
+    return repository.existsByOrganizationId(organizationId);
   }
 
   public Optional<User> findByEmail(String email) {

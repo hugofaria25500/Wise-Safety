@@ -1,7 +1,11 @@
 {
   "unknown": "Something went wrong. Please try again.",
-  "network": { "unavailable": "Can't reach the server. Check your connection." },
-  "server": { "error": "The server had a problem. Please try again later." },
+  "network": {
+    "unavailable": "Can't reach the server. Check your connection."
+  },
+  "server": {
+    "error": "The server had a problem. Please try again later."
+  },
   "request": {
     "failed": "The request failed. Please try again.",
     "invalid": "The request is invalid.",
@@ -12,7 +16,9 @@
     "conflict": "This conflicts with existing data.",
     "stale": "Someone else changed this in the meantime. The latest version was loaded."
   },
-  "validation": { "failed": "Some fields are invalid." },
+  "validation": {
+    "failed": "Some fields are invalid."
+  },
   "auth": {
     "unauthorized": "Your session has expired. Please log in again.",
     "forbidden": "You don't have permission to do this.",
@@ -33,5 +39,22 @@
       "tooLong": "Name is too long."
     }
   },
-  "user": { "emailAlreadyUsed": "An account with this email already exists." }
+  "user": {
+    "emailAlreadyUsed": "An account with this email already exists."
+  },
+  "organization": {
+    "notFound": "This organization no longer exists.",
+    "nameAlreadyExists": "An organization with this name already exists.",
+    "hasUsers": "This organization still has users. Move or remove them first.",
+    "name": {
+      "required": "Enter the name.",
+      "tooLong": "Name is too long."
+    },
+    "type": {
+      "required": "Choose a type."
+    },
+    "version": {
+      "required": "The version is missing. Reload the page."
+    }
+  }
 }

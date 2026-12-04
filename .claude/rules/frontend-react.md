@@ -18,10 +18,10 @@ frontend/src/
 │   ├── ui/                  # shadcn/ui primitives (Button, Input, Dialog...)
 │   └── <shared>.tsx         # shared app components (PageHeader, EmptyState...)
 ├── features/
-│   └── projects/            # ← example: the shape every feature follows
-│       ├── components/      # feature-only components
-│       ├── hooks/           # wrap generated hooks: params, cache invalidation, toasts
-│       ├── pages/           # route components (ProjectListPage.tsx)
+│   └── organizations/       # ← reference: the shape every feature follows
+│       ├── components/      # feature-only components (table, filters, form/delete dialogs)
+│       ├── hooks/           # wrap generated hooks: params, cache invalidation, toasts; URL filters
+│       ├── pages/           # route components (OrganizationListPage.tsx)
 │       ├── schemas.ts       # Zod schemas for forms
 │       ├── routes.tsx       # feature routes
 │       └── index.ts         # public API of the feature
@@ -62,29 +62,29 @@ frontend/src/
 - After mutations, invalidate the related queries (or update the cache) — don't refetch manually.
 
 ## Data fetching
-- Use the orval-generated hooks (`useListProjects`, `useCreateProject`...); wrap them in feature hooks when you need to add behavior (toasts, invalidation). Import the generated hook with an alias (`useCreateProject as useCreateProjectRequest`) and export the wrapper under the plain name.
-- After a mutation, invalidate by the generated key prefix: `queryClient.invalidateQueries({ queryKey: getListProjectsQueryKey() })`.
+- Use the orval-generated hooks (`useListOrganizations`, `useCreateOrganization`...); wrap them in feature hooks when you need to add behavior (toasts, invalidation). Import the generated hook with an alias (`useCreateOrganization as useCreateOrganizationRequest`) and export the wrapper under the plain name.
+- After a mutation, invalidate by the generated key prefix: `queryClient.invalidateQueries({ queryKey: getListOrganizationsQueryKey() })`.
 - Always handle the 3 states: **loading** (skeleton), **error** (message + retry), **empty** (EmptyState component).
 - API errors arrive as `ApiError` (with the backend `code`). Show them with `useErrorMessage()` — it translates codes from the `errors` namespace.
 
 ## Forms
 - React Hook Form + `zodResolver(schema)`. Schema in the feature's `schemas.ts`.
-- Zod messages are **error codes** (`{ error: 'project.name.required' }`), the same format as the backend, translated in `errors.json`.
+- Zod messages are **error codes** (`{ error: 'organization.name.required' }`), the same format as the backend, translated in `errors.json`.
 - Fields: use `<TextField label error {...register('name')} />` — it wires label, `aria-invalid`, `aria-describedby` and translation.
-- Server errors: `applyServerErrors(error, form.setError, { 'project.nameAlreadyExists': 'name' })`; form-level ones show in `<FormAlert code={errors.root?.server?.message} />`.
+- Server errors: `applyServerErrors(error, form.setError, { 'organization.nameAlreadyExists': 'name' })`; form-level ones show in `<FormAlert code={errors.root?.server?.message} />`.
 - Zod limits must match the backend (`max` length = DB column size).
 - Show field errors under the field; disable the submit button while submitting; show server errors (409, 422) on the form.
 
 ## Routing
 - React Router (data router, `createBrowserRouter`). Each feature exports its routes; `app/router.tsx` assembles them.
-- Pages are lazy-loaded (`lazy()`). Protected routes are wrapped by `RequireAuth`.
+- Pages are lazy-loaded (`lazy()`). Protected routes are wrapped by `RequireAuth`; admin routes live under `/admin` behind `RequireRole requiredRole="ADMIN"` + `AdminLayout`.
 
 ## Performance
 - Don't optimize prematurely: `useMemo`/`useCallback` only for measurable issues or referential stability for deps.
 - Lazy-load routes and heavy components. Images have explicit width/height.
 
 ## Tests
-See `testing.md`. Tests next to the file (`ProjectListPage.test.tsx`).
-- `renderApp('/projects')` renders the real app (routes, guards); `renderWithProviders(<X />)` renders one component; `signIn()` starts logged in.
-- The fake API lives in `src/test/msw/` (`handlers.ts` + in-memory `db.ts`). When the backend gains an endpoint or rule, add it there with the same error codes.
+See `testing.md`. Tests next to the file (`OrganizationListPage.test.tsx`).
+- `renderApp('/admin/organizacoes')` renders the real app (routes, guards); `renderWithProviders(<X />)` renders one component; `signIn()` starts logged in as a trainee, `signInAsAdmin()` as an admin.
+- The fake API lives in `src/test/msw/` (`handlers.ts` + one `<feature>-handlers.ts` per feature, in-memory `db.ts`, `problem()` for errors). When the backend gains an endpoint or rule, add it there with the same error codes.
 - Tests run in English (`en`).

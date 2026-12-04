@@ -7,7 +7,16 @@
  */
 
 export * from './authResponse';
+export * from './createOrganizationRequest';
+export * from './createOrganizationRequestType';
+export * from './listOrganizationsParams';
+export * from './listOrganizationsType';
 export * from './loginRequest';
+export * from './organizationResponse';
+export * from './organizationResponseType';
+export * from './pageResponseOrganizationResponse';
 export * from './registerRequest';
+export * from './updateOrganizationRequest';
+export * from './updateOrganizationRequestType';
 export * from './userResponse';
 export * from './userResponseRole';

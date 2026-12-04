@@ -6,7 +6,7 @@ import { RouterProvider, createMemoryRouter, useLocation } from 'react-router';
 import { routes } from '@/app/router';
 import { Toaster } from '@/components/ui/sonner';
 import { useAuthStore } from '@/stores/auth-store';
-import { DEMO_USER, TEST_TOKEN } from './msw/db';
+import { DEMO_ADMIN, DEMO_USER, TEST_ADMIN_TOKEN, TEST_TOKEN } from './msw/db';
 
 function createTestQueryClient() {
   return new QueryClient({
@@ -48,6 +48,15 @@ export function renderWithProviders(ui: ReactElement, { route = '/' } = {}) {
 /** Starts the test as the logged-in demo user. */
 export function signIn() {
   useAuthStore.setState({ status: 'authenticated', accessToken: TEST_TOKEN, user: DEMO_USER });
+}
+
+/** Starts the test as the logged-in demo admin (WiseSafety staff). */
+export function signInAsAdmin() {
+  useAuthStore.setState({
+    status: 'authenticated',
+    accessToken: TEST_ADMIN_TOKEN,
+    user: DEMO_ADMIN,
+  });
 }
 
 function CurrentLocation() {

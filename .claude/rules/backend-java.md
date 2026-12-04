@@ -17,18 +17,23 @@ pt.wisesafety
 │   ├── persistence/         # BaseEntity (id, timestamps, version)
 │   └── web/                 # pagination, correlation-id filter
 ├── auth/                    # login, refresh, logout, register
+├── email/                   # transactional email outbox
 ├── user/
-└── project/                 # ← example: the shape every feature follows
-    ├── Project.java              # JPA entity
-    ├── ProjectRepository.java    # Spring Data interface
-    ├── ProjectService.java       # business logic + transactions
-    ├── ProjectController.java    # HTTP only
-    ├── ProjectMapper.java        # MapStruct entity <-> DTO
-    ├── ProjectNotFoundException.java
+└── organization/            # ← reference: the shape every feature follows
+    ├── Organization.java                 # JPA entity
+    ├── OrganizationType.java             # enum stored as varchar + CHECK
+    ├── OrganizationRepository.java       # Spring Data interface (+ JpaSpecificationExecutor)
+    ├── OrganizationSpecifications.java   # list filters (type, escaped name search)
+    ├── OrganizationService.java          # business logic + transactions
+    ├── OrganizationController.java       # HTTP only
+    ├── OrganizationMapper.java           # MapStruct entity <-> DTO
+    ├── OrganizationNotFoundException.java
+    ├── OrganizationNameAlreadyExistsException.java
+    ├── OrganizationHasUsersException.java
     └── dto/
-        ├── CreateProjectRequest.java
-        ├── UpdateProjectRequest.java
-        └── ProjectResponse.java
+        ├── CreateOrganizationRequest.java
+        ├── UpdateOrganizationRequest.java
+        └── OrganizationResponse.java
 ```
 - A feature may depend on `shared/` and on another feature's public **service, DTOs and mapper** — never its repository.
 - `shared/` never depends on a feature.
@@ -59,7 +64,7 @@ pt.wisesafety
 ## DTOs & validation
 - Naming: `Create<X>Request`, `Update<X>Request`, `<X>Response`, `<X>Summary` (lightweight list item).
 - Bean Validation on request records: `@NotBlank`, `@Size(max = ...)`, `@Email`, etc. Every string has a max size matching the DB column.
-- Validation messages are error codes, not sentences (`"project.name.required"`); the frontend translates.
+- Validation messages are error codes, not sentences (`"organization.name.required"`); the frontend translates.
 
 ## Mappers
 - MapStruct interfaces annotated `@Mapper` (Spring beans automatically). An unmapped target field is a **compile error**.
@@ -79,7 +84,7 @@ pt.wisesafety
 - Never call external HTTP services inside a DB transaction.
 
 ## Errors
-- Throw domain exceptions (`ProjectNotFoundException extends NotFoundException`) from services.
+- Throw domain exceptions (`OrganizationNotFoundException extends NotFoundException`) from services.
 - `shared.error.GlobalExceptionHandler` converts them to RFC 9457 Problem Details. Controllers never build error responses manually.
 - See `backend-api.md` for the error format.
 

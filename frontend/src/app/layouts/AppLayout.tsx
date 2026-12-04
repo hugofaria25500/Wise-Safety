@@ -4,11 +4,19 @@ import { Link, NavLink, Outlet } from 'react-router';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { cn } from '@/lib/utils';
+import { useAuthStore } from '@/stores/auth-store';
 import { UserMenu } from './UserMenu';
+
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  cn(
+    'rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
+    isActive && 'bg-accent text-accent-foreground',
+  );
 
 /** Layout for logged-in pages: header with navigation + page content. */
 export function AppLayout() {
   const { t } = useTranslation();
+  const isAdmin = useAuthStore((state) => state.user?.role === 'ADMIN');
 
   return (
     <div className="min-h-svh bg-background">
@@ -25,17 +33,14 @@ export function AppLayout() {
             {t('appName')}
           </Link>
           <nav aria-label={t('nav.main')} className="flex flex-1 gap-1">
-            <NavLink
-              to="/academia"
-              className={({ isActive }) =>
-                cn(
-                  'rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
-                  isActive && 'bg-accent text-accent-foreground',
-                )
-              }
-            >
+            <NavLink to="/academia" className={navLinkClass}>
               {t('nav.academy')}
             </NavLink>
+            {isAdmin && (
+              <NavLink to="/admin" className={navLinkClass}>
+                {t('nav.admin')}
+              </NavLink>
+            )}
           </nav>
           <div className="flex items-center gap-1">
             <LanguageSwitcher />
