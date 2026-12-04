@@ -39,6 +39,9 @@ export function HomeContact() {
             <MapPinIcon className="mt-1 size-4 shrink-0" aria-hidden />
             <span>{addressLines().join(', ')}</span>
           </address>
+          <p className="mt-3 text-sm font-medium tracking-widest text-highlight uppercase">
+            {t('home.contact.presence')}
+          </p>
         </div>
         <figure className="lg:col-span-5">
           <SitePhoto

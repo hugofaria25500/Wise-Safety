@@ -3,9 +3,10 @@
     "label": "Site navigation",
     "about": "About us",
     "services": "Services",
-    "experience": "Experience",
-    "academy": "Academy",
+    "commitment": "Commitment",
+    "clients": "Clients",
     "contact": "Contact",
+    "academy": "Academy",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "home": "WiseSafety, home page"
@@ -18,7 +19,6 @@
   "photos": {
     "hero": "Audience at a concert in a covered arena, with the lit stage in the background",
     "events": "Crowd in a stadium during a major event",
-    "buildings": "Facade of a contemporary building",
     "principles": "Three professionals meeting around a table",
     "academy": "Trainer presenting to a group in a training room",
     "sintra": "Pena Palace, in Sintra"
@@ -35,21 +35,22 @@
     },
     "about": {
       "eyebrow": "About us",
-      "title": "We work so that everyone gets home safely",
+      "title": "Innovation in safety for buildings, facilities and events",
       "paragraphs": [
-        "WiseSafety was born from experience in the field, at major events and in high-occupancy buildings. We work side by side with those who organise, manage and license, so that safety is considered from the very first moment.",
-        "We believe in safety that is discreet and well prepared: planned in advance, coordinated with the authorities and noticed above all for the peace of mind it brings."
+        "WiseSafety focuses on innovation in safety and security for buildings, facilities and event venues. Our team brings more than 20 years of experience in national and international safety projects.",
+        "We deliver safety engineering services with the highest level of technical knowledge and strict compliance with every legal requirement in force.",
+        "We are driven by results, through sharing experience between clients, the strong technical skills of our teams and constant innovation in everything we do."
       ]
     },
     "facts": {
       "label": "WiseSafety in numbers",
-      "since": {
-        "value": "2014",
-        "label": "Year founded"
-      },
       "experience": {
         "value": "20+",
         "label": "Years of team experience"
+      },
+      "software": {
+        "value": "2007",
+        "label": "Year since which we have built safety software"
       },
       "countries": {
         "value": "3",
@@ -57,57 +58,158 @@
       }
     },
     "services": {
-      "eyebrow": "What we do",
-      "title": "Two areas, the same rigour",
-      "lead": "From planning to support on the ground, we are there at every stage of the project.",
-      "events": {
-        "title": "Events",
-        "description": "Festivals, concerts, sporting competitions and large celebrations, prepared so that the public can enjoy the moment safely.",
-        "items": [
-          "Safety and emergency plans",
-          "Crowd management",
-          "Licensing support",
-          "Coordination with the authorities and civil protection"
-        ]
+      "eyebrow": "Services",
+      "title": "From planning to implementation, always with the utmost rigour",
+      "lead": "Our technical team is there at every stage: from assessing the current situation to defining the safety management model and working methods, through to carrying out every action needed.",
+      "internalPlans": {
+        "title": "Internal Safety Plans",
+        "description": "Plans that meet the legal fire-safety requirements, with corrective and compensatory measures for serious non-conformities."
       },
-      "buildings": {
-        "title": "Buildings",
-        "description": "Fire safety throughout the life of a building, from design to everyday use.",
-        "items": [
-          "Fire safety projects",
-          "Self-protection measures",
-          "Audits and inspection readiness",
-          "Training and drills"
-        ]
+      "selfProtection": {
+        "title": "Self-Protection Measures Upkeep",
+        "description": "Assessment of the safety management model and periodic upkeep and updates, in line with legal requirements."
       },
-      "cta": "Discuss a project"
+      "fireProjects": {
+        "title": "Fire Safety Projects",
+        "description": "Projects for new or existing buildings of any risk category, with corrective and compensatory measures where needed."
+      },
+      "eventPlans": {
+        "title": "Event Safety Plans",
+        "description": "Planning and training of safety teams from build-up to take-down, crowd management and coordination between promoter and authorities."
+      },
+      "audits": {
+        "title": "Fire Safety Inspections and Audits",
+        "description": "Technical check of every space, with a report of non-conformities and proposed corrective measures, based on the law and industry best practice."
+      },
+      "training": {
+        "title": "Information, Communication and Training",
+        "description": "Information, communication and training tailored to each role, with operational documents (Pocket Guides), brochures and support equipment."
+      },
+      "anpcInspection": {
+        "title": "ANEPC Regular Inspection",
+        "description": "Preparation and support for the inspection, with an application to organise all documents and follow up corrective measures."
+      },
+      "safetyRecords": {
+        "title": "Safety Records",
+        "description": "An application to create, consult and monitor safety records, always ready for inspection. Includes facility management and a mobile app."
+      },
+      "civilProtection": {
+        "title": "Civil Protection Plans",
+        "description": "Municipal, external and special-risk plans, pre-intervention plans and GIS risk mapping."
+      },
+      "cta": "Request a proposal"
     },
-    "principles": {
-      "eyebrow": "How we work",
-      "title": "The values behind every project",
-      "rigor": {
-        "title": "Rigour",
-        "text": "Every decision is reasoned, documented and reviewed. Nothing is left to chance."
+    "commitment": {
+      "eyebrow": "Our commitment",
+      "title": "Questioning every action we take, every day",
+      "development": {
+        "title": "Development strategy",
+        "text": "We deliver safety engineering services with the highest level of knowledge, developing the intellectual capital of organisations and always seeking the best solutions and practices."
       },
-      "responsibility": {
-        "title": "Responsibility",
-        "text": "People's lives and well-being come before any other consideration."
+      "drive": {
+        "title": "What drives us",
+        "text": "To lead innovation in safety and security for buildings, facilities and events, with highly experienced national and international professionals and technically strong partners."
       },
-      "proximity": {
-        "title": "Closeness",
-        "text": "We stand beside our clients and the authorities, with open dialogue and clear answers."
-      }
+      "team": {
+        "title": "Our technical team’s responsibility",
+        "text": "Our team builds WiseSafety’s identity by living its values and sharing its technical experience."
+      },
+      "valuesLabel": "Our values",
+      "values": [
+        "Focus on results",
+        "Creating value",
+        "Sharing knowledge",
+        "Technical skill",
+        "Constant innovation"
+      ]
     },
     "experience": {
       "eyebrow": "Experience",
       "title": "Present where responsibility is greatest",
-      "lead": "We have supported some of the largest events held in the Iberian Peninsula, where every decision counts and there is no room for improvisation.",
+      "lead": "We have been part of the teams behind some of the largest events held in Portugal, where every decision counts.",
       "items": [
-        "Major music festivals",
-        "International stadium tours",
-        "Major sporting and religious events",
-        "High-occupancy venues and buildings"
+        {
+          "name": "Eurovision Song Contest",
+          "detail": "Lisbon 2018 · 4 separate events"
+        },
+        {
+          "name": "Web Summit",
+          "detail": "60,000 attendees over 4 days"
+        },
+        {
+          "name": "NOS Alive",
+          "detail": "Music festival, Lisbon"
+        },
+        {
+          "name": "Diamond Jubilee",
+          "detail": "Lisbon 2018"
+        }
       ]
+    },
+    "prosafe": {
+      "eyebrow": "Software",
+      "title": "ProSafe",
+      "lead": "An application created by WiseSafety and a technical team that has been building safety software since 2007.",
+      "features": [
+        "ANEPC regular inspection readiness",
+        "Safety records, always audit-ready",
+        "Facility management",
+        "Mobile app"
+      ],
+      "cta": "Discover ProSafe",
+      "newTab": "(opens in a new tab)"
+    },
+    "testimonials": {
+      "eyebrow": "Testimonials",
+      "title": "The trust of those who work with us",
+      "featured": {
+        "quote": "The Centro Cultural de Belém has relied on WiseSafety’s support and professionalism from day one. Professionalism and support, today, mean Trust, Time and Effectiveness.",
+        "name": "T. Bouças",
+        "role": "Security Coordination",
+        "company": "Centro Cultural de Belém"
+      },
+      "items": [
+        {
+          "quote": "…professionalism, technical knowledge and constant availability…",
+          "name": "J. Paradela",
+          "role": "Operations & Security Director",
+          "company": "Freeport, Via Outlets"
+        },
+        {
+          "quote": "…the WiseSafety team plays an extremely important role in the Atrium Saldanha building…",
+          "name": "V. Oliveira",
+          "role": "Commercial Department",
+          "company": "Atrium Saldanha"
+        },
+        {
+          "quote": "…since the start of its activity, WiseSafety has been one of Vodafone Portugal’s partners…",
+          "name": "L. Ameixa",
+          "role": "Infrastructures Engineer, Hard Facilities Maintenance",
+          "company": "Vodafone Portugal"
+        },
+        {
+          "quote": "…high levels of professionalism, rigour and dedication…",
+          "name": "V. Esteves",
+          "role": "Security Area",
+          "company": "ATLANTICO Europa"
+        },
+        {
+          "quote": "…WiseSafety transformed the way we approached our legal obligations on self-protection measures…",
+          "name": "D. Salgueiro",
+          "role": "Workplace & Facilities Manager",
+          "company": "NOS Comunicações"
+        },
+        {
+          "quote": "…a proactive, professional and innovative response to our everyday safety concerns and needs…",
+          "name": "R. Xavier",
+          "role": "Shopping Centre Director",
+          "company": "Dolce Vita"
+        }
+      ]
+    },
+    "clients": {
+      "eyebrow": "Reference clients",
+      "title": "Organisations that trust us"
     },
     "academy": {
       "eyebrow": "WiseSafety Academy",
@@ -117,8 +219,9 @@
     },
     "contact": {
       "eyebrow": "Contact",
-      "title": "Let's talk about your project",
-      "lead": "Tell us what you need. We will be glad to reply with a clear, tailored proposal.",
+      "title": "Talk to us",
+      "lead": "We are ready to respond to major challenges and to your safety concerns. Ask us for a proposal, with no obligation.",
+      "presence": "Portugal · Spain · Angola",
       "email": "Send an email",
       "call": "Call {{phone}}",
       "photoCaption": "Sintra, where we are based"

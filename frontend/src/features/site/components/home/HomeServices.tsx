@@ -1,14 +1,33 @@
-import { CheckIcon } from 'lucide-react';
+import {
+  BadgeCheckIcon,
+  ClipboardListIcon,
+  FlameIcon,
+  FolderCheckIcon,
+  MapIcon,
+  MegaphoneIcon,
+  RefreshCwIcon,
+  SearchCheckIcon,
+  UsersIcon,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { useSiteLanguage } from '@/features/site/hooks/useSiteLanguage';
 import { SiteEyebrow } from '../SiteEyebrow';
-import { SitePhoto } from '../SitePhoto';
 
-const AREAS = ['events', 'buildings'] as const;
+/** The company's nine services, in the order of the current site. */
+const SERVICES = [
+  { key: 'internalPlans', Icon: ClipboardListIcon },
+  { key: 'selfProtection', Icon: RefreshCwIcon },
+  { key: 'fireProjects', Icon: FlameIcon },
+  { key: 'eventPlans', Icon: UsersIcon },
+  { key: 'audits', Icon: SearchCheckIcon },
+  { key: 'training', Icon: MegaphoneIcon },
+  { key: 'anpcInspection', Icon: BadgeCheckIcon },
+  { key: 'safetyRecords', Icon: FolderCheckIcon },
+  { key: 'civilProtection', Icon: MapIcon },
+] as const;
 
-/** The two service areas, each with a photo and its main services. */
 export function HomeServices() {
   const { t } = useTranslation('site');
   const language = useSiteLanguage();
@@ -16,41 +35,31 @@ export function HomeServices() {
   return (
     <section id="services" className="bg-muted">
       <div className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32 lg:px-8">
-        <div className="max-w-2xl">
-          <SiteEyebrow>{t('home.services.eyebrow')}</SiteEyebrow>
-          <h2 className="mt-6 font-serif text-3xl font-normal tracking-tight text-balance md:text-4xl">
-            {t('home.services.title')}
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">{t('home.services.lead')}</p>
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <SiteEyebrow>{t('home.services.eyebrow')}</SiteEyebrow>
+            <h2 className="mt-6 font-serif text-3xl font-normal tracking-tight text-balance md:text-4xl">
+              {t('home.services.title')}
+            </h2>
+          </div>
+          <p className="text-lg text-pretty text-muted-foreground lg:col-span-5 lg:col-start-8 lg:self-end">
+            {t('home.services.lead')}
+          </p>
         </div>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-2">
-          {AREAS.map((area) => (
-            <article key={area} className="overflow-hidden rounded-lg border bg-card shadow-sm">
-              <SitePhoto
-                photo={area}
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="aspect-3/2 w-full"
-              />
-              <div className="p-8">
-                <h3 className="font-serif text-2xl tracking-tight">
-                  {t(`home.services.${area}.title`)}
-                </h3>
-                <p className="mt-3 text-muted-foreground">
-                  {t(`home.services.${area}.description`)}
-                </p>
-                <ul className="mt-6 divide-y border-t">
-                  {t(`home.services.${area}.items`, { returnObjects: true }).map((item) => (
-                    <li key={item} className="flex gap-3 py-3 text-sm">
-                      <CheckIcon className="mt-0.5 size-4 shrink-0 text-highlight" aria-hidden />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
+        <ul className="mt-14 grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map(({ key, Icon }) => (
+            <li key={key} className="bg-card p-8">
+              <Icon className="size-6 text-highlight" aria-hidden />
+              <h3 className="mt-6 font-serif text-xl tracking-tight">
+                {t(`home.services.${key}.title`)}
+              </h3>
+              <p className="mt-2 text-sm text-pretty text-muted-foreground">
+                {t(`home.services.${key}.description`)}
+              </p>
+            </li>
           ))}
-        </div>
+        </ul>
 
         <div className="mt-12">
           <Button asChild size="xl">

@@ -12,6 +12,8 @@ export const COMPANY = {
     locality: 'Sintra',
     country: 'PT',
   },
+  /** WiseSafety's safety software. */
+  prosafeUrl: 'https://www.prosafe.pt/',
   social: {
     linkedin: 'https://www.linkedin.com/company/wisesafety/',
     instagram: 'https://www.instagram.com/wisesafetyevents/',

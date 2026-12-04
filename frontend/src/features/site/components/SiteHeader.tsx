@@ -13,7 +13,8 @@ import { SiteLanguageLinks } from './SiteLanguageLinks';
 const NAV_ITEMS = [
   { id: 'about', labelKey: 'nav.about' },
   { id: 'services', labelKey: 'nav.services' },
-  { id: 'experience', labelKey: 'nav.experience' },
+  { id: 'commitment', labelKey: 'nav.commitment' },
+  { id: 'clients', labelKey: 'nav.clients' },
   { id: 'contact', labelKey: 'nav.contact' },
 ] as const;
 
@@ -45,7 +46,7 @@ export function SiteHeader() {
           <Wordmark tone={isSolid ? 'default' : 'inverse'} />
         </Link>
 
-        <nav aria-label={t('nav.label')} className="hidden flex-1 justify-center gap-1 md:flex">
+        <nav aria-label={t('nav.label')} className="hidden flex-1 justify-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.id}
@@ -62,20 +63,20 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 md:ml-0">
-          <SiteLanguageLinks className="hidden md:flex" />
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <SiteLanguageLinks className="hidden lg:flex" />
           <Button
             asChild
             size="sm"
             variant={isSolid ? 'default' : 'inverse'}
-            className="hidden md:inline-flex"
+            className="hidden lg:inline-flex"
           >
             <Link to="/academia">{t('nav.academy')}</Link>
           </Button>
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="lg:hidden"
             aria-expanded={isMenuOpen}
             aria-controls="site-menu"
             aria-label={isMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
@@ -92,7 +93,7 @@ export function SiteHeader() {
         <nav
           id="site-menu"
           aria-label={t('nav.label')}
-          className="border-t bg-background px-4 pt-2 pb-4 md:hidden"
+          className="border-t bg-background px-4 pt-2 pb-4 lg:hidden"
         >
           <ul className="flex flex-col">
             {NAV_ITEMS.map((item) => (
