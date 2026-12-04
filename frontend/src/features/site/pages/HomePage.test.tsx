@@ -120,21 +120,46 @@ describe('HomePage', () => {
     ).toBeInTheDocument();
   });
 
-  it('shows the testimonials with who said them, and the reference clients', async () => {
+  it('shows one testimonial at a time and lets the visitor move between them', async () => {
+    const { user } = renderApp('/pt');
+    await screen.findByRole('heading', { level: 1 });
+    const carousel = screen.getByRole('region', { name: 'A confiança de quem trabalha connosco' });
+
+    expect(within(carousel).getByText(/desde a primeira hora/)).toBeInTheDocument();
+    expect(
+      within(carousel).getByText('Coordenação de Segurança · Centro Cultural de Belém'),
+    ).toBeInTheDocument();
+    expect(within(carousel).getByRole('group', { name: '1 de 7' })).toBeInTheDocument();
+
+    await user.click(within(carousel).getByRole('button', { name: 'Testemunho seguinte' }));
+    expect(within(carousel).getByText(/disponibilidade permanente/)).toBeInTheDocument();
+
+    await user.click(within(carousel).getByRole('button', { name: 'Ver testemunho 7' }));
+    expect(within(carousel).getByText(/Dolce Vita/)).toBeInTheDocument();
+    expect(within(carousel).getByRole('button', { name: 'Ver testemunho 7' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+  });
+
+  it('lists the reference clients once for screen readers', async () => {
     renderApp('/pt');
     await screen.findByRole('heading', { level: 1 });
 
-    expect(screen.getByText(/desde a primeira hora/)).toBeInTheDocument();
-    expect(screen.getAllByRole('figure').filter((f) => f.querySelector('blockquote'))).toHaveLength(
-      7,
-    );
-    expect(
-      screen.getByText('Coordenação de Segurança · Centro Cultural de Belém'),
-    ).toBeInTheDocument();
     const clients = screen
       .getByRole('heading', { level: 2, name: 'Organizações que confiam em nós' })
       .closest('section')!;
-    expect(within(clients).getByText('Altice Arena')).toBeInTheDocument();
+    // The still list and the first marquee copy are both in the DOM (CSS shows one); the second
+    // marquee copy is hidden from assistive tech.
+    expect(within(clients).getAllByText('Altice Arena')).toHaveLength(3);
+    expect(
+      within(clients)
+        .getAllByRole('listitem')
+        .filter((item) => item.textContent === 'Altice Arena'),
+    ).toHaveLength(2);
+    expect(
+      within(clients).getByRole('button', { name: 'Pausar animação dos clientes' }),
+    ).toBeInTheDocument();
   });
 
   it('shows the news highlights, linked from the menu', async () => {
