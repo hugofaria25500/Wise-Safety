@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout.html :: layout(~{::section})}">
+  <section>
+    <p th:text="#{email.test-message.greeting(${name})}"></p>
+  </section>
+</html>

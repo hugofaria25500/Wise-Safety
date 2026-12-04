@@ -1,0 +1,1 @@
+[(#{email.test-message.greeting(${name})})]

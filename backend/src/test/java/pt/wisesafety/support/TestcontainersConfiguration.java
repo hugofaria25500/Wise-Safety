@@ -1,5 +1,6 @@
 package pt.wisesafety.support;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.context.annotation.Bean;
@@ -10,9 +11,9 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
 /**
- * Starts real infrastructure in Docker for integration tests: PostgreSQL (never H2) and RustFS (an
- * S3-compatible store standing in for Cloudflare R2). Spring reuses the same containers for every
- * test class that shares this configuration.
+ * Starts real infrastructure in Docker for integration tests: PostgreSQL (never H2), RustFS (an
+ * S3-compatible store standing in for Cloudflare R2) and Mailpit (an SMTP server with an inbox
+ * API). Spring reuses the same containers for every test class that shares this configuration.
  */
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
@@ -22,6 +23,12 @@ public class TestcontainersConfiguration {
 
   /** Keep in sync with the image in compose.yml. */
   public static final String RUSTFS_IMAGE = "rustfs/rustfs:1.0.7";
+
+  /** Keep in sync with the image in compose.yml. */
+  public static final String MAILPIT_IMAGE = "axllent/mailpit:v1.34";
+
+  /** Port of Mailpit's HTTP API (inbox), used by tests to read sent emails. */
+  public static final int MAILPIT_API_PORT = 8025;
 
   private static final String STORAGE_ACCESS_KEY = "test-access-key";
   private static final String STORAGE_SECRET_KEY = "test-secret-key";
@@ -42,7 +49,24 @@ public class TestcontainersConfiguration {
   }
 
   @Bean
-  DynamicPropertyRegistrar storageProperties(GenericContainer<?> storageContainer) {
+  GenericContainer<?> mailContainer() {
+    return new GenericContainer<>(DockerImageName.parse(MAILPIT_IMAGE))
+        .withExposedPorts(1025, MAILPIT_API_PORT)
+        .waitingFor(Wait.forHttp("/livez").forPort(MAILPIT_API_PORT));
+  }
+
+  @Bean
+  DynamicPropertyRegistrar mailProperties(
+      @Qualifier("mailContainer") GenericContainer<?> mailContainer) {
+    return registry -> {
+      registry.add("spring.mail.host", mailContainer::getHost);
+      registry.add("spring.mail.port", () -> mailContainer.getMappedPort(1025));
+    };
+  }
+
+  @Bean
+  DynamicPropertyRegistrar storageProperties(
+      @Qualifier("storageContainer") GenericContainer<?> storageContainer) {
     return registry -> {
       registry.add(
           "app.storage.endpoint",
