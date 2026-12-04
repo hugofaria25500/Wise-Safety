@@ -9,7 +9,7 @@ Everything runs with Docker Compose. Ports and dev values work without a `.env` 
 | See the whole app | `docker compose up --build` | http://localhost:3000 |
 | Work on the **frontend** (hot reload) | `docker compose up -d db backend` then `cd frontend && pnpm dev` | http://localhost:5173 |
 | Work on the **backend** | `docker compose up -d db` then `cd backend && ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev` (or run it from your IDE) | API on http://localhost:8080 |
-| Browse the database | `docker compose up -d db`, then any client (IDE, DBeaver) | `localhost:5432`, database/user/password `app` |
+| Browse the database | `docker compose up -d db`, then any client (IDE, DBeaver) | `localhost:5432`, database/user/password `wisesafety` |
 
 Demo login (dev profile): **demo@example.com / Password123!**
 Swagger UI (dev only): http://localhost:8080/swagger-ui.html

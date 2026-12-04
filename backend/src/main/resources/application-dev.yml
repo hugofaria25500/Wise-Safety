@@ -2,7 +2,7 @@
 
 spring:
   datasource:
-    password: ${DB_PASSWORD:app}
+    password: ${DB_PASSWORD:wisesafety}
 
 app:
   security:
@@ -14,4 +14,4 @@ app:
 
 logging:
   level:
-    com.example.app: DEBUG
+    pt.wisesafety: DEBUG

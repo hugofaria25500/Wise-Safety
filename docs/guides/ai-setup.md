@@ -68,9 +68,8 @@ Recipes for recurring tasks. Type `/name` followed by the details.
 | `/new-component` | `/new-component StatusBadge projects` | Component with tokens, i18n, a11y and a test |
 | `/sync-api` | `/sync-api` | Regenerates the frontend API client from the backend |
 | `/new-adr` | `/new-adr use Redis for caching` | Writes an ADR |
-| `/init-project` | `/init-project acme-crm com.acme.crm` | Renames the boilerplate into a new project (run once after cloning) |
 
-Claude may also use a skill on its own when your request matches it (except `/init-project`, which only you can start).
+Claude may also use a skill on its own when your request matches it.
 
 ## 5. Hooks — `.claude/hooks/`
 Small Node scripts that Claude Code runs automatically around tool calls. They **enforce** rules instead of just asking nicely.

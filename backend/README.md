@@ -23,7 +23,7 @@ With the `dev` profile:
 ## How the code is organized
 
 ```
-com.example.app
+pt.wisesafety
 ├── shared/        ← infrastructure every feature uses
 │   ├── error/        exceptions → Problem Details (GlobalExceptionHandler)
 │   ├── security/     JWT, CORS, security headers, @CurrentUserId

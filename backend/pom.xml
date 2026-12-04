@@ -10,11 +10,11 @@
     <relativePath/>
   </parent>
 
-  <groupId>com.example</groupId>
-  <artifactId>app</artifactId>
+  <groupId>pt.wisesafety</groupId>
+  <artifactId>wise-safety</artifactId>
   <version>0.0.1-SNAPSHOT</version>
-  <name>app</name>
-  <description>AI Project Boilerplate API</description>
+  <name>wise-safety</name>
+  <description>WiseSafety website and Academy API</description>
 
   <properties>
     <java.version>25</java.version>
@@ -303,7 +303,7 @@
                 <rule>
                   <element>CLASS</element>
                   <includes>
-                    <include>com.example.app.*.*Service</include>
+                    <include>pt.wisesafety.*.*Service</include>
                   </includes>
                   <limits>
                     <limit>
