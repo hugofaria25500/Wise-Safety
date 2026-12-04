@@ -11,7 +11,7 @@ export function HomeTraining() {
 
   return (
     <section className="bg-inverse text-inverse-foreground">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-2 lg:gap-20 lg:px-8">
+      <div className="mx-auto grid max-w-7xl animate-reveal items-center gap-12 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <SitePhoto
           photo="training"
           sizes="(min-width: 1024px) 50vw, 100vw"

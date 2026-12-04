@@ -25,7 +25,7 @@ export function HomeClients() {
   const [isPaused, setIsPaused] = useState(false);
 
   return (
-    <section id="clients" className="py-24 md:py-32">
+    <section id="clients" className="animate-reveal py-24 md:py-32">
       <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-4 md:px-6 lg:px-8">
         <div>
           <SiteEyebrow>{t('home.clients.eyebrow')}</SiteEyebrow>

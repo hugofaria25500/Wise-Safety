@@ -8,7 +8,10 @@ export function HomeAbout() {
   const { t } = useTranslation('site');
 
   return (
-    <section id="about" className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32 lg:px-8">
+    <section
+      id="about"
+      className="mx-auto max-w-7xl animate-reveal px-4 py-24 md:px-6 md:py-32 lg:px-8"
+    >
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <SiteEyebrow>{t('home.about.eyebrow')}</SiteEyebrow>

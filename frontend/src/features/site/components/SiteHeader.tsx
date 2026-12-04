@@ -27,7 +27,7 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-40 transition-colors duration-200',
+        'fixed inset-x-0 top-0 z-40 transition-colors duration-500 ease-out',
         isSolid
           ? 'border-b bg-background/95 text-foreground shadow-sm backdrop-blur'
           : 'bg-transparent text-inverse-foreground',

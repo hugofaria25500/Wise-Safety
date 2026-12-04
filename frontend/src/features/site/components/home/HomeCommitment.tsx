@@ -9,7 +9,10 @@ export function HomeCommitment() {
   const { t } = useTranslation('site');
 
   return (
-    <section id="commitment" className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32 lg:px-8">
+    <section
+      id="commitment"
+      className="mx-auto max-w-7xl animate-reveal px-4 py-24 md:px-6 md:py-32 lg:px-8"
+    >
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <SitePhoto
           photo="principles"
