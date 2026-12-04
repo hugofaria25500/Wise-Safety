@@ -1,7 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Link, useSearchParams } from 'react-router';
 import { FormAlert } from '@/components/FormAlert';
 import { TextField } from '@/components/TextField';
 import { Button } from '@/components/ui/button';
@@ -20,7 +19,6 @@ import { type LoginValues, loginSchema } from '../schemas';
 
 export function LoginPage() {
   const { t } = useTranslation('auth');
-  const [searchParams] = useSearchParams();
   const login = useLogin();
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
@@ -67,19 +65,10 @@ export function LoginPage() {
             />
           </FieldGroup>
         </CardContent>
-        <CardFooter className="mt-6 flex flex-col gap-4">
+        <CardFooter className="mt-6">
           <Button type="submit" className="w-full" disabled={login.isPending}>
             {t('login.submit')}
           </Button>
-          <p className="text-sm text-muted-foreground">
-            {t('login.noAccount')}{' '}
-            <Link
-              to={{ pathname: '/register', search: searchParams.toString() }}
-              className="font-medium text-primary underline-offset-4 hover:underline"
-            >
-              {t('login.registerLink')}
-            </Link>
-          </p>
         </CardFooter>
       </form>
     </Card>
