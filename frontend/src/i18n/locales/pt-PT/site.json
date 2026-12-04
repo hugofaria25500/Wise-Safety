@@ -96,8 +96,7 @@
       "civilProtection": {
         "title": "Planos de Proteção Civil",
         "description": "Planos municipais, externos e para riscos especiais, planos prévios de intervenção e cartografia de risco em SIG."
-      },
-      "cta": "Pedir uma proposta"
+      }
     },
     "commitment": {
       "eyebrow": "O nosso compromisso",
@@ -121,17 +120,6 @@
         "Partilha de conhecimento",
         "Competência técnica",
         "Inovação permanente"
-      ]
-    },
-    "prosafe": {
-      "eyebrow": "Software",
-      "title": "ProSafe",
-      "lead": "Uma aplicação criada pela WiseSafety e por uma equipa técnica que, desde 2007, desenvolve aplicações informáticas na área da segurança.",
-      "features": [
-        "Preparação da Inspeção Regular da ANEPC",
-        "Registos de Segurança sempre auditáveis",
-        "Gestão de Facility Management",
-        "Disponível em app para dispositivos móveis"
       ]
     },
     "testimonials": {
