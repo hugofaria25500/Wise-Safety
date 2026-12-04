@@ -3,6 +3,7 @@
 spring:
   datasource:
     password: ${DB_PASSWORD:wisesafety}
+  # Mailpit (compose.yml) catches every email: http://localhost:8025
 
 app:
   security:
@@ -11,6 +12,12 @@ app:
       secret: ${JWT_SECRET:dev-only-insecure-secret-change-me-0123456789}
     refresh-cookie:
       secure: ${COOKIE_SECURE:false} # local dev runs on http
+  storage:
+    # DEV ONLY — the local RustFS from compose.yml. Production must set the STORAGE_* variables.
+    endpoint: ${STORAGE_ENDPOINT:http://localhost:9000}
+    region: ${STORAGE_REGION:us-east-1} # RustFS default; R2 uses auto
+    access-key-id: ${STORAGE_ACCESS_KEY_ID:wisesafety}
+    secret-access-key: ${STORAGE_SECRET_ACCESS_KEY:wisesafety-dev-secret}
 
 logging:
   level:

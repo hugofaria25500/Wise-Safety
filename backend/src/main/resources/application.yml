@@ -30,6 +30,11 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  mail: # SMTP: Brevo in prod, Mailpit in dev (ADR 0007)
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
 
 server:
   port: 8080
@@ -47,6 +52,11 @@ management:
     health:
       probes:
         enabled: true
+  health:
+    mail:
+      # Emails go through an outbox and are retried (ADR 0007): an SMTP outage must not mark the
+      # app as down.
+      enabled: false
 
 springdoc:
   api-docs:
@@ -70,3 +80,12 @@ app:
       allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
     refresh-cookie:
       secure: ${COOKIE_SECURE:true}
+  storage: # S3 API: Cloudflare R2 in prod, RustFS in dev/tests (ADR 0006, 0012)
+    endpoint: ${STORAGE_ENDPOINT:}
+    public-endpoint: ${STORAGE_PUBLIC_ENDPOINT:}
+    region: ${STORAGE_REGION:auto}
+    access-key-id: ${STORAGE_ACCESS_KEY_ID:}
+    secret-access-key: ${STORAGE_SECRET_ACCESS_KEY:}
+    buckets:
+      videos: ${STORAGE_BUCKET_VIDEOS:videos}
+      media: ${STORAGE_BUCKET_MEDIA:media}

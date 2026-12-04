@@ -7,9 +7,12 @@ Everything runs with Docker Compose. Ports and dev values work without a `.env` 
 | You want to… | Run | Open |
 |---|---|---|
 | See the whole app | `docker compose up --build` | http://localhost:3000 |
-| Work on the **frontend** (hot reload) | `docker compose up -d db backend` then `cd frontend && pnpm dev` | http://localhost:5173 |
-| Work on the **backend** | `docker compose up -d db` then `cd backend && ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev` (or run it from your IDE) | API on http://localhost:8080 |
+| Work on the **frontend** (hot reload) | `docker compose up -d backend` (starts db, storage, mail too) then `cd frontend && pnpm dev` | http://localhost:5173 |
+| Work on the **backend** | `docker compose up -d db storage mail` then `cd backend && ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev` (or run it from your IDE) | API on http://localhost:8080 |
 | Browse the database | `docker compose up -d db`, then any client (IDE, DBeaver) | `localhost:5432`, database/user/password `wisesafety` |
+
+| Read the emails the app sent | `docker compose up -d mail` | http://localhost:8025 (Mailpit) |
+| Browse stored files (videos, images) | `docker compose up -d storage` | http://localhost:9001 (RustFS console, `wisesafety` / `wisesafety-dev-secret`) |
 
 Demo login (dev profile): **demo@example.com / Password123!**
 Swagger UI (dev only): http://localhost:8080/swagger-ui.html
@@ -25,14 +28,17 @@ Swagger UI (dev only): http://localhost:8080/swagger-ui.html
 | Stop and **delete the database** | `docker compose down -v` |
 | Rebuild one image after a change | `docker compose up -d --build frontend` |
 
-Change a port: `APP_PORT=4000 docker compose up` (also `BACKEND_PORT`, `DB_PORT`).
+Change a port: `APP_PORT=4000 docker compose up` (also `BACKEND_PORT`, `DB_PORT`, `STORAGE_PORT`, `STORAGE_CONSOLE_PORT`, `MAIL_UI_PORT`, `MAIL_SMTP_PORT`).
 
 ## How it fits together
 
 ```
 browser ──► frontend (nginx :8080 → host :3000)
               ├─ /          the built SPA (index.html, /assets/*)
-              └─ /api/*  ─► backend (Spring Boot :8080) ─► db (PostgreSQL :5432)
+              └─ /api/*  ─► backend (Spring Boot :8080) ─┬► db (PostgreSQL :5432)
+                                                        ├► storage (RustFS :9000, S3 API — R2 in prod)
+                                                        └► mail (Mailpit SMTP :1025 — Brevo in prod)
+browser ──► storage (:9000) directly, with presigned URLs (video upload/playback)
 ```
 
 | File | What |

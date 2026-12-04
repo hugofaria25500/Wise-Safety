@@ -5,6 +5,15 @@ spring:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true # never send credentials in clear text
 
 management:
   server:
@@ -20,3 +29,9 @@ logging:
   structured:
     format:
       console: ecs # JSON logs, correlationId included from MDC
+
+app:
+  storage: # no defaults: the app fails to start if one is missing
+    endpoint: ${STORAGE_ENDPOINT}
+    access-key-id: ${STORAGE_ACCESS_KEY_ID}
+    secret-access-key: ${STORAGE_SECRET_ACCESS_KEY}
