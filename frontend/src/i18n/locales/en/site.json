@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "label": "Site navigation",
+    "services": "Services",
+    "experience": "Experience",
+    "academy": "Academy",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "home": "WiseSafety, home page"
+  },
+  "language": {
+    "label": "Language",
+    "pt": "Português",
+    "en": "English"
+  },
+  "home": {
+    "metaTitle": "WiseSafety | Safety for events and buildings",
+    "metaDescription": "Event safety plans, crowd management and fire safety for buildings. Consulting, design, audits and training in Portugal, Spain and Angola.",
+    "hero": {
+      "eyebrow": "Safety for events and buildings",
+      "title": "We plan for safety so everything else can happen",
+      "lead": "From risk assessment to event day, from building design to inspection: we support every project with a clear method, field experience and close dialogue with the authorities.",
+      "primaryCta": "Get in touch",
+      "secondaryCta": "Explore our services"
+    },
+    "facts": {
+      "label": "WiseSafety in numbers",
+      "since": {
+        "value": "2014",
+        "label": "Year founded"
+      },
+      "experience": {
+        "value": "20+",
+        "label": "Years of team experience"
+      },
+      "countries": {
+        "value": "3",
+        "label": "Countries: Portugal, Spain and Angola"
+      }
+    },
+    "services": {
+      "title": "Two areas, the same rigour",
+      "lead": "We work with promoters, municipalities, companies and venue managers, from the first meeting to the final report.",
+      "events": {
+        "title": "Events",
+        "description": "Safety for festivals, concerts, sports events and mass gatherings.",
+        "items": [
+          "Safety and emergency plans",
+          "Crowd management and modelling",
+          "Licensing support",
+          "Liaison with police and civil protection"
+        ]
+      },
+      "buildings": {
+        "title": "Buildings",
+        "description": "Fire safety across the whole life of a building.",
+        "items": [
+          "Fire safety design (SCIE)",
+          "Self-protection measures",
+          "Audits and inspection readiness",
+          "Emergency plans, training and drills"
+        ]
+      },
+      "cta": "Talk to us about a project"
+    },
+    "experience": {
+      "title": "Experience where the pressure is highest",
+      "lead": "We have worked behind the scenes of some of the largest events held in the Iberian Peninsula, where every decision counts and there is no room for improvisation.",
+      "items": [
+        "Major music festivals",
+        "International stadium tours",
+        "Large sports and religious gatherings",
+        "High-occupancy venues and buildings"
+      ]
+    },
+    "academy": {
+      "eyebrow": "WiseSafety Academy",
+      "title": "Safety training at each team's pace",
+      "lead": "Video courses, quizzes and progress tracking for company staff and partner students.",
+      "cta": "Go to the Academy"
+    },
+    "contact": {
+      "title": "Shall we talk about your project?",
+      "lead": "Tell us what you need. We reply with a clear proposal that fits.",
+      "email": "Send an email",
+      "call": "Call {{phone}}"
+    }
+  },
+  "footer": {
+    "tagline": "Safety for events and buildings.",
+    "contacts": "Contact",
+    "follow": "Follow us",
+    "academy": "WiseSafety Academy",
+    "academyLink": "Go to the Academy",
+    "rights": "© {{year}} WiseSafety. All rights reserved."
+  }
+}

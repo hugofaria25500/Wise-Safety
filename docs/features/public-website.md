@@ -60,7 +60,8 @@ All public pages are public. Contact messages are visible to ADMIN only.
 |---|---|---|
 | POST | /api/v1/contact-messages | Public, Turnstile token required, rate-limited per IP |
 | GET | /api/v1/admin/contact-messages | ADMIN, with a "handled" flag |
-| GET | /sitemap.xml, /robots.txt, page-meta endpoint | Per ADR 0008 |
+| GET | /sitemap.xml, page-meta endpoint | Per ADR 0008, from the backend (with publications) |
+| GET | /robots.txt | A static file in `frontend/public/`: it never changes at runtime. It will point to the sitemap once that exists. |
 
 ## 7. UI
 Built with the existing design system (Tailwind + shadcn/ui tokens), re-themed with WiseSafety colors. Public layout: transparent-on-hero sticky navbar, language switcher, "Academia" button, rich footer (contacts, social links: LinkedIn, Instagram).

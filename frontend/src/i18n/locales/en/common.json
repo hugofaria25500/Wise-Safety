@@ -1,11 +1,11 @@
 {
-  "appName": "WiseSafety",
   "skipToContent": "Skip to content",
   "loading": "Loading…",
   "nav": {
     "main": "Main navigation",
     "academy": "My courses",
-    "admin": "Administration"
+    "admin": "Administration",
+    "site": "WiseSafety website"
   },
   "actions": {
     "save": "Save",

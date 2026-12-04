@@ -1,12 +1,13 @@
-import { FolderKanbanIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Outlet } from 'react-router';
+import { Link, Outlet } from 'react-router';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { Wordmark } from '@/components/Wordmark';
+import { toSiteLanguage } from '@/features/site';
 
-/** Layout for public pages (login, register): centered card. */
+/** Layout for login and register: centered card, logo back to the public site. */
 export function AuthLayout() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <div className="relative flex min-h-svh flex-col items-center justify-center gap-6 bg-muted/40 p-4">
@@ -14,10 +15,9 @@ export function AuthLayout() {
         <LanguageSwitcher />
         <ThemeToggle />
       </div>
-      <div className="flex items-center gap-2 text-lg font-semibold">
-        <FolderKanbanIcon className="size-6 text-primary" aria-hidden />
-        {t('appName')}
-      </div>
+      <Link to={`/${toSiteLanguage(i18n.language)}`} aria-label={t('nav.site')}>
+        <Wordmark />
+      </Link>
       <main className="w-full max-w-sm">
         <Outlet />
       </main>

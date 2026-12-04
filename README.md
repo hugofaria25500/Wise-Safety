@@ -78,7 +78,7 @@ cd Wise-Safety-Academy
 docker compose up --build
 ```
 
-Open **http://localhost:3000** and sign in with a demo account (password **Password123!**): **demo@example.com** (trainee) or **admin@example.com** (WiseSafety admin, sees **Administration**).
+Open **http://localhost:3000** for the public site (it redirects to `/pt`). Click **Academia** and sign in with a demo account (password **Password123!**): **demo@example.com** (trainee) or **admin@example.com** (WiseSafety admin, sees **Administration**).
 
 | Service | URL |
 |---|---|

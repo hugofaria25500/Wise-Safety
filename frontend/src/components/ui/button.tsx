@@ -18,6 +18,9 @@ const buttonVariants = cva(
         destructive:
           'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40',
         link: 'text-primary underline-offset-4 hover:underline',
+        // Additions to shadcn: secondary action on the public site's dark bands.
+        'inverse-outline':
+          'border-inverse-foreground/30 text-inverse-foreground hover:bg-inverse-foreground/10',
       },
       size: {
         default:
@@ -31,6 +34,8 @@ const buttonVariants = cva(
         'icon-sm':
           'size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg',
         'icon-lg': 'size-9',
+        // Addition to shadcn: calls to action on the public site.
+        xl: 'h-11 gap-2 px-5 text-base',
       },
     },
     defaultVariants: {

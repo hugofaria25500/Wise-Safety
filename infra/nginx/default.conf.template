@@ -7,6 +7,8 @@ server {
     server_name _;
     root /usr/share/nginx/html;
     server_tokens off;
+    # Redirects keep the browser's host and port (localhost:3000), not nginx's own (8080).
+    absolute_redirect off;
 
     gzip on;
     gzip_types text/css application/javascript application/json image/svg+xml;
@@ -44,6 +46,17 @@ server {
         try_files $uri =404;
     }
 
+    # The site's home is the Portuguese version (public-website spec). A redirect, not a guess
+    # from Accept-Language: search engines advise against redirecting by language.
+    location = / {
+        return 302 /pt;
+    }
+
+    # The Spanish version was dropped: its old URLs go to the English pages.
+    location ~ ^/es(/.*)?$ {
+        return 301 /en$1$is_args$args;
+    }
+
     # SPA: unknown paths render index.html and the router takes over. Never cache index.html,
     # so a new deploy is picked up immediately.
     location / {
@@ -53,6 +66,8 @@ server {
         sub_filter_once off;
         sub_filter CSP_NONCE_PLACEHOLDER $request_id;
         include /etc/nginx/snippets/security-headers.conf;
-        try_files $uri $uri/ /index.html;
+        # Prerendered public pages are folders (/pt -> pt/index.html). Listed as a file, not as
+        # $uri/, so nginx serves them without redirecting /pt to /pt/.
+        try_files $uri $uri/index.html /index.html;
     }
 }

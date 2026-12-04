@@ -25,6 +25,7 @@ Use the **semantic** name, never the raw palette (`bg-primary`, not `bg-indigo-6
 | `destructive` / `destructive-foreground` | Delete, errors |
 | `success`, `warning`, `info` (+ `-foreground`) | Status messages and badges |
 | `border`, `input`, `ring` | Borders, input borders, focus ring |
+| `inverse` / `inverse-foreground` / `inverse-muted-foreground` / `inverse-primary` | Dark bands of the public site (hero, footer), dark in both themes |
 
 Base palette: **zinc** neutrals + one brand color. Every token has a light and a dark value (`.dark` class on `<html>`).
 Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructive">`.
@@ -42,6 +43,7 @@ Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructiv
 | Secondary / helper | `text-sm text-muted-foreground` |
 | Caption / labels | `text-xs font-medium` |
 
+- **Public site** (`features/site`) uses a larger marketing scale: hero h1 `text-4xl sm:text-5xl lg:text-6xl`, section h2 `text-3xl md:text-4xl`, leads `text-lg`. Every public page starts with a dark `bg-inverse` hero under the fixed header. Backgrounds: `bg-grid` and `bg-glow` utilities.
 - Weights: 400 (normal), 500 (medium), 600 (semibold). Avoid 700+ in UI.
 - One `h1` per page. Heading levels never skip (h1 → h2 → h3).
 - Numbers in tables: `tabular-nums`.

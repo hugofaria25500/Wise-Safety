@@ -1,6 +1,7 @@
-dist
 coverage
 playwright-report
 test-results
 pnpm-lock.yaml
 src/api/generated
+build
+.react-router

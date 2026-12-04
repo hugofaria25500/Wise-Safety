@@ -1,0 +1,6 @@
+# Public website only. The Academy and the admin panel are private (ADR 0008).
+User-agent: *
+Disallow: /academia
+Disallow: /admin
+Disallow: /login
+Disallow: /register
