@@ -19,13 +19,15 @@ Use the **semantic** name, never the raw palette (`bg-primary`, not `bg-indigo-6
 | `background` / `foreground` | Page background / default text |
 | `card` / `card-foreground` | Surfaces (cards, panels) |
 | `muted` / `muted-foreground` | Subtle backgrounds, secondary text |
-| `primary` / `primary-foreground` | Main actions, brand (placeholder: navy) |
+| `primary` / `primary-foreground` | Main actions, brand (the logo blue, deepened) |
+| `highlight` | The logo green, for small labels, icons and details on light backgrounds (text-safe) |
 | `secondary` / `secondary-foreground` | Secondary actions |
 | `accent` / `accent-foreground` | Hover/selected states |
 | `destructive` / `destructive-foreground` | Delete, errors |
 | `success`, `warning`, `info` (+ `-foreground`) | Status messages and badges |
 | `border`, `input`, `ring` | Borders, input borders, focus ring |
-| `inverse` / `inverse-foreground` / `inverse-muted-foreground` / `inverse-primary` | Dark bands of the public site (hero, footer), dark in both themes |
+| `inverse` / `inverse-foreground` / `inverse-muted-foreground` / `inverse-primary` / `inverse-ring` | Dark bands of the public site (hero, footer), dark in both themes |
+| `logo-green` / `logo-blue` / `logo-lime` / `logo-ink` / `logo-paper` | Exact logo colours: only for `BrandMark` and decorative brand details (the footer's gradient line), never for text |
 
 Base palette: **zinc** neutrals + one brand color. Every token has a light and a dark value (`.dark` class on `<html>`).
 Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructive">`.

@@ -17,7 +17,7 @@ export function HomeExperience() {
         isDecorative
         className="absolute inset-0 -z-10 size-full"
       />
-      <div className="absolute inset-0 -z-10 bg-inverse/85" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-inverse/90" aria-hidden />
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <div>
           <SiteEyebrow tone="inverse">{t('home.experience.eyebrow')}</SiteEyebrow>

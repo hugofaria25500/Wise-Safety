@@ -80,8 +80,8 @@ Built with the existing design system (Tailwind + shadcn/ui tokens), re-themed w
 **Built with placeholders until WiseSafety provides the real material.** Every placeholder lives in one place (tokens, `public/brand/`, i18n files), so swapping it doesn't touch components.
 | Item | Placeholder now |
 |---|---|
-| Logo | Text wordmark "WiseSafety" (bold "Wise") rendered from the brand font |
-| Brand colors | A neutral palette with one safety-themed accent, as design tokens |
+| Logo | **Real** (from WiseSafety, 2026-12-04): the "WS" ring symbol, redrawn as SVG (`BrandMark`, `favicon.svg`), next to the name. A vector original from WiseSafety would replace the redraw |
+| Brand colors | **From the logo**: steel blue and lime green, sampled from it (no official brand guide yet) |
 | Photos / hero video | Free-licence stock (e.g. Unsplash/Pexels), credited in `public/brand/CREDITS.md` |
 | Event clients | Generic wording ("major music festivals", "international tours", "large sports and religious gatherings") with no client names or logos |
 | Certifications | Section hidden (none to show for now) |

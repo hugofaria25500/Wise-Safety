@@ -19,6 +19,8 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-inverse text-inverse-muted-foreground">
+      {/* The green-to-blue of the logo ring. */}
+      <div className="h-1 bg-linear-to-r from-logo-green to-logo-blue" aria-hidden />
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 md:px-6 lg:grid-cols-4 lg:px-8">
         <div className="space-y-3">
           <Wordmark tone="inverse" className="text-inverse-foreground" />

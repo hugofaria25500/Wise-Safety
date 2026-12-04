@@ -23,7 +23,7 @@ export function HomePrinciples() {
           </h2>
           <ul className="mt-10 space-y-8">
             {PRINCIPLES.map((principle) => (
-              <li key={principle} className="border-l-2 border-primary pl-6">
+              <li key={principle} className="border-l-2 border-highlight pl-6">
                 <h3 className="font-serif text-xl">{t(`home.principles.${principle}.title`)}</h3>
                 <p className="mt-2 text-muted-foreground">
                   {t(`home.principles.${principle}.text`)}

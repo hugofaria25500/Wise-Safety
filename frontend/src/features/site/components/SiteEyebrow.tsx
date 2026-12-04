@@ -13,7 +13,7 @@ export function SiteEyebrow({ children, tone = 'default' }: SiteEyebrowProps) {
     <p
       className={cn(
         'flex items-center gap-3 text-sm font-medium tracking-widest uppercase',
-        tone === 'inverse' ? 'text-inverse-primary' : 'text-primary',
+        tone === 'inverse' ? 'text-inverse-primary' : 'text-highlight',
       )}
     >
       <span className="h-px w-10 bg-current" aria-hidden />
