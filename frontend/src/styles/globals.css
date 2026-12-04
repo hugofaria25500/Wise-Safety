@@ -50,6 +50,7 @@
   --color-inverse-foreground: var(--inverse-foreground);
   --color-inverse-muted-foreground: var(--inverse-muted-foreground);
   --color-inverse-primary: var(--inverse-primary);
+  --color-inverse-ring: var(--inverse-ring);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -95,6 +96,7 @@
   --inverse-foreground: oklch(0.985 0 0);
   --inverse-muted-foreground: oklch(0.82 0.02 262); /* light navy grey */
   --inverse-primary: oklch(0.83 0.095 80); /* warm gold */
+  --inverse-ring: oklch(0.83 0.095 80); /* focus ring on dark bands: navy would vanish */
 
   --border: oklch(0.92 0.004 286.32); /* zinc-200 */
   --input: oklch(0.92 0.004 286.32);
@@ -131,6 +133,7 @@
   --inverse-foreground: oklch(0.985 0 0);
   --inverse-muted-foreground: oklch(0.82 0.02 262);
   --inverse-primary: oklch(0.83 0.095 80);
+  --inverse-ring: oklch(0.83 0.095 80);
 
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);

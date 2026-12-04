@@ -71,10 +71,38 @@ describe('HomePage', () => {
       'srcset',
       expect.stringContaining('/brand/photos/hero-1600.webp 1600w'),
     );
+    expect(hero.closest('picture')?.querySelector('source')).toHaveAttribute(
+      'srcset',
+      expect.stringContaining('/brand/photos/hero-narrow-640.webp 640w'),
+    );
     expect(screen.getByRole('img', { name: 'Pena Palace, in Sintra' })).toHaveAttribute(
       'loading',
       'lazy',
     );
+  });
+
+  it('presents the company, its key numbers and its values', async () => {
+    renderApp('/en');
+    await screen.findByRole('heading', { level: 1 });
+
+    expect(screen.getAllByRole('link', { name: 'About us' })[0]).toHaveAttribute(
+      'href',
+      '/en#about',
+    );
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'WiseSafety in numbers' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Year founded')).toBeInTheDocument();
+    expect(screen.getByText('2014')).toBeInTheDocument();
+    const values = screen.getByRole('heading', {
+      level: 2,
+      name: 'The values behind every project',
+    }).parentElement!;
+    expect(
+      within(values)
+        .getAllByRole('heading', { level: 3 })
+        .map((h) => h.textContent),
+    ).toEqual(['Rigour', 'Responsibility', 'Closeness']);
   });
 
   it('opens and closes the mobile menu', async () => {

@@ -1,7 +1,7 @@
 import { MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
-import { COMPANY, phoneHref } from '@/features/site/company';
+import { COMPANY, addressLines, phoneHref } from '@/features/site/company';
 import { SiteEyebrow } from '../SiteEyebrow';
 import { SitePhoto } from '../SitePhoto';
 
@@ -9,7 +9,6 @@ import { SitePhoto } from '../SitePhoto';
 export function HomeContact() {
   const { t } = useTranslation('site');
   const [mainPhone] = COMPANY.phones;
-  const { address } = COMPANY;
 
   return (
     <section id="contact" className="bg-muted">
@@ -38,7 +37,7 @@ export function HomeContact() {
           </div>
           <address className="mt-10 flex gap-2 text-muted-foreground not-italic">
             <MapPinIcon className="mt-1 size-4 shrink-0" aria-hidden />
-            <span>{`${address.street}, ${address.postalCode} ${address.locality}`}</span>
+            <span>{addressLines().join(', ')}</span>
           </address>
         </div>
         <figure className="lg:col-span-5">

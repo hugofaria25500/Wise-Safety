@@ -51,10 +51,10 @@ export function SiteHeader() {
               key={item.id}
               to={`/${language}#${item.id}`}
               className={cn(
-                'rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                'rounded-md px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors lg:px-3',
                 isSolid
                   ? 'text-muted-foreground hover:text-foreground'
-                  : 'text-inverse-muted-foreground hover:text-inverse-foreground',
+                  : 'text-inverse-foreground hover:text-inverse-primary focus-visible:outline-inverse-ring',
               )}
             >
               {t(item.labelKey)}

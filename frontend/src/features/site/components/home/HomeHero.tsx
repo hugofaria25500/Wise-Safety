@@ -21,7 +21,7 @@ export function HomeHero() {
       />
       {/* Darkens the photo most where the text sits, so it stays readable. */}
       <div
-        className="absolute inset-0 -z-10 bg-linear-to-t from-inverse via-inverse/75 to-inverse/40"
+        className="absolute inset-0 -z-10 bg-linear-to-t from-inverse via-inverse/75 to-inverse/60"
         aria-hidden
       />
       <div className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 md:px-6 md:pb-28 lg:px-8">
