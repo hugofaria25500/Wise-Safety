@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
+import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 import pt.wisesafety.shared.persistence.BaseEntity;
 
 /** An account that can log in. */
@@ -24,6 +26,10 @@ public class User extends BaseEntity {
   @Enumerated(EnumType.STRING)
   @Column(nullable = false, length = 20)
   private Role role;
+
+  /** The organization (company, university) the user belongs to, if any. */
+  @Column(name = "organization_id")
+  private @Nullable UUID organizationId;
 
   protected User() {
     // for JPA
@@ -50,5 +56,9 @@ public class User extends BaseEntity {
 
   public Role getRole() {
     return role;
+  }
+
+  public @Nullable UUID getOrganizationId() {
+    return organizationId;
   }
 }
