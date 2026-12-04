@@ -45,7 +45,6 @@
     "home": "Go to the home page"
   },
   "authLayout": {
-    "title": "Sharing knowledge is also a way to protect.",
-    "lead": "The WiseSafety training platform: video courses, quizzes and your progress, all in one place."
+    "backToSite": "Back to the website"
   }
 }

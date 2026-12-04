@@ -9,10 +9,13 @@ async function goToLogin(route = '/login') {
 }
 
 describe('LoginPage', () => {
-  it('shows the training tagline next to the form and no self-registration link', async () => {
+  it('links back to the website and offers no self-registration', async () => {
     await goToLogin();
 
-    expect(screen.getByText('Sharing knowledge is also a way to protect.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to the website' })).toHaveAttribute(
+      'href',
+      '/en',
+    );
     // Training is invite-only: the login page doesn't offer to create an account.
     expect(screen.queryByRole('link', { name: 'Create account' })).not.toBeInTheDocument();
   });
