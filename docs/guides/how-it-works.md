@@ -149,7 +149,7 @@ V2027_01_15_0930__add_project_color.sql     ← new: runs on next start
 
 ### Package by feature
 ```
-com.example.app
+pt.wisesafety
 ├── shared/     cross-cutting: security, errors, pagination
 ├── auth/       login, register, refresh, logout
 ├── user/
@@ -495,7 +495,7 @@ The boilerplate is built to be developed **with** an AI assistant that behaves l
 | **Briefing** | `CLAUDE.md` | Read at the start of every session: map of the repo, commands, workflow, non-negotiables |
 | **Rules** | `.claude/rules/*.md` | The coding standards. Some load only for matching paths (frontend rules when editing `frontend/**`). Same rules for humans and AI. |
 | **Agents** | `.claude/agents/` | Specialists with their own instructions and tools: `architect` plans, `code-reviewer` and `security-reviewer` review (read-only), `test-writer`, `debugger`… |
-| **Skills** | `.claude/skills/` | Step-by-step recipes: `/new-feature`, `/fix-bug`, `/new-migration`, `/sync-api`, `/init-project`… |
+| **Skills** | `.claude/skills/` | Step-by-step recipes: `/new-feature`, `/fix-bug`, `/new-migration`, `/sync-api`, `/new-adr`… |
 | **Hooks** | `.claude/hooks/` + `settings.json` | Code that runs automatically: formats every edited file, **blocks** editing `.env`/committed migrations/generated code, **blocks** dangerous commands (force push, `DROP TABLE`) |
 
 **Why rules + hooks, and not just instructions?** Instructions can be forgotten; hooks can't. Anything that must *never* happen (editing a committed migration, leaking `.env`) is enforced by a hook. Everything that needs judgment is a rule.

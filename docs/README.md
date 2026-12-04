@@ -6,7 +6,6 @@ Start here. Everything is short and linked — read only what you need.
 | Guide | Read it when |
 |---|---|
 | [How it all works](guides/how-it-works.md) | You want to understand how the pieces fit together and why each was chosen (start here) |
-| [New project](guides/new-project.md) | You're starting a project from this boilerplate |
 | [Development workflow](guides/development-workflow.md) | You're about to build a feature or fix a bug |
 | [AI setup](guides/ai-setup.md) | You want to understand or change how Claude is configured (rules, agents, skills, hooks) |
 | [Docker](guides/docker.md) | You want to run the app, a part of it, or the production stack |

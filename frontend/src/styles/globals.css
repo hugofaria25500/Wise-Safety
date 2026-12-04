@@ -3,7 +3,7 @@
  * Rebrand a project by changing the values below (see .claude/rules/frontend-styling.md).
  * Components use semantic names (bg-primary, text-muted-foreground), never raw colors.
  *
- * Palette: zinc neutrals + indigo brand. Values are OKLCH; every pair
+ * Palette: zinc neutrals + emerald brand (placeholder until the real WiseSafety palette). Values are OKLCH; every pair
  * (x / x-foreground) meets WCAG AA contrast (≥ 4.5:1) in light and dark mode.
  */
 @import 'tailwindcss';
@@ -62,7 +62,9 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.141 0.005 285.823);
 
-  --primary: oklch(0.511 0.262 276.966); /* indigo-600 — brand */
+  --primary: oklch(
+    0.508 0.118 165.612
+  ); /* emerald-700 — placeholder brand until WiseSafety provides its colors */
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.967 0.001 286.375); /* zinc-100 */
   --secondary-foreground: oklch(0.21 0.006 285.885); /* zinc-900 */
@@ -82,7 +84,7 @@
 
   --border: oklch(0.92 0.004 286.32); /* zinc-200 */
   --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.585 0.233 277.117); /* indigo-500 */
+  --ring: oklch(0.596 0.145 163.225); /* emerald-600 */
 }
 
 .dark {
@@ -93,7 +95,7 @@
   --popover: oklch(0.21 0.006 285.885);
   --popover-foreground: oklch(0.985 0 0);
 
-  --primary: oklch(0.673 0.182 276.935); /* indigo-400 */
+  --primary: oklch(0.765 0.177 163.223); /* emerald-400 */
   --primary-foreground: oklch(0.141 0.005 285.823);
   --secondary: oklch(0.274 0.006 286.033); /* zinc-800 */
   --secondary-foreground: oklch(0.985 0 0);
@@ -113,7 +115,7 @@
 
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.673 0.182 276.935);
+  --ring: oklch(0.765 0.177 163.223);
 }
 
 @layer base {

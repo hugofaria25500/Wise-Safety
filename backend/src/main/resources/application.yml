@@ -4,13 +4,13 @@
 
 spring:
   application:
-    name: app
+    name: wise-safety
   threads:
     virtual:
       enabled: true
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/app}
-    username: ${DB_USERNAME:app}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/wisesafety}
+    username: ${DB_USERNAME:wisesafety}
     password: ${DB_PASSWORD:}
   jpa:
     open-in-view: false
@@ -63,7 +63,7 @@ app:
   security:
     jwt:
       secret: ${JWT_SECRET:}
-      issuer: ${JWT_ISSUER:app}
+      issuer: ${JWT_ISSUER:wise-safety}
       access-token-ttl: 15m
       refresh-token-ttl: 7d
     cors:

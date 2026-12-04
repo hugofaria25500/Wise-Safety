@@ -1,21 +1,21 @@
 # Local development stack. `docker compose up --build` → app on http://localhost:3000
 # Works without a .env file: every value below has a dev default.
 # For daily coding with hot reload, run only what you need here (see docs/guides/docker.md).
-name: app
+name: wise-safety
 
 services:
   db:
     image: postgres:18-alpine
     environment:
-      POSTGRES_DB: app
-      POSTGRES_USER: app
-      POSTGRES_PASSWORD: app # DEV ONLY — same default as application-dev.yml
+      POSTGRES_DB: wisesafety
+      POSTGRES_USER: wisesafety
+      POSTGRES_PASSWORD: wisesafety # DEV ONLY — same default as application-dev.yml
     ports:
       - "${DB_PORT:-5432}:5432"
     volumes:
       - db-data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      test: ["CMD-SHELL", "pg_isready -U wisesafety -d wisesafety"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -26,9 +26,9 @@ services:
       dockerfile: ../infra/backend/Dockerfile
     environment:
       SPRING_PROFILES_ACTIVE: dev # demo data, Swagger UI, debug logs
-      DB_URL: jdbc:postgresql://db:5432/app
-      DB_USERNAME: app
-      DB_PASSWORD: app
+      DB_URL: jdbc:postgresql://db:5432/wisesafety
+      DB_USERNAME: wisesafety
+      DB_PASSWORD: wisesafety
       COOKIE_SECURE: "false" # plain http locally
     ports:
       - "${BACKEND_PORT:-8080}:8080" # so `pnpm dev` and Swagger UI can reach it

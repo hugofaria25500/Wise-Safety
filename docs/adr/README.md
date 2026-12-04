@@ -27,3 +27,4 @@ Use the `/new-adr` skill or copy [_template.md](_template.md).
 | [0008](0008-public-website-seo-rendering.md) | Rendering the public website for search engines | Accepted |
 | [0009](0009-hosting-dns-and-free-tier-infrastructure.md) | Hosting, DNS and free-tier infrastructure | Accepted |
 | [0010](0010-rich-text-editor-for-publications.md) | Rich text editor for publications (Tiptap) | Accepted |
+| [0011](0011-project-initialized.md) | Project initialized from the boilerplate | Accepted |

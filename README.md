@@ -1,15 +1,21 @@
-# AI Project Boilerplate
+# WiseSafety
 
-[![CI](https://github.com/hugofaria25500/AI-Project-Boilerplate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hugofaria25500/AI-Project-Boilerplate/actions/workflows/ci.yml)
+[![CI](https://github.com/hugofaria25500/Wise-Safety-Academy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hugofaria25500/Wise-Safety-Academy/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-25-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4-6DB33F)
 ![React](https://img.shields.io/badge/React-19-61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1)
 
-A production-grade full-stack starter, built for **AI-assisted development** with [Claude Code](https://docs.claude.com/en/docs/claude-code).
+The new **wisesafety.pt** website and the private **WiseSafety Academy**: video training for company employees and university students, with module quizzes, final exams, progress tracking and an admin panel with metrics.
 
-The stack is wired end to end: database, API, web app, tests, containers and CI. The rules, agents, skills and guardrails that make an AI assistant work like a disciplined senior engineer are already in place. Create a repository from the template, run one command, and start building features.
+| Part | What it does | Spec |
+|---|---|---|
+| Public website | Services, case studies, news and events, contacts (PT/EN) | [public-website](docs/features/public-website.md), [publications](docs/features/publications.md) |
+| Academy | Invite-only training: courses of shared modules, videos, quizzes, final exam | [accounts](docs/features/academy-accounts.md), [courses](docs/features/academy-courses.md), [progress](docs/features/academy-progress.md), [quizzes](docs/features/academy-quizzes.md) |
+| Admin panel | Users, organizations, content, publications, metrics | [metrics](docs/features/academy-metrics.md) |
+
+Built for **AI-assisted development** with [Claude Code](https://docs.claude.com/en/docs/claude-code): the rules, agents, skills and guardrails are in `.claude/`.
 
 ---
 
@@ -67,8 +73,8 @@ Only Docker is needed to run the app.
 
 ### Run it
 ```bash
-git clone https://github.com/hugofaria25500/AI-Project-Boilerplate.git
-cd AI-Project-Boilerplate
+git clone https://github.com/hugofaria25500/Wise-Safety-Academy.git
+cd Wise-Safety-Academy
 docker compose up --build
 ```
 
@@ -81,17 +87,6 @@ Open **http://localhost:3000** and sign in with the demo account **demo@example.
 | Swagger UI (dev only) | http://localhost:8080/swagger-ui.html |
 
 To work with hot reload, run only the database and API in Docker and the part you're changing locally. See the [Docker guide](docs/guides/docker.md#pick-a-mode).
-
-## Starting a new project
-
-```bash
-gh repo create my-project --template hugofaria25500/AI-Project-Boilerplate --private --clone
-cd my-project
-claude
-> /init-project my-project com.mycompany.myproject
-```
-
-`/init-project` renames the packages, the project and the branding, then verifies the build. Then follow the [new project checklist](docs/guides/new-project.md): GitHub settings, your first feature, and tips.
 
 ## Development
 
@@ -159,7 +154,6 @@ Jobs only run when their area changed. `main` only accepts pull requests whose c
 | Document | Purpose |
 |---|---|
 | [How it all works](docs/guides/how-it-works.md) | Guided tour of every technology and why it was chosen. **Start here.** |
-| [New project checklist](docs/guides/new-project.md) | Starting a project from this template |
 | [Development workflow](docs/guides/development-workflow.md) | How features and fixes are built |
 | [Docker guide](docs/guides/docker.md) | Running the stack, dev modes, production images |
 | [AI setup](docs/guides/ai-setup.md) | How the rules, agents, skills and hooks work |

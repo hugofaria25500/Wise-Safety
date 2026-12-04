@@ -7,7 +7,7 @@ paths:
 
 ## Package structure (package-by-feature)
 ```
-com.example.app
+pt.wisesafety
 ├── Application.java
 ├── devdata/                 # demo data, dev profile only
 ├── shared/                  # cross-cutting, no business logic

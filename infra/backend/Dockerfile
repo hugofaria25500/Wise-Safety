@@ -7,7 +7,7 @@ FROM eclipse-temurin:25-jdk AS build
 WORKDIR /workspace
 COPY . .
 # Tests run in CI (`./mvnw verify`), not in the image build. The cache mount keeps Maven downloads between builds.
-RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -q package -DskipTests && cp target/app-*.jar app.jar
+RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -q package -DskipTests && cp target/wise-safety-*.jar app.jar
 
 # ---- Runtime ----
 # Alpine JRE instead of distroless: it has `wget`, so Docker health checks work (see ADR 0004).
