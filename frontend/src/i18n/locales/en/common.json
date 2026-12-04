@@ -43,5 +43,9 @@
     "title": "Page not found",
     "description": "The page you are looking for doesn't exist or was moved.",
     "home": "Go to the home page"
+  },
+  "authLayout": {
+    "title": "Sharing knowledge is also a way to protect.",
+    "lead": "The WiseSafety training platform: video courses, quizzes and your progress, all in one place."
   }
 }

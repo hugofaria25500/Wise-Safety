@@ -43,5 +43,9 @@
     "title": "Página não encontrada",
     "description": "A página que procuras não existe ou foi movida.",
     "home": "Ir para o início"
+  },
+  "authLayout": {
+    "title": "Partilhar conhecimento é também proteger.",
+    "lead": "A plataforma de formação da WiseSafety: cursos em vídeo, questionários e o teu progresso, num só lugar."
   }
 }

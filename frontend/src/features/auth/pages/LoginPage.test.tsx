@@ -9,6 +9,14 @@ async function goToLogin(route = '/login') {
 }
 
 describe('LoginPage', () => {
+  it('shows the training tagline next to the form and no self-registration link', async () => {
+    await goToLogin();
+
+    expect(screen.getByText('Sharing knowledge is also a way to protect.')).toBeInTheDocument();
+    // Training is invite-only: the login page doesn't offer to create an account.
+    expect(screen.queryByRole('link', { name: 'Create account' })).not.toBeInTheDocument();
+  });
+
   it('shows field errors when submitted empty', async () => {
     const { user } = await goToLogin();
 
