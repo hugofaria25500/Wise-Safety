@@ -46,10 +46,13 @@ describe('OrganizationListPage', () => {
     expect(await screen.findByText('No organizations found')).toBeInTheDocument();
     expect(router.state.location.search).toBe('?q=zzz');
 
+    const searches: string[] = [];
+    router.subscribe((state) => searches.push(state.location.search));
     await user.click(screen.getByRole('button', { name: 'Clear filters' }));
 
     expect(await screen.findByRole('cell', { name: 'Globex' })).toBeInTheDocument();
     expect(screen.getByLabelText('Search organizations')).toHaveValue('');
+    expect(searches).toEqual(['']);
   });
 
   it('filters by type from the URL', async () => {
@@ -163,6 +166,38 @@ describe('OrganizationListPage', () => {
 
     expect(await screen.findByText(/still has users/)).toBeInTheDocument();
     expect(screen.getByRole('cell', { name: 'ACME' })).toBeInTheDocument();
+  });
+
+  it('reloads the list when the organization was already deleted elsewhere', async () => {
+    addOrganization({ name: 'ACME' });
+    const { user } = await openOrganizations();
+    await screen.findByRole('cell', { name: 'ACME' });
+    db.state.organizations = [];
+
+    await user.click(screen.getByRole('button', { name: 'Delete ACME' }));
+    await user.click(
+      within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Delete' }),
+    );
+
+    expect(await screen.findByText('This organization no longer exists.')).toBeInTheDocument();
+    expect(await screen.findByText('No organizations yet')).toBeInTheDocument();
+  });
+
+  it('goes back to the last page when the current one is past the end', async () => {
+    for (let index = 1; index <= 21; index += 1) {
+      addOrganization({ name: `Org ${String(index).padStart(2, '0')}` });
+    }
+    const { user, router } = await openOrganizations('/admin/organizacoes?page=1');
+    await screen.findByRole('cell', { name: 'Org 21' });
+
+    await user.click(screen.getByRole('button', { name: 'Delete Org 21' }));
+    await user.click(
+      within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Delete' }),
+    );
+
+    expect(await screen.findByRole('cell', { name: 'Org 01' })).toBeInTheDocument();
+    expect(router.state.location.search).toBe('');
+    expect(screen.queryByText('No organizations yet')).not.toBeInTheDocument();
   });
 
   it('pages through long lists', async () => {

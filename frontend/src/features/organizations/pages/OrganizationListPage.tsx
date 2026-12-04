@@ -1,5 +1,5 @@
 import { Building2Icon, PlusIcon, SearchXIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { OrganizationResponse } from '@/api/generated/model';
 import { EmptyState } from '@/components/EmptyState';
@@ -27,6 +27,14 @@ export function OrganizationListPage() {
   const organizations = useOrganizations(filters);
   const [form, setForm] = useState<FormState>({ open: false });
   const [toDelete, setToDelete] = useState<OrganizationResponse>();
+
+  // A page past the end (last item on it deleted, or an old link): jump to the last real page.
+  const result = organizations.data;
+  useEffect(() => {
+    if (result?.content.length === 0 && result.page > 0) {
+      setFilters({ page: Math.max(0, result.totalPages - 1) });
+    }
+  }, [result, setFilters]);
 
   const openCreate = () => {
     setForm({ open: true });

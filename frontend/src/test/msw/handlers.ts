@@ -15,7 +15,8 @@ function authResponse(user = DEMO_USER) {
 }
 
 function isAuthenticated(request: Request): boolean {
-  return request.headers.get('Authorization') === `Bearer ${TEST_TOKEN}`;
+  const authorization = request.headers.get('Authorization');
+  return authorization === `Bearer ${TEST_TOKEN}` || authorization === `Bearer ${TEST_ADMIN_TOKEN}`;
 }
 
 export const handlers = [

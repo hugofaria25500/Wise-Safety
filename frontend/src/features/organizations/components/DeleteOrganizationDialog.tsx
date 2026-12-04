@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { isApiError } from '@/api/api-error';
 import type { OrganizationResponse } from '@/api/generated/model';
 import {
   AlertDialog,
@@ -12,7 +13,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { useErrorMessage } from '@/hooks/useErrorMessage';
-import { useDeleteOrganization } from '../hooks/useOrganizations';
+import { useDeleteOrganization, useInvalidateOrganizations } from '../hooks/useOrganizations';
 
 type DeleteOrganizationDialogProps = {
   /** The organization to delete; the dialog is open while this is set. */
@@ -29,6 +30,7 @@ export function DeleteOrganizationDialog({ organization, onClose }: DeleteOrgani
   const { t: tc } = useTranslation();
   const errorMessage = useErrorMessage();
   const deleteOrganization = useDeleteOrganization();
+  const invalidateOrganizations = useInvalidateOrganizations();
 
   const confirm = () => {
     if (!organization) return;
@@ -38,6 +40,10 @@ export function DeleteOrganizationDialog({ organization, onClose }: DeleteOrgani
         onSuccess: onClose,
         onError: (error) => {
           toast.error(errorMessage(error));
+          // Someone else deleted it meanwhile: reload so the row disappears.
+          if (isApiError(error) && error.code === 'organization.notFound') {
+            void invalidateOrganizations();
+          }
           onClose();
         },
       },

@@ -2,6 +2,7 @@ package pt.wisesafety.organization;
 
 import java.util.UUID;
 import org.jspecify.annotations.Nullable;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
@@ -54,7 +55,7 @@ public class OrganizationService {
     if (repository.existsByNameIgnoreCase(name)) {
       throw new OrganizationNameAlreadyExistsException();
     }
-    return mapper.toResponse(repository.saveAndFlush(new Organization(name, request.type())));
+    return mapper.toResponse(saveWithUniqueName(new Organization(name, request.type())));
   }
 
   @Transactional
@@ -68,7 +69,7 @@ public class OrganizationService {
       throw new OrganizationNameAlreadyExistsException();
     }
     organization.update(name, request.type());
-    return mapper.toResponse(repository.saveAndFlush(organization));
+    return mapper.toResponse(saveWithUniqueName(organization));
   }
 
   @Transactional
@@ -77,7 +78,26 @@ public class OrganizationService {
     if (userService.existsInOrganization(id)) {
       throw new OrganizationHasUsersException();
     }
-    repository.delete(organization);
+    try {
+      repository.delete(organization);
+      repository.flush();
+    } catch (DataIntegrityViolationException e) {
+      // A user was assigned between the check above and the delete: the foreign key refused it.
+      throw new OrganizationHasUsersException();
+    }
+  }
+
+  /**
+   * Saves and flushes so constraint errors surface here. The name check before saving gives the
+   * friendly error in the normal case; when two admins save the same name at the same time, the
+   * unique index (the only constraint the validated input can break) catches the second one.
+   */
+  private Organization saveWithUniqueName(Organization organization) {
+    try {
+      return repository.saveAndFlush(organization);
+    } catch (DataIntegrityViolationException e) {
+      throw new OrganizationNameAlreadyExistsException();
+    }
   }
 
   private Organization find(UUID id) {

@@ -26,13 +26,13 @@ import {
 } from '@/components/ui/select';
 import { useErrorMessage } from '@/hooks/useErrorMessage';
 import { applyServerErrors } from '@/lib/form-errors';
-import { ORGANIZATION_TYPES } from '../hooks/useOrganizationFilters';
 import {
   useCreateOrganization,
   useInvalidateOrganizations,
   useUpdateOrganization,
 } from '../hooks/useOrganizations';
 import {
+  ORGANIZATION_TYPES,
   type OrganizationFormValues,
   organizationFormSchema,
   toOrganizationRequest,

@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.JsonPath;
+import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -42,22 +43,52 @@ class OrganizationControllerIT extends IntegrationTest {
   // --- security ---
 
   @Test
-  void requestsWithoutTokenReturn401() throws Exception {
-    mockMvc
-        .perform(get(BASE))
-        .andExpect(status().isUnauthorized())
-        .andExpect(jsonPath("$.code").value("auth.unauthorized"));
+  void everyEndpointReturns401WithoutAToken() throws Exception {
+    String item = BASE + "/" + UUID.randomUUID();
+    for (var request : List.of(get(BASE), post(BASE), get(item), put(item), delete(item))) {
+      mockMvc
+          .perform(request)
+          .andExpect(status().isUnauthorized())
+          .andExpect(jsonPath("$.code").value("auth.unauthorized"));
+    }
   }
 
   @Test
-  void traineesGet403() throws Exception {
+  void everyEndpointReturns403ForTrainees() throws Exception {
     String trainee = newUserBearer();
+    String item = BASE + "/" + createOrganization(prefix + "ACME", "COMPANY");
+    String body =
+        """
+        {"name": "%sSneaky", "type": "OTHER", "version": 0}
+        """
+            .formatted(prefix);
+
+    for (var request :
+        List.of(
+            get(BASE),
+            post(BASE).contentType(MediaType.APPLICATION_JSON).content(body),
+            get(item),
+            put(item).contentType(MediaType.APPLICATION_JSON).content(body),
+            delete(item))) {
+      mockMvc
+          .perform(request.header("Authorization", trainee))
+          .andExpect(status().isForbidden())
+          .andExpect(jsonPath("$.code").value("auth.forbidden"));
+    }
+  }
+
+  // --- get ---
+
+  @Test
+  void getReturnsTheOrganization() throws Exception {
+    String id = createOrganization(prefix + "ACME", "UNIVERSITY");
 
     mockMvc
-        .perform(get(BASE).header("Authorization", trainee))
-        .andExpect(status().isForbidden())
-        .andExpect(jsonPath("$.code").value("auth.forbidden"));
-    create(trainee, "Sneaky", "COMPANY").andExpect(status().isForbidden());
+        .perform(get(BASE + "/" + id).header("Authorization", admin))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.id").value(id))
+        .andExpect(jsonPath("$.name").value(prefix + "ACME"))
+        .andExpect(jsonPath("$.type").value("UNIVERSITY"));
   }
 
   // --- create ---
@@ -151,6 +182,16 @@ class OrganizationControllerIT extends IntegrationTest {
   }
 
   @Test
+  void updateToANameUsedByAnotherOrganizationReturns409() throws Exception {
+    createOrganization(prefix + "ACME", "COMPANY");
+    String id = createOrganization(prefix + "Globex", "COMPANY");
+
+    update(id, prefix + "acme", "COMPANY", 0)
+        .andExpect(status().isConflict())
+        .andExpect(jsonPath("$.code").value("organization.nameAlreadyExists"));
+  }
+
+  @Test
   void updateOfAMissingOrganizationReturns404() throws Exception {
     update(UUID.randomUUID().toString(), prefix + "X", "OTHER", 0)
         .andExpect(status().isNotFound())
@@ -183,6 +224,14 @@ class OrganizationControllerIT extends IntegrationTest {
         .perform(delete(BASE + "/" + id).header("Authorization", admin))
         .andExpect(status().isUnprocessableContent())
         .andExpect(jsonPath("$.code").value("organization.hasUsers"));
+  }
+
+  @Test
+  void deleteOfAMissingOrganizationReturns404() throws Exception {
+    mockMvc
+        .perform(delete(BASE + "/" + UUID.randomUUID()).header("Authorization", admin))
+        .andExpect(status().isNotFound())
+        .andExpect(jsonPath("$.code").value("organization.notFound"));
   }
 
   // --- helpers ---

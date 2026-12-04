@@ -12,10 +12,8 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
-import {
-  ORGANIZATION_TYPES,
-  type OrganizationFilters as Filters,
-} from '../hooks/useOrganizationFilters';
+import { ORGANIZATION_TYPES } from '../schemas';
+import type { OrganizationFilters as Filters } from '../hooks/useOrganizationFilters';
 
 const ALL = 'ALL';
 
@@ -29,10 +27,12 @@ export function OrganizationFilters({ filters, onChange }: OrganizationFiltersPr
   const [search, setSearch] = useState(filters.q);
   const debouncedSearch = useDebouncedValue(search);
 
-  // Typing updates the URL only after a short pause.
+  // Typing updates the URL only after a short pause. Waiting until the debounce has caught up
+  // with the input also stops a stale value from being pushed back right after "Clear filters".
+  const isSettled = debouncedSearch === search;
   useEffect(() => {
-    if (debouncedSearch !== filters.q) onChange({ q: debouncedSearch });
-  }, [debouncedSearch, filters.q, onChange]);
+    if (isSettled && debouncedSearch !== filters.q) onChange({ q: debouncedSearch });
+  }, [isSettled, debouncedSearch, filters.q, onChange]);
 
   // When the URL changes from outside (e.g. "Clear filters"), show the new value.
   // Done during render, not in an effect (https://react.dev/learn/you-might-not-need-an-effect).

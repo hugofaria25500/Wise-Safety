@@ -1,18 +1,13 @@
 import { useCallback } from 'react';
 import { useSearchParams } from 'react-router';
 import type { OrganizationResponseType } from '@/api/generated/model';
+import { ORGANIZATION_TYPES } from '../schemas';
 
 export type OrganizationFilters = {
   q: string;
   type: OrganizationResponseType | undefined;
   page: number;
 };
-
-export const ORGANIZATION_TYPES = [
-  'COMPANY',
-  'UNIVERSITY',
-  'OTHER',
-] as const satisfies readonly OrganizationResponseType[];
 
 function isOrganizationType(value: string | null): value is OrganizationResponseType {
   return ORGANIZATION_TYPES.some((type) => type === value);

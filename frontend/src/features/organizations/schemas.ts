@@ -1,6 +1,11 @@
 import { z } from 'zod';
-import type { CreateOrganizationRequest } from '@/api/generated/model';
-import { ORGANIZATION_TYPES } from './hooks/useOrganizationFilters';
+import type { CreateOrganizationRequest, OrganizationResponseType } from '@/api/generated/model';
+
+export const ORGANIZATION_TYPES = [
+  'COMPANY',
+  'UNIVERSITY',
+  'OTHER',
+] as const satisfies readonly OrganizationResponseType[];
 
 // Limits match the backend (organizations.name varchar(160)).
 // Messages are error codes translated in the "errors" namespace.

@@ -3,6 +3,7 @@ package pt.wisesafety.organization;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -14,6 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.test.util.ReflectionTestUtils;
 import pt.wisesafety.organization.dto.CreateOrganizationRequest;
@@ -124,6 +126,28 @@ class OrganizationServiceTest {
     service.delete(organization.getId());
 
     verify(repository).delete(organization);
+  }
+
+  @Test
+  void createReportsADuplicateNameCaughtByTheDatabase() {
+    when(repository.saveAndFlush(any(Organization.class)))
+        .thenThrow(new DataIntegrityViolationException("uq_organizations_name"));
+
+    assertThatThrownBy(
+            () -> service.create(new CreateOrganizationRequest("ACME", OrganizationType.COMPANY)))
+        .isInstanceOf(OrganizationNameAlreadyExistsException.class);
+  }
+
+  @Test
+  void deleteReportsUsersAddedAfterTheCheck() {
+    Organization organization = persisted(new Organization("ACME", OrganizationType.COMPANY));
+    when(repository.findById(organization.getId())).thenReturn(Optional.of(organization));
+    doThrow(new DataIntegrityViolationException("fk_users_organization_id"))
+        .when(repository)
+        .flush();
+
+    assertThatThrownBy(() -> service.delete(organization.getId()))
+        .isInstanceOf(OrganizationHasUsersException.class);
   }
 
   /** Simulates what JPA does on save: timestamps and version are set. */
