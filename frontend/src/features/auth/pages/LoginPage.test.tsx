@@ -47,9 +47,7 @@ describe('LoginPage', () => {
     await user.type(screen.getByLabelText('Password'), DEMO_PASSWORD);
     await user.click(screen.getByRole('button', { name: 'Log in' }));
 
-    expect(
-      await screen.findByRole('heading', { name: 'My courses', level: 1 }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Courses', level: 1 })).toBeInTheDocument();
     expect(router.state.location.search).toBe('?q=site');
   });
 
@@ -60,7 +58,7 @@ describe('LoginPage', () => {
     await user.type(screen.getByLabelText('Password'), DEMO_PASSWORD);
     await user.click(screen.getByRole('button', { name: 'Log in' }));
 
-    await screen.findByRole('heading', { name: 'My courses', level: 1 });
+    await screen.findByRole('heading', { name: 'Courses', level: 1 });
     expect(router.state.location.pathname).toBe('/formacao');
   });
 });

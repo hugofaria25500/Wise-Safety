@@ -5,10 +5,11 @@
     "home": "Visão geral",
     "inProgress": "Em curso",
     "completed": "Concluídas",
+    "admin": "Administração",
     "categories": "Categorias"
   },
   "home": {
-    "title": "As minhas formações",
+    "title": "Formações",
     "description": "A tua formação na WiseSafety, por categoria.",
     "overall": "Progresso geral",
     "continue": { "label": "Retoma onde ficaste", "action": "Continuar" },

@@ -34,5 +34,5 @@ test('an admin creates access for someone, who can log in at once while emails a
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(DEV_DEFAULT_PASSWORD);
   await page.getByRole('button', { name: 'Log in' }).click();
-  await expect(page.getByRole('heading', { name: 'My courses', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Courses', level: 1 })).toBeVisible();
 });

@@ -2,9 +2,6 @@
   "skipToContent": "Skip to content",
   "loading": "Loading…",
   "nav": {
-    "main": "Main navigation",
-    "training": "My courses",
-    "admin": "Administration",
     "site": "WiseSafety website"
   },
   "actions": {
