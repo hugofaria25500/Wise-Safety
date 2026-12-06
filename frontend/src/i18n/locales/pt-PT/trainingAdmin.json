@@ -1,0 +1,98 @@
+{
+  "title": "Formações",
+  "description": "Constrói o catálogo que os formandos veem: categorias, os seus módulos e as aulas de cada módulo.",
+  "categories": {
+    "title": "Categorias",
+    "new": "Nova categoria",
+    "createTitle": "Nova categoria",
+    "editTitle": "Editar categoria",
+    "table": {
+      "title": "Categoria",
+      "status": "Estado",
+      "modules": "Módulos"
+    },
+    "empty": {
+      "title": "Ainda não há categorias",
+      "description": "Cria uma categoria para agrupar módulos por âmbito."
+    },
+    "delete": {
+      "title": "Apagar {{name}}?",
+      "description": "Os módulos mantêm-se. Os formandos deixam de ver esta categoria."
+    }
+  },
+  "modules": {
+    "title": "Módulos",
+    "new": "Novo módulo",
+    "createTitle": "Novo módulo",
+    "editTitle": "Editar módulo",
+    "table": {
+      "title": "Módulo",
+      "lessons": "Aulas",
+      "categories": "Categorias"
+    },
+    "empty": {
+      "title": "Ainda não há módulos",
+      "description": "Cria um módulo e depois adiciona-lhe as aulas."
+    },
+    "delete": {
+      "title": "Apagar {{name}}?",
+      "description": "O módulo e todas as suas aulas são apagados. Um módulo que ainda esteja numa categoria não pode ser apagado."
+    }
+  },
+  "modulePage": {
+    "back": "Voltar às formações",
+    "edit": "Editar módulo"
+  },
+  "lessons": {
+    "title": "Aulas",
+    "new": "Nova aula",
+    "createTitle": "Nova aula",
+    "editTitle": "Editar aula",
+    "moveUp": "Subir {{name}}",
+    "moveDown": "Descer {{name}}",
+    "empty": {
+      "title": "Ainda não há aulas",
+      "description": "Adiciona a primeira aula deste módulo."
+    },
+    "delete": {
+      "title": "Apagar {{name}}?",
+      "description": "Esta aula é apagada de forma definitiva."
+    }
+  },
+  "form": {
+    "description": "Preenche os dados abaixo.",
+    "title": "Título",
+    "descriptionLabel": "Descrição",
+    "icon": "Ícone",
+    "status": "Estado",
+    "modules": "Módulos (pela ordem que os formandos veem)",
+    "noModules": "Ainda sem módulos.",
+    "addModule": "Adicionar um módulo",
+    "moveUp": "Subir {{title}}",
+    "moveDown": "Descer {{title}}",
+    "removeModule": "Remover {{title}}"
+  },
+  "icon": {
+    "FIRE": "Incêndio",
+    "EVENTS": "Eventos",
+    "FIRST_AID": "Primeiros socorros",
+    "BUILDINGS": "Edifícios"
+  },
+  "status": {
+    "DRAFT": "Rascunho",
+    "PUBLISHED": "Publicada"
+  },
+  "table": {
+    "actions": "Ações",
+    "edit": "Editar {{name}}",
+    "delete": "Apagar {{name}}"
+  },
+  "delete": {
+    "confirm": "Apagar"
+  },
+  "toast": {
+    "created": "Criação concluída.",
+    "updated": "Alterações guardadas.",
+    "deleted": "Eliminação concluída."
+  }
+}

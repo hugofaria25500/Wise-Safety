@@ -1,4 +1,14 @@
-import type { AdminUserResponse, OrganizationResponse, UserResponse } from '@/api/generated/model';
+import type {
+  AdminUserResponse,
+  CategoryResponse,
+  LessonResponse,
+  ModuleResponse,
+  OrganizationResponse,
+  UserResponse,
+} from '@/api/generated/model';
+
+/** A module as stored: lessons and categories are worked out when it is returned. */
+export type CatalogModule = Omit<ModuleResponse, 'lessons' | 'categoryIds'>;
 
 /** In-memory data behind the fake API. Reset before every test. */
 
@@ -25,6 +35,7 @@ type State = {
   /** Whether the browser has a valid refresh cookie (controls /auth/refresh). */
   hasRefreshCookie: boolean;
   organizations: OrganizationResponse[];
+  catalog: { categories: CategoryResponse[]; modules: CatalogModule[]; lessons: LessonResponse[] };
   /** Ids of organizations that still have users (delete is refused). */
   organizationsWithUsers: Set<string>;
   /** Accounts as the admin list shows them. */
@@ -37,6 +48,7 @@ const state: State = {
   users: [],
   hasRefreshCookie: false,
   organizations: [],
+  catalog: { categories: [], modules: [], lessons: [] },
   organizationsWithUsers: new Set(),
   adminUsers: [],
   invitationTokens: new Map(),
@@ -60,6 +72,7 @@ export const db = {
     ];
     state.hasRefreshCookie = false;
     state.organizations = [];
+    state.catalog = { categories: [], modules: [], lessons: [] };
     state.organizationsWithUsers = new Set();
     state.adminUsers = [];
     state.invitationTokens = new Map();

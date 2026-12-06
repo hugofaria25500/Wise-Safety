@@ -2,6 +2,7 @@ import { http, HttpResponse } from 'msw';
 import type { AcceptInvitationRequest, LoginRequest, RegisterRequest } from '@/api/generated/model';
 import { DEMO_ADMIN, DEMO_USER, TEST_ADMIN_TOKEN, TEST_TOKEN, db, nextId } from './db';
 import { adminUserHandlers } from './admin-user-handlers';
+import { catalogHandlers } from './catalog-handlers';
 import { organizationHandlers } from './organization-handlers';
 import { problem } from './problem';
 
@@ -93,4 +94,5 @@ export const handlers = [
 
   ...organizationHandlers,
   ...adminUserHandlers,
+  ...catalogHandlers,
 ];

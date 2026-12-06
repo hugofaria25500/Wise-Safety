@@ -84,10 +84,6 @@ public class User extends BaseEntity {
     this.status = passwordHash == null ? UserStatus.INVITED : UserStatus.ACTIVE;
   }
 
-  public void recordLogin(Instant at) {
-    this.lastLoginAt = at;
-  }
-
   public String getEmail() {
     return email;
   }

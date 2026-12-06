@@ -1,0 +1,76 @@
+import { ArrowDownIcon, ArrowUpIcon, PencilIcon, Trash2Icon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { LessonResponse } from '@/api/generated/model';
+import { Button } from '@/components/ui/button';
+
+type LessonListProps = {
+  lessons: LessonResponse[];
+  /** Disables the arrows while a new order is being saved. */
+  isBusy: boolean;
+  onMove: (lesson: LessonResponse, offset: -1 | 1) => void;
+  onEdit: (lesson: LessonResponse) => void;
+  onDelete: (lesson: LessonResponse) => void;
+};
+
+/** The lessons of a module in the order trainees see them. */
+export function LessonList({ lessons, isBusy, onMove, onEdit, onDelete }: LessonListProps) {
+  const { t } = useTranslation('trainingAdmin');
+
+  return (
+    <ol className="divide-y rounded-lg border">
+      {lessons.map((lesson, index) => (
+        <li key={lesson.id} className="flex items-center gap-2 py-2 pr-2 pl-4">
+          <span className="w-6 text-sm text-muted-foreground tabular-nums">{index + 1}</span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-medium">{lesson.title}</p>
+            {lesson.description && (
+              <p className="truncate text-sm text-muted-foreground">{lesson.description}</p>
+            )}
+          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            disabled={isBusy || index === 0}
+            aria-label={t('lessons.moveUp', { name: lesson.title })}
+            onClick={() => {
+              onMove(lesson, -1);
+            }}
+          >
+            <ArrowUpIcon aria-hidden />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            disabled={isBusy || index === lessons.length - 1}
+            aria-label={t('lessons.moveDown', { name: lesson.title })}
+            onClick={() => {
+              onMove(lesson, 1);
+            }}
+          >
+            <ArrowDownIcon aria-hidden />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={t('table.edit', { name: lesson.title })}
+            onClick={() => {
+              onEdit(lesson);
+            }}
+          >
+            <PencilIcon aria-hidden />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={t('table.delete', { name: lesson.title })}
+            onClick={() => {
+              onDelete(lesson);
+            }}
+          >
+            <Trash2Icon aria-hidden />
+          </Button>
+        </li>
+      ))}
+    </ol>
+  );
+}

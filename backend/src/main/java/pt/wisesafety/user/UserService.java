@@ -110,7 +110,7 @@ public class UserService {
 
   @Transactional
   public void recordLogin(User user) {
-    user.recordLogin(clock.instant());
+    repository.updateLastLoginAt(user.getId(), clock.instant());
   }
 
   /** Whether any user belongs to the organization (it can't be deleted then). */

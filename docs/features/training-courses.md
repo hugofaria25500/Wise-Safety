@@ -1,6 +1,6 @@
 # Feature: Training categories, modules and lessons
 
-- **Status:** Approved (admin catalogue API implemented; videos, enrollment and the trainee API come next)
+- **Status:** Approved (admin catalogue API and admin screens implemented; video upload, enrollment and the trainee API come next)
 - **Owner:** Hugo Faria
 - **Date:** 2026-12-06
 
@@ -54,7 +54,7 @@ Error codes: `category.notFound`, `module.notFound`, `lesson.notFound`, `categor
 Planned next: video upload (`POST /lessons/{id}/video`...) and the trainee read API (`GET /categories`, `GET /modules/{id}`, `GET /lessons/{id}/playback`).
 
 ## 7. UI
-- Admin "Formações" section in the admin sidebar: categories, modules, lessons, video upload with a progress bar (step 2 and 3).
+- Admin "Formações" section in the admin sidebar (`/admin/formacoes`): categories and modules with create, edit and delete; a module page (`/admin/formacoes/modulos/:id`) with its lessons, which can be added, edited, deleted and moved up or down. Video upload with a progress bar comes next.
 - Trainee area `/formacao` as today: overview, in progress, completed, one entry per category; `/formacao/categorias/:id`, `/formacao/modulos/:id`, `/formacao/aulas/:id`.
 - Status: the trainee area is built on mock data (localStorage progress) until step 4.
 
@@ -64,7 +64,7 @@ Planned next: video upload (`POST /lessons/{id}/video`...) and the trainee read 
 
 ## 9. Tests
 - Integration (`TrainingCatalogIT`): every endpoint 401 and 403, CRUD, ordering, shared modules, delete rules, stale versions.
-- Frontend and E2E tests arrive with the admin screens.
+- Frontend: the admin pages against the fake API (`TrainingAdminPage.test.tsx`, `ModuleAdminPage.test.tsx`). E2E: an admin builds a category, a module and a lesson, then removes them.
 
 ## 10. Out of scope
 Subtitles, downloadable attachments, prerequisites, multiple admins editing live, quizzes ([Quizzes](training-quizzes.md)), transcoding to HLS.
