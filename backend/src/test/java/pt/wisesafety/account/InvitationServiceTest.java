@@ -72,7 +72,7 @@ class InvitationServiceTest {
     assertThat(params.getValue()).containsEntry("hours", "72");
     // Only the hash is stored, never the token in the link.
     String rawToken = link.substring(link.lastIndexOf('/') + 1);
-    assertThat(TokenHasher.sha256Hex(rawToken)).isNotEqualTo(rawToken);
+    assertThat(token.getValue().getTokenHash()).isEqualTo(TokenHasher.sha256Hex(rawToken));
     assertThat(user.getStatus()).isEqualTo(UserStatus.INVITED);
   }
 

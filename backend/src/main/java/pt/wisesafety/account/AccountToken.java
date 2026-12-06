@@ -54,6 +54,10 @@ class AccountToken extends BaseEntity {
     return userId;
   }
 
+  String getTokenHash() {
+    return tokenHash;
+  }
+
   Instant getExpiresAt() {
     return expiresAt;
   }

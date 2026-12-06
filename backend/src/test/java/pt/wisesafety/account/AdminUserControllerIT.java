@@ -251,6 +251,79 @@ class AdminUserControllerIT extends IntegrationTest {
         .andExpect(jsonPath("$.code").value("user.cannotDeactivateSelf"));
   }
 
+  @Test
+  void aRefreshTokenIssuedBeforeDeactivationStaysDeadAfterReactivation() throws Exception {
+    String email = uniqueEmail();
+    UUID id = idOf(invite(email).andExpect(status().isCreated()));
+    String refreshToken =
+        refreshCookie(
+            accept(latestLinkTokenFor(email), NEW_PASSWORD).andExpect(status().isOk()).andReturn());
+
+    mockMvc.perform(post(BASE + "/" + id + "/deactivate").header("Authorization", admin));
+    mockMvc.perform(post(BASE + "/" + id + "/reactivate").header("Authorization", admin));
+
+    mockMvc
+        .perform(
+            post("/api/v1/auth/refresh")
+                .cookie(new jakarta.servlet.http.Cookie("refresh_token", refreshToken)))
+        .andExpect(status().isUnauthorized());
+  }
+
+  @Test
+  void reactivatingAnAccountThatNeverAcceptedPutsItBackToInvited() throws Exception {
+    UUID id = idOf(invite(uniqueEmail()).andExpect(status().isCreated()));
+
+    mockMvc.perform(post(BASE + "/" + id + "/deactivate").header("Authorization", admin));
+
+    mockMvc
+        .perform(post(BASE + "/" + id + "/reactivate").header("Authorization", admin))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.status").value("INVITED"));
+  }
+
+  @Test
+  void aLinkStopsWorkingWhenTheAccountIsDeactivated() throws Exception {
+    String email = uniqueEmail();
+    UUID id = idOf(invite(email).andExpect(status().isCreated()));
+    mockMvc
+        .perform(post(BASE + "/" + id + "/deactivate").header("Authorization", admin))
+        .andExpect(status().isOk());
+
+    accept(latestLinkTokenFor(email), NEW_PASSWORD)
+        .andExpect(status().isGone())
+        .andExpect(jsonPath("$.code").value("auth.tokenInvalidOrExpired"));
+  }
+
+  @Test
+  void unknownAccountsAreNotFound() throws Exception {
+    String id = BASE + "/" + UUID.randomUUID();
+    for (String action : List.of("/resend-invitation", "/deactivate", "/reactivate")) {
+      mockMvc
+          .perform(post(id + action).header("Authorization", admin))
+          .andExpect(status().isNotFound());
+    }
+  }
+
+  @Test
+  void invitingToAnUnknownOrganizationIsNotFound() throws Exception {
+    mockMvc
+        .perform(
+            post(BASE + "/invitations")
+                .header("Authorization", admin)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    """
+                    {"email": "%s", "displayName": "Ana", "language": "pt-PT", "organizationId": "%s"}
+                    """
+                        .formatted(uniqueEmail(), UUID.randomUUID())))
+        .andExpect(status().isNotFound());
+  }
+
+  @Test
+  void acceptingValidatesTheInput() throws Exception {
+    accept("", "short").andExpect(status().isBadRequest());
+  }
+
   // --- list ---
 
   @Test

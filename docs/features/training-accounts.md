@@ -63,7 +63,7 @@ Only people invited by WiseSafety can use the training area. Staff create accoun
 | GET | /api/v1/admin/users?q=&organizationId=&status=&page= | 200 page | 401, 403 |
 | POST | /api/v1/admin/users/invitations | 201 | 400, 409 `user.emailAlreadyUsed` |
 | POST | /api/v1/admin/users/invitations/bulk | 200 (per-line report) | 400 |
-| POST | /api/v1/admin/users/{id}/resend-invitation | 202 | 404, 422 `user.notInvited` |
+| POST | /api/v1/admin/users/{id}/resend-invitation | 200 | 404, 422 `user.notInvited` |
 | POST | /api/v1/admin/users/{id}/deactivate · /reactivate | 200 | 404 |
 | GET/POST/PUT/DELETE | /api/v1/admin/organizations[/{id}] | 200/201/204 | 409 `organization.nameAlreadyExists`, 422 `organization.hasUsers` |
 | POST | /api/v1/auth/invitations/accept | 200 + cookie | 400, 410 `auth.tokenInvalidOrExpired` |

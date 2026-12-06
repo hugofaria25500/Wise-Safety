@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pt.wisesafety.account.dto.AdminUserResponse;
 import pt.wisesafety.account.dto.InviteUserRequest;
+import pt.wisesafety.auth.RefreshTokenService;
 import pt.wisesafety.organization.OrganizationService;
 import pt.wisesafety.shared.web.PageResponse;
 import pt.wisesafety.user.User;
@@ -28,11 +29,14 @@ public class AdminUserService {
   private final UserService userService;
   private final InvitationService invitationService;
   private final OrganizationService organizationService;
+  private final RefreshTokenService refreshTokenService;
 
   AdminUserService(
       UserService userService,
       InvitationService invitationService,
-      OrganizationService organizationService) {
+      OrganizationService organizationService,
+      RefreshTokenService refreshTokenService) {
+    this.refreshTokenService = refreshTokenService;
     this.userService = userService;
     this.invitationService = invitationService;
     this.organizationService = organizationService;
@@ -60,7 +64,9 @@ public class AdminUserService {
 
   @Transactional
   public AdminUserResponse deactivate(UUID userId, UUID actingAdminId) {
-    return respond(userService.disable(userId, actingAdminId));
+    User user = userService.disable(userId, actingAdminId);
+    refreshTokenService.revokeAllForUser(userId);
+    return respond(user);
   }
 
   @Transactional

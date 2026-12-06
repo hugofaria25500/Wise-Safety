@@ -76,6 +76,12 @@ public class RefreshTokenService {
         .ifPresent(token -> repository.revokeFamily(token.getFamilyId(), clock.instant()));
   }
 
+  /** Ends every session of a user, on every device (used when an account is deactivated). */
+  @Transactional
+  public void revokeAllForUser(UUID userId) {
+    repository.revokeAllForUser(userId, clock.instant());
+  }
+
   private String create(UUID userId, UUID familyId) {
     byte[] bytes = new byte[TOKEN_BYTES];
     random.nextBytes(bytes);

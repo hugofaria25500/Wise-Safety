@@ -23,11 +23,12 @@ We choose **Option B**.
 | `true` | The email is queued (outbox). The account is `INVITED` until the person accepts, within 72 hours. |
 | `false` | No email. The account is `ACTIVE` at once, with the password `app.invitations.default-password` (at least 8 characters). |
 
-- `application-prod.yml` fixes the flag to `true`, so it cannot be changed by an environment variable.
+- `application-prod.yml` sets the flag to `true`, and the `prod` profile refuses to start if it is `false` (an environment variable could override the file).
 - Dev reads `INVITATIONS_EMAIL_ENABLED` (default `false`) and `INVITATIONS_DEFAULT_PASSWORD`.
 - Startup fails if the flag is `false` and the default password is shorter than 8 characters.
 
 ## Consequences
 - Local dev and e2e tests can create a user and log in straight away.
+- The outbox clears the email params once the email is sent, so delivered links do not stay in the database.
 - Both paths have integration tests (`AdminUserControllerIT`, `AdminUserEmailDisabledIT`).
 - To try the real flow locally, set `INVITATIONS_EMAIL_ENABLED=true` and open the email in Mailpit (http://localhost:8025).

@@ -77,6 +77,8 @@ class OutboxEmail extends BaseEntity {
     attempts++;
     status = OutboxEmailStatus.SENT;
     sentAt = now;
+    // The params can hold a one-time link; once delivered they are no longer needed.
+    params = Map.of();
     lastError = null;
   }
 
