@@ -34,3 +34,4 @@ Use the `/new-adr` skill or copy [_template.md](_template.md).
 | [0015](0015-rename-academy-to-formacao.md) | Rename the Academy to "Formação" (Training) | Accepted |
 | [0016](0016-training-structure-categories-modules-lessons.md) | Training structure: categories, modules and lessons | Accepted |
 | [0017](0017-invitations-email-flag.md) | A flag to switch invitation emails on and off | Accepted |
+| [0018](0018-mp4-videos-without-transcoding.md) | MP4 lesson videos without transcoding | Accepted |

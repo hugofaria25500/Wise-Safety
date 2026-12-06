@@ -1,6 +1,6 @@
 # ADR 0006 — Video storage and delivery
 
-- **Status:** Accepted — local emulator changed to RustFS by [ADR 0012](0012-rustfs-as-local-s3-store.md)
+- **Status:** Accepted — local emulator changed to RustFS by [ADR 0012](0012-rustfs-as-local-s3-store.md); the HLS transcoding part is superseded by [ADR 0018](0018-mp4-videos-without-transcoding.md)
 - **Date:** 2026-12-04
 
 ## Context
