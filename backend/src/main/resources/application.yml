@@ -73,6 +73,10 @@ logging:
     correlation: "[%X{correlationId:-}] "
 
 app:
+  invitations:
+    validity: 72h # how long an invitation link works
+    email-enabled: true # false only for testing: no email, the account is active at once
+    base-url: ${APP_BASE_URL:http://localhost:3000} # website address used in the email link
   security:
     jwt:
       secret: ${JWT_SECRET:}

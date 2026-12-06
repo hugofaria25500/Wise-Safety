@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import pt.wisesafety.account.dto.AcceptInvitationRequest;
 import pt.wisesafety.auth.AuthService.AuthResult;
 import pt.wisesafety.auth.dto.AuthResponse;
 import pt.wisesafety.auth.dto.LoginRequest;
@@ -44,6 +45,18 @@ class AuthController {
     return ResponseEntity.created(URI.create("/api/v1/users/me"))
         .header(HttpHeaders.SET_COOKIE, cookies.create(result.refreshToken()).toString())
         .body(result.response());
+  }
+
+  @Operation(
+      operationId = "acceptInvitation",
+      summary = "Accept an invitation: choose a password, activate the account and log in")
+  @ApiResponse(responseCode = "200", description = "Account activated and logged in")
+  @ApiResponse(responseCode = "400", description = "Invalid input")
+  @ApiResponse(responseCode = "410", description = "Link unknown, expired or already used")
+  @PostMapping("/invitations/accept")
+  ResponseEntity<AuthResponse> acceptInvitation(
+      @Valid @RequestBody AcceptInvitationRequest request) {
+    return withCookie(service.acceptInvitation(request));
   }
 
   @Operation(operationId = "login", summary = "Log in with email and password")

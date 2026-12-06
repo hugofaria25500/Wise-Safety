@@ -55,6 +55,9 @@ services:
       DB_USERNAME: wisesafety
       DB_PASSWORD: wisesafety
       COOKIE_SECURE: "false" # plain http locally
+      # true: invitations send an email (Mailpit) and wait for acceptance. false: active at once.
+      INVITATIONS_EMAIL_ENABLED: ${INVITATIONS_EMAIL_ENABLED:-false}
+      APP_BASE_URL: http://localhost:${APP_PORT:-3000}
       MAIL_HOST: mail
       MAIL_PORT: "1025"
       STORAGE_ENDPOINT: http://storage:9000

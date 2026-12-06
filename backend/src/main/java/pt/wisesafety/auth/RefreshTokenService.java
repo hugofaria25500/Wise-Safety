@@ -1,19 +1,16 @@
 package pt.wisesafety.auth;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Base64;
-import java.util.HexFormat;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pt.wisesafety.shared.security.SecurityProperties;
+import pt.wisesafety.shared.security.TokenHasher;
 
 /**
  * Refresh-token lifecycle: issue, rotate (one-time use) and revoke. A token that is used twice
@@ -89,13 +86,7 @@ public class RefreshTokenService {
   }
 
   static String hash(String rawToken) {
-    try {
-      byte[] digest =
-          MessageDigest.getInstance("SHA-256").digest(rawToken.getBytes(StandardCharsets.UTF_8));
-      return HexFormat.of().formatHex(digest);
-    } catch (NoSuchAlgorithmException e) {
-      throw new IllegalStateException("SHA-256 not available", e);
-    }
+    return TokenHasher.sha256Hex(rawToken);
   }
 
   /** Result of a rotation: who the token belongs to and the new raw token. */

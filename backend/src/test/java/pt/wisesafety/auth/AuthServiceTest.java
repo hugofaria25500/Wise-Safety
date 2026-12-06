@@ -16,6 +16,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import pt.wisesafety.account.InvitationService;
 import pt.wisesafety.auth.dto.LoginRequest;
 import pt.wisesafety.shared.security.AccessTokenService;
 import pt.wisesafety.shared.security.AccessTokenService.AccessToken;
@@ -31,6 +32,7 @@ class AuthServiceTest {
   @Mock private PasswordEncoder passwordEncoder;
   @Mock private AccessTokenService accessTokenService;
   @Mock private RefreshTokenService refreshTokenService;
+  @Mock private InvitationService invitationService;
 
   private AuthService service;
 
@@ -43,7 +45,8 @@ class AuthServiceTest {
             new UserMapperImpl(),
             passwordEncoder,
             accessTokenService,
-            refreshTokenService);
+            refreshTokenService,
+            invitationService);
   }
 
   @Test

@@ -36,6 +36,9 @@ class DevDataSeeder implements ApplicationRunner {
   public void run(ApplicationArguments args) {
     createIfMissing(DEMO_EMAIL, "Demo User", Role.USER);
     createIfMissing(ADMIN_EMAIL, "Demo Admin", Role.ADMIN);
+    createIfMissing("ana@example.com", "Ana Exemplo", Role.USER);
+    createIfMissing("bruno@example.com", "Bruno Teste", Role.USER);
+    createIfMissing("carla@example.com", "Carla Modelo", Role.USER);
   }
 
   private void createIfMissing(String email, String displayName, Role role) {

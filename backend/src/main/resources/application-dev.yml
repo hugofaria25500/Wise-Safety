@@ -6,6 +6,11 @@ spring:
   # Mailpit (compose.yml) catches every email: http://localhost:8025
 
 app:
+  invitations:
+    # Dev default: no email, the invited account is active at once (password below). Set
+    # INVITATIONS_EMAIL_ENABLED=true to send the real email (it lands in Mailpit).
+    email-enabled: ${INVITATIONS_EMAIL_ENABLED:false}
+    default-password: ${INVITATIONS_DEFAULT_PASSWORD:Password123!} # DEV ONLY
   security:
     jwt:
       # DEV ONLY — insecure, public value. Production must set JWT_SECRET (validated at startup).

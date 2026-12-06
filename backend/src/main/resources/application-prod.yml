@@ -31,6 +31,9 @@ logging:
       console: ecs # JSON logs, correlationId included from MDC
 
 app:
+  invitations:
+    email-enabled: true # fixed: production always sends the email
+    base-url: ${APP_BASE_URL}
   mail:
     from: ${MAIL_FROM}
   storage: # no defaults: the app fails to start if one is missing
