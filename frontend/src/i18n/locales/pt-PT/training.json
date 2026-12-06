@@ -31,7 +31,7 @@
     "listLabel": "Aulas deste módulo"
   },
   "progress": { "lessonsDone": "{{done}} de {{total}} aulas" },
-  "status": { "completed": "Concluído" },
+  "status": { "completed": "Concluído", "lessonCompleted": "Concluída" },
   "inProgress": {
     "title": "Em curso",
     "description": "Os módulos que já começaste.",

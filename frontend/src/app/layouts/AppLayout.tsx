@@ -28,7 +28,7 @@ export function AppLayout() {
         {t('skipToContent')}
       </a>
       <header className="border-b">
-        <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4 md:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 md:px-6 lg:px-8">
           {/* The logo leads back to the public site, in the user's language. */}
           <Link to={`/${toSiteLanguage(i18n.language)}`} aria-label={t('nav.site')}>
             <Wordmark />

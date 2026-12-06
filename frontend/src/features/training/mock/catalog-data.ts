@@ -5,7 +5,7 @@ import type { Category, Lesson, TrainingModule } from '../types';
 
 type LessonSeed = [title: string, minutes: number];
 
-function module(id: string, title: string, description: string, seeds: LessonSeed[]) {
+function buildModule(id: string, title: string, description: string, seeds: LessonSeed[]) {
   const lessons: Lesson[] = seeds.map(([lessonTitle, durationMinutes], index) => ({
     id: `${id}-${index + 1}`,
     moduleId: id,
@@ -22,12 +22,12 @@ function module(id: string, title: string, description: string, seeds: LessonSee
 }
 
 const built = [
-  module('fire-basics', 'Fundamentos do fogo', 'Como o fogo nasce, se propaga e se previne.', [
+  buildModule('fire-basics', 'Fundamentos do fogo', 'Como o fogo nasce, se propaga e se previne.', [
     ['O triângulo do fogo', 6],
     ['Classes de fogo', 8],
     ['Causas mais comuns de incêndio', 7],
   ]),
-  module(
+  buildModule(
     'first-response',
     'Meios de primeira intervenção',
     'Extintores, carretéis e quando é seguro atuar.',
@@ -38,7 +38,7 @@ const built = [
       ['Quando não intervir', 5],
     ],
   ),
-  module(
+  buildModule(
     'evacuation',
     'Evacuação e emergência',
     'Planos de evacuação, vias de saída e comportamento em emergência.',
@@ -48,7 +48,7 @@ const built = [
       ['Pontos de encontro e contagem', 5],
     ],
   ),
-  module(
+  buildModule(
     'crowd-management',
     'Gestão de multidões',
     'Fluxos de pessoas, densidades e sinais de risco em grandes eventos.',
@@ -59,12 +59,17 @@ const built = [
       ['Casos reais', 12],
     ],
   ),
-  module('access-control', 'Controlo de acessos', 'Credenciação, revistas e gestão de entradas.', [
-    ['Credenciação', 6],
-    ['Revistas e objetos proibidos', 8],
-    ['Entradas e filas', 5],
-  ]),
-  module(
+  buildModule(
+    'access-control',
+    'Controlo de acessos',
+    'Credenciação, revistas e gestão de entradas.',
+    [
+      ['Credenciação', 6],
+      ['Revistas e objetos proibidos', 8],
+      ['Entradas e filas', 5],
+    ],
+  ),
+  buildModule(
     'emergency-comms',
     'Comunicação em emergência',
     'Falar com clareza e coordenar equipas sob pressão.',
@@ -74,7 +79,7 @@ const built = [
       ['Rádio e códigos', 8],
     ],
   ),
-  module(
+  buildModule(
     'basic-life-support',
     'Suporte básico de vida',
     'Avaliar a vítima, chamar ajuda e iniciar manobras de reanimação.',
@@ -84,7 +89,7 @@ const built = [
       ['Uso do desfibrilhador', 8],
     ],
   ),
-  module(
+  buildModule(
     'risk-analysis',
     'Análise de risco',
     'Identificar perigos num edifício e priorizar medidas.',

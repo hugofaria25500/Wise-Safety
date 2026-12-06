@@ -31,7 +31,7 @@
     "listLabel": "Lessons in this module"
   },
   "progress": { "lessonsDone": "{{done}} of {{total}} lessons" },
-  "status": { "completed": "Completed" },
+  "status": { "completed": "Completed", "lessonCompleted": "Completed" },
   "inProgress": {
     "title": "In progress",
     "description": "Modules you have started.",

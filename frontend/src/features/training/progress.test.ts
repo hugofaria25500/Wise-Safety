@@ -26,13 +26,13 @@ describe('training progress', () => {
 
     const progress = moduleProgress(catalog, find(MOCK_MODULES, 'fire-basics'));
 
-    expect(progress).toEqual({ done: 2, total: 3, percent: 67 });
+    expect(progress).toEqual({ done: 2, total: 3 });
   });
 
   it('classifies a module as not started, in progress or completed', () => {
-    expect(moduleStatus({ done: 0, total: 3, percent: 0 })).toBe('notStarted');
-    expect(moduleStatus({ done: 1, total: 3, percent: 33 })).toBe('inProgress');
-    expect(moduleStatus({ done: 3, total: 3, percent: 100 })).toBe('completed');
+    expect(moduleStatus({ done: 0, total: 3 })).toBe('notStarted');
+    expect(moduleStatus({ done: 1, total: 3 })).toBe('inProgress');
+    expect(moduleStatus({ done: 3, total: 3 })).toBe('completed');
   });
 
   it('counts a lesson of a shared module in every category that has the module', () => {

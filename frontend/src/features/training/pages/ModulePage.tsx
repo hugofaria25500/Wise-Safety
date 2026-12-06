@@ -52,7 +52,7 @@ export function ModulePage() {
                       {t('lesson.minutes', { count: lesson.durationMinutes })}
                     </span>
                     {completed.has(lesson.id) && (
-                      <span className="sr-only">{t('status.completed')}</span>
+                      <span className="sr-only">{t('status.lessonCompleted')}</span>
                     )}
                   </Link>
                 </li>

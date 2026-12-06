@@ -169,6 +169,8 @@
   }
   html {
     @apply font-sans antialiased;
+    /* Keep the scrollbar's space so content doesn't shift sideways between short and long pages. */
+    scrollbar-gutter: stable;
     /* In-page links (#services) stop below the sticky site header. */
     scroll-padding-top: 5rem;
   }

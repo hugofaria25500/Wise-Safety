@@ -1,6 +1,6 @@
 import { expect, newUser, registerViaApi, test } from './fixtures';
 
-test('a new user registers and lands on an empty courses page', async ({ page }) => {
+test('a new user registers and lands on the training overview', async ({ page }) => {
   const user = newUser();
 
   await page.goto('/register');

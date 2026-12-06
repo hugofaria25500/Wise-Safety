@@ -7,7 +7,7 @@
 ## 1. Goal
 WiseSafety staff organise training into **categories** (âmbitos), each with **modules**, each with video **lessons**. A module can belong to several categories. Trainees browse them from a sidebar.
 
-> Update 2026-12-06: the structure is now Category → Module → Lesson (it was Course → Module → Video). The "Course" below plays the role of the category until the backend feature is written; see the mock trainee area in `frontend/src/features/training/`.
+> Update 2026-12-06: the structure is now Category → Module → Lesson (it was Course → Module → Video). The "Course" below plays the role of the category until the backend feature is written; see [ADR 0016](../adr/0016-training-structure-categories-modules-lessons.md). Enrollment is still per course in this spec; whether it becomes per category is decided when the backend is built. The mock trainee area (`frontend/src/features/training/`) shows every category to every user.
 
 ## 2. User stories
 - As an admin, I want to create a module with ordered videos and a question bank, so that I can reuse it in several courses.

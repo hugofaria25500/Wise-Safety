@@ -15,10 +15,15 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="space-y-1">
-      <h2 className="px-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+      <p
+        id="training-categories"
+        className="px-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase"
+      >
         {title}
-      </h2>
-      <ul className="space-y-1">{children}</ul>
+      </p>
+      <ul aria-labelledby="training-categories" className="space-y-1">
+        {children}
+      </ul>
     </div>
   );
 }
@@ -52,20 +57,22 @@ export function TrainingSidebar({ onNavigate }: TrainingSidebarProps) {
           </NavLink>
         </li>
       </ul>
-      <Group title={t('nav.categories')}>
-        {data?.categories.map((category) => (
-          <li key={category.id}>
-            <NavLink
-              to={`/formacao/categorias/${category.id}`}
-              className={linkClass}
-              onClick={onNavigate}
-            >
-              <CategoryIcon icon={category.icon} className="size-4" />
-              {category.title}
-            </NavLink>
-          </li>
-        ))}
-      </Group>
+      {data && (
+        <Group title={t('nav.categories')}>
+          {data.categories.map((category) => (
+            <li key={category.id}>
+              <NavLink
+                to={`/formacao/categorias/${category.id}`}
+                className={linkClass}
+                onClick={onNavigate}
+              >
+                <CategoryIcon icon={category.icon} className="size-4" />
+                {category.title}
+              </NavLink>
+            </li>
+          ))}
+        </Group>
+      )}
     </nav>
   );
 }

@@ -11,7 +11,7 @@ type CategoryCardProps = { catalog: Catalog; category: Category };
 export function CategoryCard({ catalog, category }: CategoryCardProps) {
   const { t } = useTranslation('training');
   return (
-    <Card className="h-full transition-shadow hover:shadow-md">
+    <Card className="h-full">
       <CardHeader>
         <span className="mb-2 flex size-10 items-center justify-center rounded-full bg-highlight/10 text-highlight">
           <CategoryIcon icon={category.icon} className="size-5" />

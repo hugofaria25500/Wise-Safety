@@ -1,10 +1,10 @@
 import type { Catalog, Category, Lesson, TrainingModule } from './types';
 
-export type Progress = { done: number; total: number; percent: number };
+export type Progress = { done: number; total: number };
 export type ModuleStatus = 'notStarted' | 'inProgress' | 'completed';
 
 function toProgress(done: number, total: number): Progress {
-  return { done, total, percent: total === 0 ? 0 : Math.round((done / total) * 100) };
+  return { done, total };
 }
 
 export function lessonsOfModule(catalog: Catalog, module: TrainingModule): Lesson[] {
@@ -28,7 +28,7 @@ export function moduleProgress(catalog: Catalog, module: TrainingModule): Progre
   return progressOf(catalog, lessonsOfModule(catalog, module));
 }
 
-/** A shared module counts once, so its lessons are not double-counted. */
+/** A shared module's lessons count in every category that contains it. */
 export function categoryProgress(catalog: Catalog, category: Category): Progress {
   return progressOf(
     catalog,

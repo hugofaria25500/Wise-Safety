@@ -75,7 +75,7 @@ export function LessonPage() {
                         {completed.has(entry.id) && (
                           <>
                             <CheckIcon className="size-4 text-success" aria-hidden />
-                            <span className="sr-only">{t('status.completed')}</span>
+                            <span className="sr-only">{t('status.lessonCompleted')}</span>
                           </>
                         )}
                       </Link>

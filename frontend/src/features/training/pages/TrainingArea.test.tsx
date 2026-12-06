@@ -38,14 +38,17 @@ describe('training area', () => {
     expect(within(sidebar).getByRole('link', { name: 'In progress' })).toBeInTheDocument();
   });
 
-  it('shows the modules of a category, including one shared with another category', async () => {
-    const { user } = await open('/formacao/categorias/events');
-
+  it('shows a shared module under each category that has it', async () => {
+    const { user, router } = await open('/formacao/categorias/events');
     await user.click(await screen.findByRole('link', { name: 'Evacuação e emergência' }));
     await screen.findByRole('heading', { name: 'Evacuação e emergência', level: 1 });
-    const main = within(screen.getByText('Part of:').parentElement!);
-    expect(main.getByRole('link', { name: 'Segurança contra incêndio' })).toBeInTheDocument();
-    expect(main.getByRole('link', { name: 'Segurança em eventos' })).toBeInTheDocument();
+
+    // Sidebar entry + "Part of" badge for each of the two categories.
+    expect(screen.getAllByRole('link', { name: 'Segurança contra incêndio' })).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: 'Segurança em eventos' })).toHaveLength(2);
+
+    await router.navigate('/formacao/categorias/fire-safety');
+    expect(await screen.findByRole('link', { name: 'Evacuação e emergência' })).toBeInTheDocument();
   });
 
   it('completing a lesson moves its module to in progress and updates the progress', async () => {
@@ -62,17 +65,17 @@ describe('training area', () => {
 
   it('moves a finished module to Completed', async () => {
     const { user } = await open('/formacao/aulas/access-control-1');
+    const markDone = () => user.click(screen.getByRole('button', { name: 'Mark as completed' }));
 
-    for (const lesson of ['access-control-1', 'access-control-2', 'access-control-3']) {
-      await user.click(screen.getByRole('button', { name: 'Mark as completed' }));
-      await screen.findByRole('button', { name: 'Completed' });
-      const next = screen.queryByRole('link', { name: /Next lesson/ });
-      if (next) await user.click(next);
-      else expect(lesson).toBe('access-control-3');
-      await screen.findByRole('heading', { level: 1 });
-    }
+    await markDone();
+    await user.click(await screen.findByRole('link', { name: /Next lesson/ }));
+    await screen.findByRole('heading', { name: 'Revistas e objetos proibidos', level: 1 });
+    await markDone();
+    await user.click(await screen.findByRole('link', { name: /Next lesson/ }));
+    await screen.findByRole('heading', { name: 'Entradas e filas', level: 1 });
+    await markDone();
 
-    await user.click(screen.getByRole('link', { name: 'Completed' }));
+    await user.click(await screen.findByRole('link', { name: 'Completed' }));
     expect(await screen.findByRole('link', { name: 'Controlo de acessos' })).toBeInTheDocument();
   });
 

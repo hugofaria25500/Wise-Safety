@@ -1,6 +1,6 @@
 # ADR 0015 — Rename the Academy to "Formação" (Training)
 
-- **Status:** Accepted
+- **Status:** Accepted (the trainee URLs are replaced by [ADR 0016](0016-training-structure-categories-modules-lessons.md))
 - **Date:** 2026-12-04
 
 ## Context

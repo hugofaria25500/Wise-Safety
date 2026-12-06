@@ -12,7 +12,7 @@ type ModuleCardProps = { module: TrainingModule; progress: Progress; status: Mod
 export function ModuleCard({ module, progress, status }: ModuleCardProps) {
   const { t } = useTranslation('training');
   return (
-    <Card className="transition-shadow hover:shadow-md">
+    <Card className="h-full">
       <CardHeader>
         <CardTitle className="flex items-start justify-between gap-2">
           <Link
