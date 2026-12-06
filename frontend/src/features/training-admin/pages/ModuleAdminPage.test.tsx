@@ -1,6 +1,9 @@
 import { screen, within } from '@testing-library/react';
+import { http } from 'msw';
 import { addCatalogLesson, addCatalogModule } from '@/test/msw/catalog-handlers';
 import { db } from '@/test/msw/db';
+import { problem } from '@/test/msw/problem';
+import { server } from '@/test/msw/server';
 import { renderApp, signInAsAdmin } from '@/test/render';
 
 async function openModule(moduleId: string, title: string) {
@@ -103,5 +106,54 @@ describe('ModuleAdminPage', () => {
     renderApp('/admin/formacoes/modulos/unknown');
 
     expect(await screen.findByText('This module no longer exists.')).toBeInTheDocument();
+  });
+});
+
+describe('ModuleAdminPage saving problems', () => {
+  it('keeps what was typed and shows the error when a save fails', async () => {
+    const module = addCatalogModule({ title: 'Evacuation' });
+    const lesson = addCatalogLesson(module.id, { title: 'Lesson A' });
+    server.use(http.put('*/api/v1/admin/lessons/:id', () => problem(500, 'server.error')));
+    const { user } = await openModule(module.id, 'Evacuation');
+    await screen.findByText('Lesson A');
+
+    await user.click(screen.getByRole('button', { name: `Edit ${lesson.title}` }));
+    const title = await screen.findByLabelText('Title');
+    await user.clear(title);
+    await user.type(title, 'Lesson Z');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(screen.getByLabelText('Title')).toHaveValue('Lesson Z');
+  });
+
+  it('reloads and explains when the lesson was changed by someone else', async () => {
+    const module = addCatalogModule({ title: 'Evacuation' });
+    const lesson = addCatalogLesson(module.id, { title: 'Lesson A' });
+    const { user } = await openModule(module.id, 'Evacuation');
+    await screen.findByText('Lesson A');
+    lesson.version = 5;
+
+    await user.click(screen.getByRole('button', { name: 'Edit Lesson A' }));
+    await user.type(await screen.findByLabelText('Title'), '!');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(await screen.findByText(/changed this in the meantime/i)).toBeInTheDocument();
+    await vi.waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+  });
+
+  it('reloads and explains when the order was changed by someone else', async () => {
+    const module = addCatalogModule({ title: 'Evacuation' });
+    addCatalogLesson(module.id, { title: 'Lesson A' });
+    addCatalogLesson(module.id, { title: 'Lesson B' });
+    const { user } = await openModule(module.id, 'Evacuation');
+    await screen.findByText('Lesson A');
+    module.version = 3;
+
+    await user.click(screen.getByRole('button', { name: 'Move Lesson A down' }));
+
+    expect((await screen.findAllByText(/changed this in the meantime/i)).length).toBeGreaterThan(0);
   });
 });

@@ -21,7 +21,8 @@ interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificationExec
    * Sets the last login time without touching the row version. Two logins of the same person at
    * once (two devices, a double click) must not fail with a version conflict.
    */
-  @Modifying
+  // Flush first: a user changed earlier in the same transaction is written before this update.
+  @Modifying(flushAutomatically = true)
   @Query("update User u set u.lastLoginAt = :at where u.id = :id")
   void updateLastLoginAt(@Param("id") UUID id, @Param("at") Instant at);
 }

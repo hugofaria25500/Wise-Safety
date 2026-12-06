@@ -100,7 +100,7 @@ export function CategoryFormDialog({ open, onOpenChange, category }: CategoryFor
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90svh] overflow-y-auto">
+      <DialogContent className="max-h-svh overflow-y-auto">
         <form onSubmit={(event) => void onSubmit(event)} noValidate className="space-y-6">
           <DialogHeader>
             <DialogTitle>

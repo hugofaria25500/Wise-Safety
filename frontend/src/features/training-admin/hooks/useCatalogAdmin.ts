@@ -2,12 +2,14 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import {
+  getListCategoriesQueryKey,
   useCreateCategory as useCreateCategoryRequest,
   useDeleteCategory as useDeleteCategoryRequest,
   useListCategories,
   useUpdateCategory as useUpdateCategoryRequest,
 } from '@/api/generated/training-categories-admin/training-categories-admin';
 import {
+  getListModulesQueryKey,
   useCreateLesson as useCreateLessonRequest,
   useCreateModule as useCreateModuleRequest,
   useDeleteLesson as useDeleteLessonRequest,
@@ -35,12 +37,13 @@ export function useModules() {
  */
 export function useInvalidateCatalog() {
   const queryClient = useQueryClient();
+  // The list keys and the detail keys of a module share the path prefix, not the full key.
+  const prefixes = [getListCategoriesQueryKey()[0], getListModulesQueryKey()[0]];
   return () =>
     queryClient.invalidateQueries({
       predicate: ({ queryKey }) =>
         typeof queryKey[0] === 'string' &&
-        (queryKey[0].startsWith('/api/v1/admin/categories') ||
-          queryKey[0].startsWith('/api/v1/admin/modules')),
+        prefixes.some((prefix) => (queryKey[0] as string).startsWith(prefix)),
     });
 }
 

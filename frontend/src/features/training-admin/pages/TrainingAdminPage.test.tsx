@@ -38,7 +38,7 @@ describe('TrainingAdminPage', () => {
 
     const category = await screen.findByRole('cell', { name: 'Fire safety' });
     expect(within(category.closest('tr')!).getByText('Published')).toBeInTheDocument();
-    expect(within(category.closest('tr')!).getAllByRole('cell')[2]).toHaveTextContent('1');
+    expect(within(category.closest('tr')!).getByRole('cell', { name: '1' })).toBeInTheDocument();
   });
 
   it('creates a module and links to its page', async () => {

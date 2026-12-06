@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import jakarta.servlet.http.Cookie;
+import java.sql.Timestamp;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -42,7 +43,7 @@ class AuthControllerIT extends IntegrationTest {
         .isEqualTo(before);
     assertThat(
             jdbc.queryForObject(
-                "select last_login_at from users where email = ?", java.sql.Timestamp.class, email))
+                "select last_login_at from users where email = ?", Timestamp.class, email))
         .isNotNull();
   }
 

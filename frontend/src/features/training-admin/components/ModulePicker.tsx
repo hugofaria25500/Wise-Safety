@@ -35,7 +35,9 @@ export function ModulePicker({ modules, value, onChange }: ModulePickerProps) {
 
   return (
     <Field>
-      <FieldLabel htmlFor="category-add-module">{t('form.modules')}</FieldLabel>
+      <FieldLabel htmlFor={available.length > 0 ? 'category-add-module' : undefined}>
+        {t('form.modules')}
+      </FieldLabel>
       {value.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t('form.noModules')}</p>
       ) : (

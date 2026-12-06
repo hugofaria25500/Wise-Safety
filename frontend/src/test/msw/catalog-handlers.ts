@@ -52,6 +52,16 @@ function page(items: unknown[], params: URLSearchParams) {
   });
 }
 
+/** The backend's rules for a category's module list: no repeats, every module must exist. */
+function moduleIdsError(moduleIds: string[]) {
+  if (new Set(moduleIds).size !== moduleIds.length)
+    return problem(422, 'category.duplicateModules');
+  if (moduleIds.some((id) => !catalog().modules.some((module) => module.id === id))) {
+    return problem(422, 'category.unknownModule');
+  }
+  return undefined;
+}
+
 function touch(entity: { updatedAt: string; version: number }) {
   entity.updatedAt = new Date().toISOString();
   entity.version += 1;
@@ -71,8 +81,8 @@ export const catalogHandlers = [
     const denied = guard(request);
     if (denied) return denied;
     const body = (await request.json()) as CreateCategoryRequest;
-    const unknown = body.moduleIds.some((id) => !catalog().modules.some((m) => m.id === id));
-    if (unknown) return problem(422, 'category.unknownModule');
+    const invalid = moduleIdsError(body.moduleIds);
+    if (invalid) return invalid;
     const now = new Date().toISOString();
     const category: CategoryResponse = {
       id: nextId(),
@@ -92,6 +102,8 @@ export const catalogHandlers = [
     if (!category) return problem(404, 'category.notFound');
     const body = (await request.json()) as UpdateCategoryRequest;
     if (body.version !== category.version) return problem(409, 'resource.stale');
+    const invalid = moduleIdsError(body.moduleIds);
+    if (invalid) return invalid;
     const { version: _version, ...changes } = body;
     Object.assign(category, changes);
     touch(category);
