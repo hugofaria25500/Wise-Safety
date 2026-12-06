@@ -24,9 +24,9 @@ export function CategoryCard({ catalog, category }: CategoryCardProps) {
             {category.title}
           </Link>
         </CardTitle>
-        <CardDescription>{category.description}</CardDescription>
+        <CardDescription className="line-clamp-2 min-h-10">{category.description}</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-3">
+      <CardContent className="mt-auto space-y-3">
         <p className="text-sm text-muted-foreground">
           {t('category.modules', { count: modulesOfCategory(catalog, category).length })}
         </p>

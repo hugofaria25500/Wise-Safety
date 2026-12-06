@@ -14,7 +14,7 @@ export function ModuleCard({ module, progress, status }: ModuleCardProps) {
   return (
     <Card className="h-full">
       <CardHeader>
-        <CardTitle className="flex items-start justify-between gap-2">
+        <CardTitle className="flex items-start justify-between gap-2 [&_a]:line-clamp-1">
           <Link
             to={`/formacao/modulos/${module.id}`}
             className="rounded-sm after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
@@ -28,9 +28,10 @@ export function ModuleCard({ module, progress, status }: ModuleCardProps) {
             </Badge>
           )}
         </CardTitle>
-        <CardDescription>{module.description}</CardDescription>
+        {/* Fixed room for two lines, so every module card has the same height. */}
+        <CardDescription className="line-clamp-2 min-h-10">{module.description}</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="mt-auto">
         <ProgressBar progress={progress} label={module.title} />
       </CardContent>
     </Card>
