@@ -1,8 +1,9 @@
-import { CheckCircle2Icon, HomeIcon, PlayCircleIcon } from 'lucide-react';
+import { CheckCircle2Icon, HomeIcon, PlayCircleIcon, ShieldIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
 import { sidebarLinkClass } from '@/components/sidebar-link-class';
+import { useAuthStore } from '@/stores/auth-store';
 import { useCatalog } from '../hooks/useCatalog';
 import { CategoryIcon } from './CategoryIcon';
 
@@ -28,6 +29,7 @@ type TrainingSidebarProps = { onNavigate?: () => void };
 export function TrainingSidebar({ onNavigate }: TrainingSidebarProps) {
   const { t } = useTranslation('training');
   const { data } = useCatalog();
+  const isAdmin = useAuthStore((state) => state.user?.role === 'ADMIN');
 
   return (
     <nav aria-label={t('nav.label')} className="space-y-6">
@@ -66,6 +68,16 @@ export function TrainingSidebar({ onNavigate }: TrainingSidebarProps) {
             </li>
           ))}
         </Group>
+      )}
+      {isAdmin && (
+        <ul className="border-t pt-4">
+          <li>
+            <NavLink to="/admin" className={sidebarLinkClass} onClick={onNavigate}>
+              <ShieldIcon className="size-4" aria-hidden />
+              {t('nav.admin')}
+            </NavLink>
+          </li>
+        </ul>
       )}
     </nav>
   );

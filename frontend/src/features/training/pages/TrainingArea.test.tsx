@@ -18,7 +18,7 @@ describe('training area', () => {
   it('shows the overview with every category and where to continue', async () => {
     await open('/formacao');
 
-    expect(screen.getByRole('heading', { name: 'My courses', level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Courses', level: 1 })).toBeInTheDocument();
     const categories = await screen.findByRole('region', { name: 'Categories' });
     expect(within(categories).getAllByRole('listitem')).toHaveLength(4);
     expect(await screen.findByText('O triângulo do fogo')).toBeInTheDocument();

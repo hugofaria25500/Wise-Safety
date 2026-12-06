@@ -20,9 +20,7 @@ describe('route guards', () => {
     expect(await screen.findByRole('status')).toHaveTextContent('Loading…');
     await refreshSession(); // what the guard started on mount
 
-    expect(
-      await screen.findByRole('heading', { name: 'My courses', level: 1 }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Courses', level: 1 })).toBeInTheDocument();
   });
 
   it('sends logged-in users away from the login page', async () => {
@@ -30,9 +28,7 @@ describe('route guards', () => {
 
     renderApp('/login');
 
-    expect(
-      await screen.findByRole('heading', { name: 'My courses', level: 1 }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Courses', level: 1 })).toBeInTheDocument();
   });
 
   it('shows a not-found page for unknown URLs', async () => {
@@ -44,7 +40,7 @@ describe('route guards', () => {
   it('logs out from the user menu', async () => {
     signIn();
     const { user } = renderApp('/formacao');
-    await screen.findByRole('heading', { name: 'My courses', level: 1 });
+    await screen.findByRole('heading', { name: 'Courses', level: 1 });
 
     await user.click(screen.getByRole('button', { name: 'Account menu' }));
     await user.click(await screen.findByRole('menuitem', { name: 'Log out' }));

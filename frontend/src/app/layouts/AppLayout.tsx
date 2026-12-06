@@ -1,23 +1,14 @@
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink, Outlet } from 'react-router';
+import { Link, Outlet } from 'react-router';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Wordmark } from '@/components/Wordmark';
 import { toSiteLanguage } from '@/features/site';
-import { cn } from '@/lib/utils';
-import { useAuthStore } from '@/stores/auth-store';
 import { UserMenu } from './UserMenu';
-
-const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  cn(
-    'rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
-    isActive && 'bg-accent text-accent-foreground',
-  );
 
 /** Layout for logged-in pages: header with navigation + page content. */
 export function AppLayout() {
   const { t, i18n } = useTranslation();
-  const isAdmin = useAuthStore((state) => state.user?.role === 'ADMIN');
 
   return (
     <div className="min-h-svh bg-background">
@@ -33,17 +24,7 @@ export function AppLayout() {
           <Link to={`/${toSiteLanguage(i18n.language)}`} aria-label={t('nav.site')}>
             <Wordmark />
           </Link>
-          <nav aria-label={t('nav.main')} className="flex flex-1 gap-1">
-            <NavLink to="/formacao" className={navLinkClass}>
-              {t('nav.training')}
-            </NavLink>
-            {isAdmin && (
-              <NavLink to="/admin" className={navLinkClass}>
-                {t('nav.admin')}
-              </NavLink>
-            )}
-          </nav>
-          <div className="flex items-center gap-1">
+          <div className="ml-auto flex items-center gap-1">
             <LanguageSwitcher />
             <ThemeToggle />
             <UserMenu />

@@ -24,7 +24,7 @@ export const test = base.extend<Fixtures>({
   signedInPage: async ({ page, user }, use) => {
     await registerViaApi(page, user);
     await page.goto('/formacao');
-    await expect(page.getByRole('heading', { name: 'My courses', level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Courses', level: 1 })).toBeVisible();
     await use(page);
   },
 });

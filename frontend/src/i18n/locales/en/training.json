@@ -5,10 +5,11 @@
     "home": "Overview",
     "inProgress": "In progress",
     "completed": "Completed",
+    "admin": "Administration",
     "categories": "Categories"
   },
   "home": {
-    "title": "My courses",
+    "title": "Courses",
     "description": "Your WiseSafety training, by category.",
     "overall": "Overall progress",
     "continue": { "label": "Pick up where you left off", "action": "Continue" },

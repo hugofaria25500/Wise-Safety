@@ -41,8 +41,6 @@ describe('RegisterPage', () => {
 
     await fillForm(user);
 
-    expect(
-      await screen.findByRole('heading', { name: 'My courses', level: 1 }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Courses', level: 1 })).toBeInTheDocument();
   });
 });
