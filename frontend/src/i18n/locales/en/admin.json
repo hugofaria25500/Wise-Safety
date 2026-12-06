@@ -1,1 +1,49 @@
-{ "nav": { "label": "Administration sections", "organizations": "Organizations" } }
+{
+  "nav": {
+    "label": "Administration sections",
+    "menu": "Administration menu",
+    "overview": "Overview",
+    "users": "Users",
+    "organizations": "Organizations"
+  },
+  "overview": {
+    "title": "Administration",
+    "description": "A summary of accounts and activity.",
+    "stats": {
+      "users": "Users",
+      "active": "Active accounts",
+      "invited": "Invitations pending",
+      "organizations": "Organizations"
+    },
+    "recent": {
+      "title": "Recent activity",
+      "description": "The latest sign-ins.",
+      "all": "See all users"
+    }
+  },
+  "users": {
+    "title": "Users",
+    "description": "Everyone with access to the training area.",
+    "search": "Search users",
+    "searchPlaceholder": "Search by name or email",
+    "statusFilter": "Filter by status",
+    "allStatuses": "All statuses",
+    "status": {
+      "ACTIVE": "Active",
+      "INVITED": "Invited",
+      "DISABLED": "Disabled"
+    },
+    "columns": {
+      "name": "User",
+      "organization": "Organization",
+      "status": "Status",
+      "lastLogin": "Last sign-in"
+    },
+    "never": "Never",
+    "empty": {
+      "title": "No users found",
+      "description": "Try a different search or status."
+    }
+  },
+  "sampleData": "These figures are sample data until the accounts feature is built."
+}

@@ -1,1 +1,49 @@
-{ "nav": { "label": "Secções da administração", "organizations": "Organizações" } }
+{
+  "nav": {
+    "label": "Secções da administração",
+    "menu": "Menu da administração",
+    "overview": "Visão geral",
+    "users": "Utilizadores",
+    "organizations": "Organizações"
+  },
+  "overview": {
+    "title": "Administração",
+    "description": "Um resumo das contas e da atividade.",
+    "stats": {
+      "users": "Utilizadores",
+      "active": "Contas ativas",
+      "invited": "Convites pendentes",
+      "organizations": "Organizações"
+    },
+    "recent": {
+      "title": "Atividade recente",
+      "description": "Os últimos acessos.",
+      "all": "Ver todos os utilizadores"
+    }
+  },
+  "users": {
+    "title": "Utilizadores",
+    "description": "Todas as pessoas com acesso à área de formação.",
+    "search": "Pesquisar utilizadores",
+    "searchPlaceholder": "Pesquisar por nome ou email",
+    "statusFilter": "Filtrar por estado",
+    "allStatuses": "Todos os estados",
+    "status": {
+      "ACTIVE": "Ativo",
+      "INVITED": "Convidado",
+      "DISABLED": "Desativado"
+    },
+    "columns": {
+      "name": "Utilizador",
+      "organization": "Organização",
+      "status": "Estado",
+      "lastLogin": "Último acesso"
+    },
+    "never": "Nunca",
+    "empty": {
+      "title": "Nenhum utilizador encontrado",
+      "description": "Experimenta outra pesquisa ou estado."
+    }
+  },
+  "sampleData": "Estes valores são dados de exemplo até a gestão de contas estar construída."
+}
