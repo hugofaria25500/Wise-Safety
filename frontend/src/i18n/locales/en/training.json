@@ -1,10 +1,55 @@
 {
-  "myCourses": {
+  "nav": {
+    "label": "Training",
+    "menu": "Training menu",
+    "home": "Overview",
+    "inProgress": "In progress",
+    "completed": "Completed",
+    "categories": "Categories"
+  },
+  "home": {
     "title": "My courses",
-    "description": "Your WiseSafety training.",
+    "description": "Your WiseSafety training, by category.",
+    "overall": "Overall progress",
+    "continue": { "label": "Pick up where you left off", "action": "Continue" },
+    "allDone": {
+      "title": "You have finished everything",
+      "description": "Well done! New training will appear here."
+    },
+    "categories": "Categories"
+  },
+  "category": { "modules_one": "{{count}} module", "modules_other": "{{count}} modules" },
+  "module": { "partOf": "Part of:" },
+  "lesson": {
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "inModule": "Module: {{module}}",
+    "placeholder": "Sample video: the real lesson video arrives with the courses feature.",
+    "markDone": "Mark as completed",
+    "done": "Completed",
+    "next": "Next lesson",
+    "listLabel": "Lessons in this module"
+  },
+  "progress": { "lessonsDone": "{{done}} of {{total}} lessons" },
+  "status": { "completed": "Completed", "lessonCompleted": "Completed" },
+  "inProgress": {
+    "title": "In progress",
+    "description": "Modules you have started.",
     "empty": {
-      "title": "No courses yet",
-      "description": "When WiseSafety enrolls you in a course, it will appear here."
+      "title": "Nothing in progress",
+      "description": "Open a lesson from the overview and it will show up here."
     }
+  },
+  "completed": {
+    "title": "Completed",
+    "description": "Modules you have finished.",
+    "empty": {
+      "title": "No completed modules yet",
+      "description": "Finish all the lessons of a module and it will appear here."
+    }
+  },
+  "loadError": {
+    "title": "Could not load your training",
+    "message": "Check your connection and try again."
   }
 }

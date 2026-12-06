@@ -1,6 +1,6 @@
 import { expect, newUser, registerViaApi, test } from './fixtures';
 
-test('a new user registers and lands on an empty courses page', async ({ page }) => {
+test('a new user registers and lands on the training overview', async ({ page }) => {
   const user = newUser();
 
   await page.goto('/register');
@@ -11,7 +11,7 @@ test('a new user registers and lands on an empty courses page', async ({ page })
   await page.getByRole('button', { name: 'Create account' }).click();
 
   await expect(page).toHaveURL(/\/formacao$/);
-  await expect(page.getByText('No courses yet')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Segurança contra incêndio' }).first()).toBeVisible();
 });
 
 test('a user logs in, stays logged in after a reload, and logs out', async ({ page }) => {

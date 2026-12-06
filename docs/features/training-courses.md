@@ -1,11 +1,13 @@
-# Feature: Training courses, modules and videos
+# Feature: Training categories, modules and lessons
 
 - **Status:** Approved
 - **Owner:** Hugo Faria
 - **Date:** 2026-12-04
 
 ## 1. Goal
-WiseSafety staff build training courses (formações) out of reusable modules, upload the videos for each module and enroll trainees in courses.
+WiseSafety staff organise training into **categories** (âmbitos), each with **modules**, each with video **lessons**. A module can belong to several categories. Trainees browse them from a sidebar.
+
+> Update 2026-12-06: the structure is now Category → Module → Lesson (it was Course → Module → Video). The "Course" below plays the role of the category until the backend feature is written; see [ADR 0016](../adr/0016-training-structure-categories-modules-lessons.md). Enrollment is still per course in this spec; whether it becomes per category is decided when the backend is built. The mock trainee area (`frontend/src/features/training/`) shows every category to every user.
 
 ## 2. User stories
 - As an admin, I want to create a module with ordered videos and a question bank, so that I can reuse it in several courses.
@@ -23,6 +25,7 @@ WiseSafety staff build training courses (formações) out of reusable modules, u
   - Accepted upload: MP4 or MOV, max 4 GB.
   - Only `READY` videos count for a module.
   - A course can't be published while any of its modules has no `READY` video.
+- **Category (âmbito):** title, description, icon, ordered list of modules. A module can be in many categories; its lessons count towards the progress of each of them.
 - **Enrollment:** user + course, created by an admin. Enrolling twice does nothing. Unenrolling hides the course but keeps progress.
 - Changing a published course's module order or content applies to everyone immediately. Completed modules stay completed.
 - Deleting a module used by a course is blocked. Deleting a video that someone has watched is blocked: archive it instead.
@@ -59,9 +62,13 @@ WiseSafety staff build training courses (formações) out of reusable modules, u
 
 ## 7. UI
 - Admin `/admin/formacoes`, `/admin/modulos`: lists, editors with drag-and-drop ordering, video upload with a progress bar and processing status, storage-usage meter.
-- Trainee `/formacao`: "As minhas formações" cards with progress rings and a "Continuar" button.
-- Trainee `/formacao/cursos/:id`: module list (completed ✓, current, locked 🔒) with each module's videos and quiz.
-- Trainee `/formacao/videos/:id`: player ([Progress](training-progress.md)).
+- Trainee area `/formacao` has a sidebar (a collapsible menu on small screens): Overview, In progress, Completed, and one entry per category.
+- `/formacao`: "Continue" card with overall progress, then a card per category.
+- `/formacao/categorias/:id`: the category's modules with progress.
+- `/formacao/modulos/:id`: the module's lessons, and the categories it belongs to.
+- `/formacao/aulas/:id`: the player ([Progress](training-progress.md)) with the module's lessons beside it.
+- `/formacao/em-curso`, `/formacao/concluidas`: modules started / finished.
+- Status: the trainee area is built on mock data (localStorage progress); the API and real video come later.
 
 ## 8. Edge cases & errors
 - Upload interrupted → the video stays `UPLOADING`. The admin can retry, and stale uploads are cleaned up after 24 h.

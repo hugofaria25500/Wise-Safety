@@ -1,10 +1,55 @@
 {
-  "myCourses": {
+  "nav": {
+    "label": "Formação",
+    "menu": "Menu da formação",
+    "home": "Visão geral",
+    "inProgress": "Em curso",
+    "completed": "Concluídas",
+    "categories": "Categorias"
+  },
+  "home": {
     "title": "As minhas formações",
-    "description": "A tua formação na WiseSafety.",
+    "description": "A tua formação na WiseSafety, por categoria.",
+    "overall": "Progresso geral",
+    "continue": { "label": "Retoma onde ficaste", "action": "Continuar" },
+    "allDone": {
+      "title": "Concluíste tudo",
+      "description": "Parabéns! As novas formações vão aparecer aqui."
+    },
+    "categories": "Categorias"
+  },
+  "category": { "modules_one": "{{count}} módulo", "modules_other": "{{count}} módulos" },
+  "module": { "partOf": "Faz parte de:" },
+  "lesson": {
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "inModule": "Módulo: {{module}}",
+    "placeholder": "Vídeo de exemplo: o vídeo real chega com a funcionalidade de formações.",
+    "markDone": "Marcar como concluída",
+    "done": "Concluída",
+    "next": "Aula seguinte",
+    "listLabel": "Aulas deste módulo"
+  },
+  "progress": { "lessonsDone": "{{done}} de {{total}} aulas" },
+  "status": { "completed": "Concluído", "lessonCompleted": "Concluída" },
+  "inProgress": {
+    "title": "Em curso",
+    "description": "Os módulos que já começaste.",
     "empty": {
-      "title": "Ainda não tens formações",
-      "description": "Quando a WiseSafety te inscrever numa formação, ela aparece aqui."
+      "title": "Nada em curso",
+      "description": "Abre uma aula na visão geral e o módulo aparece aqui."
     }
+  },
+  "completed": {
+    "title": "Concluídas",
+    "description": "Os módulos que já terminaste.",
+    "empty": {
+      "title": "Ainda não concluíste nenhum módulo",
+      "description": "Termina todas as aulas de um módulo e ele aparece aqui."
+    }
+  },
+  "loadError": {
+    "title": "Não foi possível carregar a tua formação",
+    "message": "Verifica a ligação e tenta novamente."
   }
 }
