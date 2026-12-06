@@ -1,85 +1,70 @@
 # Feature: Training categories, modules and lessons
 
-- **Status:** Approved
+- **Status:** Approved (admin catalogue API implemented; videos, enrollment and the trainee API come next)
 - **Owner:** Hugo Faria
-- **Date:** 2026-12-04
+- **Date:** 2026-12-07
 
 ## 1. Goal
 WiseSafety staff organise training into **categories** (âmbitos), each with **modules**, each with video **lessons**. A module can belong to several categories. Trainees browse them from a sidebar.
 
-> Update 2026-12-06: the structure is now Category → Module → Lesson (it was Course → Module → Video). The "Course" below plays the role of the category until the backend feature is written; see [ADR 0016](../adr/0016-training-structure-categories-modules-lessons.md). Enrollment is still per course in this spec; whether it becomes per category is decided when the backend is built. The mock trainee area (`frontend/src/features/training/`) shows every category to every user.
+> History: this replaces the earlier Course → Module → Video structure, see [ADR 0016](../adr/0016-training-structure-categories-modules-lessons.md). Videos are stored as MP4 files, see [ADR 0018](../adr/0018-mp4-videos-without-transcoding.md).
 
 ## 2. User stories
-- As an admin, I want to create a module with ordered videos and a question bank, so that I can reuse it in several courses.
-- As an admin, I want to create a course by picking modules and ordering them.
-- As an admin, I want to upload a video and see when it is ready to watch.
-- As an admin, I want to enroll trainees (one by one or a whole organization) in a course.
-- As a trainee, I want to see the courses I'm enrolled in and open the next thing to do.
+- As an admin, I want to create a category and choose its modules and their order.
+- As an admin, I want to create a module and add, edit, delete and order its lessons.
+- As an admin, I want to upload a video for a lesson and see when it is ready.
+- As a trainee, I want to browse the published categories, open a module and watch its lessons.
 
 ## 3. Business rules
-- **Module:** title (max 160), description (max 2000), ordered videos, and a quiz config ([Quizzes](training-quizzes.md)). A module can belong to **many courses**.
-- **Course:** title, description, cover image, status `DRAFT` | `PUBLISHED` | `ARCHIVED`, ordered list of modules, optional final exam config.
-  - Trainees only see `PUBLISHED` courses.
-  - `ARCHIVED` courses stay visible to trainees already enrolled but accept no new enrollments.
-- **Video:** title, description, duration (read from the file), status `UPLOADING` | `PROCESSING` | `READY` | `FAILED`. Upload and processing follow [ADR 0006](../adr/0006-video-storage-and-delivery.md).
-  - Accepted upload: MP4 or MOV, max 4 GB.
-  - Only `READY` videos count for a module.
-  - A course can't be published while any of its modules has no `READY` video.
-- **Category (âmbito):** title, description, icon, ordered list of modules. A module can be in many categories; its lessons count towards the progress of each of them.
-- **Enrollment:** user + course, created by an admin. Enrolling twice does nothing. Unenrolling hides the course but keeps progress.
-- Changing a published course's module order or content applies to everyone immediately. Completed modules stay completed.
-- Deleting a module used by a course is blocked. Deleting a video that someone has watched is blocked: archive it instead.
+- **Category (âmbito):** title (max 160), description (max 2000), icon (`FIRE` | `EVENTS` | `FIRST_AID` | `BUILDINGS`), status `DRAFT` | `PUBLISHED`, and an ordered list of modules. Each module appears at most once in a category. Trainees only see `PUBLISHED` categories.
+- **Module:** title (max 160), description (max 2000). It can be in many categories; its lessons count towards the progress of each of them.
+- **Lesson:** title (max 160), description (max 2000), position inside its module, and a duration that is empty until a video is attached. A lesson belongs to exactly one module. New lessons go to the end; the admin sets the order by sending the full list of lesson ids.
+- **Video** (step 3): MP4 only, uploaded straight to the storage with a presigned URL, played back with a short-lived presigned URL. Maximum size is set in configuration.
+- Deleting a category keeps its modules. Deleting a module deletes its lessons, and is refused (422 `module.inUse`) while any category includes it.
+- Deleting a lesson closes the gap in the module's order.
+- Updates carry the `version` the client saw; an old version returns 409.
+- Enrollment per user or organization is decided later (see [Training accounts](training-accounts.md)). Until then every signed-in user sees every published category.
 
 ## 4. Permissions
 | Action | Who |
 |---|---|
-| Create / edit / publish courses, modules, videos | ADMIN |
-| Enroll / unenroll | ADMIN |
-| See a course, its modules and stream its videos | Enrolled USER (others get 404) |
+| Create / edit / delete / order categories, modules, lessons | ADMIN |
+| See published categories, modules and lessons, stream videos | Signed-in user |
 
 ## 5. Data model
 | Table | Key fields |
 |---|---|
-| courses | title, description, cover_image_key, status, final_exam_question_count (nullable = no final exam) |
-| modules | title, description, quiz_question_count |
-| course_modules | course_id, module_id, position — unique (course_id, module_id) and (course_id, position) |
-| videos | module_id, position, title, description, duration_seconds, status, storage_prefix, size_bytes |
-| video_jobs | video_id, status, attempts, error, started_at, finished_at |
-| enrollments | user_id, course_id, enrolled_at, enrolled_by — unique (user_id, course_id) |
+| training_categories | title, description, icon, status |
+| training_modules | title, description |
+| training_category_modules | category_id, position, module_id (module FK is RESTRICT) |
+| training_lessons | module_id, position, title, description, duration_seconds (nullable) |
 
-## 6. API
+## 6. API (admin, all under `/api/v1/admin`)
 | Method | Path | Notes |
 |---|---|---|
-| CRUD | /api/v1/admin/courses, /admin/modules | ADMIN |
-| PUT | /api/v1/admin/courses/{id}/modules | Replace the ordered module list |
-| POST | /api/v1/admin/modules/{id}/videos | Create a video and return presigned multipart upload URLs |
-| POST | /api/v1/admin/videos/{id}/upload-complete | Finish the multipart upload and queue transcoding |
-| POST/DELETE | /api/v1/admin/courses/{id}/enrollments | Body: userIds or organizationId |
-| GET | /api/v1/admin/storage-usage | Bytes used vs 10 GB |
-| GET | /api/v1/courses | Trainee: own enrolled courses with progress |
-| GET | /api/v1/courses/{id} | Trainee: modules, videos, lock state, progress |
-| GET | /api/v1/videos/{id}/playback | Trainee: playlist URL with presigned segments; 403 `video.locked` if not unlocked |
+| GET, POST | /categories | List (filters `status`, `q`) and create. Create takes `moduleIds` in order |
+| GET, PUT, DELETE | /categories/{id} | PUT replaces everything, including `moduleIds` |
+| GET, POST | /modules | List (filter `q`) with lessons and `categoryIds`; create |
+| GET, PUT, DELETE | /modules/{id} | Delete: 422 `module.inUse` |
+| POST | /modules/{moduleId}/lessons | Add a lesson at the end |
+| PUT | /modules/{moduleId}/lesson-order | Body `lessonIds`: every lesson once, else 422 `module.invalidLessonOrder` |
+| PUT, DELETE | /lessons/{id} | Edit, delete |
+
+Error codes: `category.notFound`, `module.notFound`, `lesson.notFound`, `category.unknownModule` (422), `category.duplicateModules` (422), `module.inUse` (422).
+Planned next: video upload (`POST /lessons/{id}/video`...) and the trainee read API (`GET /categories`, `GET /modules/{id}`, `GET /lessons/{id}/playback`).
 
 ## 7. UI
-- Admin `/admin/formacoes`, `/admin/modulos`: lists, editors with drag-and-drop ordering, video upload with a progress bar and processing status, storage-usage meter.
-- Trainee area `/formacao` has a sidebar (a collapsible menu on small screens): Overview, In progress, Completed, and one entry per category.
-- `/formacao`: "Continue" card with overall progress, then a card per category.
-- `/formacao/categorias/:id`: the category's modules with progress.
-- `/formacao/modulos/:id`: the module's lessons, and the categories it belongs to.
-- `/formacao/aulas/:id`: the player ([Progress](training-progress.md)) with the module's lessons beside it.
-- `/formacao/em-curso`, `/formacao/concluidas`: modules started / finished.
-- Status: the trainee area is built on mock data (localStorage progress); the API and real video come later.
+- Admin "Formações" section in the admin sidebar: categories, modules, lessons, video upload with a progress bar (step 2 and 3).
+- Trainee area `/formacao` as today: overview, in progress, completed, one entry per category; `/formacao/categorias/:id`, `/formacao/modulos/:id`, `/formacao/aulas/:id`.
+- Status: the trainee area is built on mock data (localStorage progress) until step 4.
 
 ## 8. Edge cases & errors
-- Upload interrupted → the video stays `UPLOADING`. The admin can retry, and stale uploads are cleaned up after 24 h.
-- Transcoding fails → `FAILED` with the reason. The admin can re-upload.
-- Storage would exceed 10 GB → a warning before upload, not a block (the cost past 10 GB is cents).
+- Upload interrupted → the lesson keeps no video; the admin retries.
+- Two admins edit the same item → the second save gets 409 and reloads.
 
 ## 9. Tests
-- Unit: publish rules, ordering, enrollment idempotency.
-- Integration: admin CRUD + security; trainee sees only enrolled + published; playback 403/404 rules; presigned upload against MinIO (Testcontainers).
-- Transcoding: one integration test with a tiny sample video through real ffmpeg.
-- E2E: admin creates module + course + uploads a small video → trainee enrolled sees and plays it.
+- Integration (`TrainingCatalogIT`): every endpoint 401 and 403, CRUD, ordering, shared modules, delete rules, stale versions.
+- Frontend and E2E tests arrive with the admin screens.
 
 ## 10. Out of scope
-Subtitles (can be added to HLS later), downloadable attachments, prerequisites between courses, multiple admins editing the same course at once.
+Subtitles, downloadable attachments, prerequisites, multiple admins editing live, quizzes ([Quizzes](training-quizzes.md)), transcoding to HLS.
