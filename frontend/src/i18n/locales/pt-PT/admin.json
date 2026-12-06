@@ -12,7 +12,7 @@
     "stats": {
       "users": "Utilizadores",
       "active": "Contas ativas",
-      "invited": "À espera do convite",
+      "invited": "Convites pendentes",
       "organizations": "Organizações"
     },
     "recent": {
@@ -28,7 +28,11 @@
     "searchPlaceholder": "Pesquisar por nome ou email",
     "statusFilter": "Filtrar por estado",
     "allStatuses": "Todos os estados",
-    "status": { "ACTIVE": "Ativo", "INVITED": "Convidado", "DISABLED": "Desativado" },
+    "status": {
+      "ACTIVE": "Ativo",
+      "INVITED": "Convidado",
+      "DISABLED": "Desativado"
+    },
     "columns": {
       "name": "Utilizador",
       "organization": "Organização",
@@ -40,5 +44,6 @@
       "title": "Nenhum utilizador encontrado",
       "description": "Experimenta outra pesquisa ou estado."
     }
-  }
+  },
+  "sampleData": "Estes valores são dados de exemplo até a gestão de contas estar construída."
 }

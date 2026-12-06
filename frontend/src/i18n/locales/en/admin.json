@@ -12,7 +12,7 @@
     "stats": {
       "users": "Users",
       "active": "Active accounts",
-      "invited": "Waiting for the invitation",
+      "invited": "Invitations pending",
       "organizations": "Organizations"
     },
     "recent": {
@@ -28,7 +28,11 @@
     "searchPlaceholder": "Search by name or email",
     "statusFilter": "Filter by status",
     "allStatuses": "All statuses",
-    "status": { "ACTIVE": "Active", "INVITED": "Invited", "DISABLED": "Disabled" },
+    "status": {
+      "ACTIVE": "Active",
+      "INVITED": "Invited",
+      "DISABLED": "Disabled"
+    },
     "columns": {
       "name": "User",
       "organization": "Organization",
@@ -36,6 +40,10 @@
       "lastLogin": "Last sign-in"
     },
     "never": "Never",
-    "empty": { "title": "No users found", "description": "Try a different search or status." }
-  }
+    "empty": {
+      "title": "No users found",
+      "description": "Try a different search or status."
+    }
+  },
+  "sampleData": "These figures are sample data until the accounts feature is built."
 }

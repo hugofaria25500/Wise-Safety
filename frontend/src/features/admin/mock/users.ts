@@ -1,87 +1,81 @@
 export type UserStatus = 'ACTIVE' | 'INVITED' | 'DISABLED';
 
+export const USER_STATUSES: UserStatus[] = ['ACTIVE', 'INVITED', 'DISABLED'];
+
 export type AdminUser = {
   id: string;
   name: string;
   email: string;
   organization: string;
-  role: 'ADMIN' | 'USER';
   status: UserStatus;
   /** ISO date-time, or null if the person never signed in. */
   lastLoginAt: string | null;
 };
 
-// Mock until the users API exists (docs/features/training-accounts.md).
+// Sample data until the users API exists (docs/features/training-accounts.md). Names and
+// organizations are made up on purpose; the pages say these are samples.
 export const MOCK_USERS: AdminUser[] = [
   {
     id: '1',
-    name: 'Hugo Faria',
+    name: 'Admin WiseSafety',
     email: 'admin@example.com',
     organization: 'WiseSafety',
-    role: 'ADMIN',
     status: 'ACTIVE',
     lastLoginAt: '2026-12-06T09:12:00Z',
   },
   {
     id: '2',
-    name: 'Demo Formando',
+    name: 'Formando Demo',
     email: 'demo@example.com',
     organization: 'WiseSafety',
-    role: 'USER',
     status: 'ACTIVE',
     lastLoginAt: '2026-12-05T16:40:00Z',
   },
   {
     id: '3',
-    name: 'Marta Sousa',
-    email: 'marta.sousa@altice-arena.example',
-    organization: 'Altice Arena',
-    role: 'USER',
+    name: 'Ana Exemplo',
+    email: 'ana@empresa-exemplo.example',
+    organization: 'Empresa Exemplo',
     status: 'ACTIVE',
     lastLoginAt: '2026-12-04T11:05:00Z',
   },
   {
     id: '4',
-    name: 'Rui Almeida',
-    email: 'rui.almeida@ccb.example',
-    organization: 'Centro Cultural de Belém',
-    role: 'USER',
+    name: 'Bruno Teste',
+    email: 'bruno@empresa-exemplo.example',
+    organization: 'Empresa Exemplo',
     status: 'ACTIVE',
     lastLoginAt: '2026-11-28T08:30:00Z',
   },
   {
     id: '5',
-    name: 'Inês Carvalho',
-    email: 'ines.carvalho@nova.example',
-    organization: 'Universidade Nova',
-    role: 'USER',
+    name: 'Carla Modelo',
+    email: 'carla@universidade-exemplo.example',
+    organization: 'Universidade Exemplo',
     status: 'INVITED',
     lastLoginAt: null,
   },
   {
     id: '6',
-    name: 'Pedro Gomes',
-    email: 'pedro.gomes@nova.example',
-    organization: 'Universidade Nova',
-    role: 'USER',
+    name: 'Diogo Amostra',
+    email: 'diogo@universidade-exemplo.example',
+    organization: 'Universidade Exemplo',
     status: 'INVITED',
     lastLoginAt: null,
   },
   {
     id: '7',
-    name: 'Joana Ribeiro',
-    email: 'joana.ribeiro@rockinrio.example',
-    organization: 'Rock in Rio',
-    role: 'USER',
+    name: 'Eva Ficticia',
+    email: 'eva@evento-exemplo.example',
+    organization: 'Evento Exemplo',
     status: 'DISABLED',
     lastLoginAt: '2026-09-14T10:20:00Z',
   },
   {
     id: '8',
-    name: 'Tiago Lopes',
-    email: 'tiago.lopes@ccb.example',
-    organization: 'Centro Cultural de Belém',
-    role: 'USER',
+    name: 'Filipe Demonstracao',
+    email: 'filipe@empresa-exemplo.example',
+    organization: 'Empresa Exemplo',
     status: 'ACTIVE',
     lastLoginAt: '2026-12-02T17:55:00Z',
   },

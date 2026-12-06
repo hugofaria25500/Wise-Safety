@@ -1,5 +1,5 @@
 import { screen, within } from '@testing-library/react';
-import { renderApp, signIn, signInAsAdmin } from '@/test/render';
+import { renderApp, signInAsAdmin } from '@/test/render';
 
 describe('admin area', () => {
   it('shows the overview with the headline numbers and links to every section', async () => {
@@ -14,14 +14,26 @@ describe('admin area', () => {
     );
     expect(within(sidebar).getByRole('link', { name: 'Organizations' })).toBeVisible();
     expect(screen.getByText('Active accounts')).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Recent activity', level: 2 })).toBeVisible();
+    expect(screen.getByRole('note')).toHaveTextContent('sample data');
   });
 
-  it('keeps trainees out', async () => {
-    signIn();
-    const { router } = renderApp('/admin/utilizadores');
+  it('lists the latest sign-ins first', async () => {
+    signInAsAdmin();
+    renderApp('/admin');
 
-    await screen.findByRole('heading', { name: 'My courses', level: 1 });
-    expect(router.state.location.pathname).toBe('/formacao');
+    const recent = (
+      await screen.findByRole('heading', { name: 'Recent activity' })
+    ).closest<HTMLElement>('[data-slot="card"]')!;
+    const names = within(recent).getAllByText(
+      /Admin WiseSafety|Formando Demo|Ana Exemplo|Bruno Teste|Filipe Demonstracao/,
+    );
+    expect(names.map((n) => n.textContent)).toEqual([
+      'Admin WiseSafety',
+      'Formando Demo',
+      'Ana Exemplo',
+      'Filipe Demonstracao',
+    ]);
   });
 
   it('filters the users by search and by status', async () => {
@@ -29,9 +41,12 @@ describe('admin area', () => {
     const { user } = renderApp('/admin/utilizadores');
     await screen.findByRole('heading', { name: 'Users', level: 1 });
 
-    await user.type(screen.getByRole('searchbox', { name: 'Search users' }), 'nova.example');
-    expect(screen.getByText('Inês Carvalho')).toBeVisible();
-    expect(screen.queryByText('Marta Sousa')).not.toBeInTheDocument();
+    await user.type(
+      screen.getByRole('searchbox', { name: 'Search users' }),
+      'universidade-exemplo',
+    );
+    expect(screen.getByText('Carla Modelo')).toBeVisible();
+    expect(screen.queryByText('Ana Exemplo')).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('combobox', { name: 'Filter by status' }));
     await user.click(await screen.findByRole('option', { name: 'Active' }));

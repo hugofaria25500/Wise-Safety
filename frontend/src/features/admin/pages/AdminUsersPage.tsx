@@ -1,5 +1,5 @@
 import { SearchIcon, SearchXIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
@@ -21,22 +21,23 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { formatDate } from '@/lib/format';
+import { SampleDataNotice } from '../components/SampleDataNotice';
 import { UserStatusBadge } from '../components/UserStatusBadge';
-import { MOCK_USERS, type UserStatus } from '../mock/users';
+import { useUserFilters } from '../hooks/useUserFilters';
+import { MOCK_USERS, USER_STATUSES, type UserStatus } from '../mock/users';
 
 const ALL = 'ALL';
-const STATUSES: UserStatus[] = ['ACTIVE', 'INVITED', 'DISABLED'];
 
-/** The accounts, with search and a status filter. Mock data until the users API exists. */
+/** The accounts, with search and a status filter. Sample data until the users API exists. */
 export function AdminUsersPage() {
   const { t, i18n } = useTranslation('admin');
-  const [search, setSearch] = useState('');
-  const [status, setStatus] = useState<string>(ALL);
+  const { filters, setFilters } = useUserFilters();
+  const searchId = useId();
 
-  const query = search.trim().toLowerCase();
+  const query = filters.q.trim().toLowerCase();
   const users = MOCK_USERS.filter(
     (user) =>
-      (status === ALL || user.status === status) &&
+      (filters.status === undefined || user.status === filters.status) &&
       (query === '' ||
         user.name.toLowerCase().includes(query) ||
         user.email.toLowerCase().includes(query)),
@@ -45,9 +46,10 @@ export function AdminUsersPage() {
   return (
     <>
       <PageHeader title={t('users.title')} description={t('users.description')} />
+      <SampleDataNotice />
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Label htmlFor="user-search" className="sr-only">
+          <Label htmlFor={searchId} className="sr-only">
             {t('users.search')}
           </Label>
           <SearchIcon
@@ -55,23 +57,28 @@ export function AdminUsersPage() {
             aria-hidden
           />
           <Input
-            id="user-search"
+            id={searchId}
             type="search"
             className="pl-8"
             placeholder={t('users.searchPlaceholder')}
-            value={search}
+            value={filters.q}
             onChange={(event) => {
-              setSearch(event.target.value);
+              setFilters({ q: event.target.value });
             }}
           />
         </div>
-        <Select value={status} onValueChange={setStatus}>
+        <Select
+          value={filters.status ?? ALL}
+          onValueChange={(value) => {
+            setFilters({ status: value === ALL ? undefined : (value as UserStatus) });
+          }}
+        >
           <SelectTrigger className="sm:w-48" aria-label={t('users.statusFilter')}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={ALL}>{t('users.allStatuses')}</SelectItem>
-            {STATUSES.map((value) => (
+            {USER_STATUSES.map((value) => (
               <SelectItem key={value} value={value}>
                 {t(`users.status.${value}`)}
               </SelectItem>

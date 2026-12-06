@@ -4,20 +4,25 @@ import { Link } from 'react-router';
 import { PageHeader } from '@/components/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { formatDate } from '@/lib/format';
+import { SampleDataNotice } from '../components/SampleDataNotice';
 import { StatCard } from '../components/StatCard';
 import { UserStatusBadge } from '../components/UserStatusBadge';
-import { MOCK_USERS } from '../mock/users';
+import { MOCK_USERS, type UserStatus } from '../mock/users';
 
 /** Landing page of the admin area: headline numbers and the latest sign-ins. Mock data for now. */
 export function AdminOverviewPage() {
   const { t, i18n } = useTranslation('admin');
-  const countByStatus = (status: string) => MOCK_USERS.filter((u) => u.status === status).length;
+  const countByStatus = (status: UserStatus) =>
+    MOCK_USERS.filter((u) => u.status === status).length;
   const organizations = new Set(MOCK_USERS.map((user) => user.organization)).size;
-  const recent = MOCK_USERS.filter((user) => user.lastLoginAt).slice(0, 4);
+  const recent = MOCK_USERS.filter((user) => user.lastLoginAt)
+    .sort((a, b) => (b.lastLoginAt ?? '').localeCompare(a.lastLoginAt ?? ''))
+    .slice(0, 4);
 
   return (
     <>
       <PageHeader title={t('overview.title')} description={t('overview.description')} />
+      <SampleDataNotice />
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <li>
           <StatCard icon={UsersIcon} label={t('overview.stats.users')} value={MOCK_USERS.length} />
@@ -46,7 +51,9 @@ export function AdminOverviewPage() {
       </ul>
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">{t('overview.recent.title')}</CardTitle>
+          <CardTitle className="text-lg">
+            <h2>{t('overview.recent.title')}</h2>
+          </CardTitle>
           <CardDescription>{t('overview.recent.description')}</CardDescription>
         </CardHeader>
         <CardContent>
