@@ -1,0 +1,98 @@
+{
+  "title": "Courses",
+  "description": "Build the catalogue trainees see: categories, their modules and the lessons in each module.",
+  "categories": {
+    "title": "Categories",
+    "new": "New category",
+    "createTitle": "New category",
+    "editTitle": "Edit category",
+    "table": {
+      "title": "Category",
+      "status": "Status",
+      "modules": "Modules"
+    },
+    "empty": {
+      "title": "No categories yet",
+      "description": "Create a category to group modules by scope."
+    },
+    "delete": {
+      "title": "Delete {{name}}?",
+      "description": "Its modules are kept. Trainees will no longer see this category."
+    }
+  },
+  "modules": {
+    "title": "Modules",
+    "new": "New module",
+    "createTitle": "New module",
+    "editTitle": "Edit module",
+    "table": {
+      "title": "Module",
+      "lessons": "Lessons",
+      "categories": "Categories"
+    },
+    "empty": {
+      "title": "No modules yet",
+      "description": "Create a module, then add its lessons."
+    },
+    "delete": {
+      "title": "Delete {{name}}?",
+      "description": "The module and all its lessons are deleted. A module that a category still includes can't be deleted."
+    }
+  },
+  "modulePage": {
+    "back": "Back to courses",
+    "edit": "Edit module"
+  },
+  "lessons": {
+    "title": "Lessons",
+    "new": "New lesson",
+    "createTitle": "New lesson",
+    "editTitle": "Edit lesson",
+    "moveUp": "Move {{name}} up",
+    "moveDown": "Move {{name}} down",
+    "empty": {
+      "title": "No lessons yet",
+      "description": "Add the first lesson of this module."
+    },
+    "delete": {
+      "title": "Delete {{name}}?",
+      "description": "This lesson is deleted for good."
+    }
+  },
+  "form": {
+    "description": "Fill in the details below.",
+    "title": "Title",
+    "descriptionLabel": "Description",
+    "icon": "Icon",
+    "status": "Status",
+    "modules": "Modules (in the order trainees see them)",
+    "noModules": "No modules yet.",
+    "addModule": "Add a module",
+    "moveUp": "Move {{title}} up",
+    "moveDown": "Move {{title}} down",
+    "removeModule": "Remove {{title}}"
+  },
+  "icon": {
+    "FIRE": "Fire",
+    "EVENTS": "Events",
+    "FIRST_AID": "First aid",
+    "BUILDINGS": "Buildings"
+  },
+  "status": {
+    "DRAFT": "Draft",
+    "PUBLISHED": "Published"
+  },
+  "table": {
+    "actions": "Actions",
+    "edit": "Edit {{name}}",
+    "delete": "Delete {{name}}"
+  },
+  "delete": {
+    "confirm": "Delete"
+  },
+  "toast": {
+    "created": "Created.",
+    "updated": "Saved.",
+    "deleted": "Deleted."
+  }
+}

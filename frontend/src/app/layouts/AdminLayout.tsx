@@ -1,4 +1,10 @@
-import { BuildingIcon, GraduationCapIcon, LayoutDashboardIcon, UsersIcon } from 'lucide-react';
+import {
+  BuildingIcon,
+  GraduationCapIcon,
+  LayoutDashboardIcon,
+  LibraryIcon,
+  UsersIcon,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
 import { SidebarLayout } from '@/components/SidebarLayout';
@@ -24,6 +30,12 @@ export function AdminLayout() {
               <NavLink to="/admin/utilizadores" className={sidebarLinkClass} onClick={closeMenu}>
                 <UsersIcon className="size-4" aria-hidden />
                 {t('nav.users')}
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/admin/formacoes" className={sidebarLinkClass} onClick={closeMenu}>
+                <LibraryIcon className="size-4" aria-hidden />
+                {t('nav.training')}
               </NavLink>
             </li>
             <li>

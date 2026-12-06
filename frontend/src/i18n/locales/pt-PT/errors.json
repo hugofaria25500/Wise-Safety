@@ -76,5 +76,48 @@
     "version": {
       "required": "Falta a versão. Recarregue a página."
     }
+  },
+  "category": {
+    "notFound": "Esta categoria já não existe.",
+    "unknownModule": "Um dos módulos escolhidos já não existe.",
+    "duplicateModules": "Um módulo só pode aparecer uma vez numa categoria.",
+    "title": {
+      "required": "Indica um título.",
+      "tooLong": "O título é demasiado longo (máximo 160 caracteres)."
+    },
+    "description": {
+      "required": "Indica uma descrição.",
+      "tooLong": "A descrição é demasiado longa (máximo 2000 caracteres)."
+    },
+    "icon": {
+      "required": "Escolhe um ícone."
+    },
+    "status": {
+      "required": "Escolhe um estado."
+    }
+  },
+  "module": {
+    "notFound": "Este módulo já não existe.",
+    "inUse": "Uma categoria ainda inclui este módulo. Remove-o primeiro da categoria.",
+    "invalidLessonOrder": "As aulas mudaram entretanto. Recarrega e tenta de novo.",
+    "title": {
+      "required": "Indica um título.",
+      "tooLong": "O título é demasiado longo (máximo 160 caracteres)."
+    },
+    "description": {
+      "required": "Indica uma descrição.",
+      "tooLong": "A descrição é demasiado longa (máximo 2000 caracteres)."
+    }
+  },
+  "lesson": {
+    "notFound": "Esta aula já não existe.",
+    "title": {
+      "required": "Indica um título.",
+      "tooLong": "O título é demasiado longo (máximo 160 caracteres)."
+    },
+    "description": {
+      "required": "Indica uma descrição.",
+      "tooLong": "A descrição é demasiado longa (máximo 2000 caracteres)."
+    }
   }
 }

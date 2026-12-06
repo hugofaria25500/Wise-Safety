@@ -76,5 +76,48 @@
     "version": {
       "required": "The version is missing. Reload the page."
     }
+  },
+  "category": {
+    "notFound": "This category no longer exists.",
+    "unknownModule": "One of the chosen modules no longer exists.",
+    "duplicateModules": "A module can only appear once in a category.",
+    "title": {
+      "required": "Enter a title.",
+      "tooLong": "The title is too long (160 characters at most)."
+    },
+    "description": {
+      "required": "Enter a description.",
+      "tooLong": "The description is too long (2000 characters at most)."
+    },
+    "icon": {
+      "required": "Choose an icon."
+    },
+    "status": {
+      "required": "Choose a status."
+    }
+  },
+  "module": {
+    "notFound": "This module no longer exists.",
+    "inUse": "A category still includes this module. Remove it from the category first.",
+    "invalidLessonOrder": "The lessons changed meanwhile. Reload and try again.",
+    "title": {
+      "required": "Enter a title.",
+      "tooLong": "The title is too long (160 characters at most)."
+    },
+    "description": {
+      "required": "Enter a description.",
+      "tooLong": "The description is too long (2000 characters at most)."
+    }
+  },
+  "lesson": {
+    "notFound": "This lesson no longer exists.",
+    "title": {
+      "required": "Enter a title.",
+      "tooLong": "The title is too long (160 characters at most)."
+    },
+    "description": {
+      "required": "Enter a description.",
+      "tooLong": "The description is too long (2000 characters at most)."
+    }
   }
 }
