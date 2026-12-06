@@ -10,12 +10,41 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.ResultActions;
 import pt.wisesafety.support.IntegrationTest;
 
 class AuthControllerIT extends IntegrationTest {
+
+  @Autowired private JdbcTemplate jdbc;
+
+  @Test
+  void loggingInDoesNotChangeTheAccountVersion() throws Exception {
+    // Two logins at once must not clash: the login time is written without bumping the version.
+    String email = uniqueEmail();
+    register(email);
+    Long before =
+        jdbc.queryForObject("select version from users where email = ?", Long.class, email);
+
+    for (int attempt = 0; attempt < 2; attempt++) {
+      mockMvc
+          .perform(
+              post("/api/v1/auth/login")
+                  .contentType(MediaType.APPLICATION_JSON)
+                  .content("{\"email\": \"%s\", \"password\": \"%s\"}".formatted(email, PASSWORD)))
+          .andExpect(status().isOk());
+    }
+
+    assertThat(jdbc.queryForObject("select version from users where email = ?", Long.class, email))
+        .isEqualTo(before);
+    assertThat(
+            jdbc.queryForObject(
+                "select last_login_at from users where email = ?", java.sql.Timestamp.class, email))
+        .isNotNull();
+  }
 
   @Test
   void registerReturnsTokenUserAndSecureRefreshCookie() throws Exception {
