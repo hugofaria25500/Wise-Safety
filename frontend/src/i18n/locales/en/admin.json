@@ -15,9 +15,10 @@
       "invited": "Invitations pending",
       "organizations": "Organizations"
     },
-    "recent": {
-      "title": "Recent activity",
-      "description": "The latest sign-ins.",
+    "pending": {
+      "title": "Pending invitations",
+      "description": "People who were invited and have not accepted yet.",
+      "empty": "No pending invitations.",
       "all": "See all users"
     }
   },
@@ -37,13 +38,50 @@
       "name": "User",
       "organization": "Organization",
       "status": "Status",
-      "lastLogin": "Last sign-in"
+      "lastLogin": "Last sign-in",
+      "actions": "Actions"
     },
     "never": "Never",
     "empty": {
       "title": "No users found",
       "description": "Try a different search or status."
+    },
+    "invite": "Invite user",
+    "loading": "Loading users",
+    "expires": "Expires {{date}}",
+    "none": {
+      "title": "No users yet"
+    },
+    "actions": {
+      "resend": "Resend the invitation to {{name}}",
+      "deactivate": "Deactivate {{name}}",
+      "reactivate": "Reactivate {{name}}"
     }
   },
-  "sampleData": "These figures are sample data until the accounts feature is built."
+  "invite": {
+    "title": "Invite a user",
+    "description": "They receive an email with a link. The access becomes valid when they accept it, within 72 hours.",
+    "name": "Name",
+    "email": "Email",
+    "organization": "Organization",
+    "noOrganization": "No organization",
+    "language": "Email language",
+    "languages": {
+      "pt-PT": "Português",
+      "en": "English"
+    },
+    "submit": "Send invitation"
+  },
+  "deactivate": {
+    "title": "Deactivate {{name}}?",
+    "description": "They lose access right away. Their progress is kept and you can reactivate the account later.",
+    "confirm": "Deactivate"
+  },
+  "toast": {
+    "invited": "Invitation sent to {{email}}.",
+    "createdActive": "Account for {{email}} created and active (invitation emails are off).",
+    "resent": "New invitation sent to {{email}}.",
+    "deactivated": "{{email}} was deactivated.",
+    "reactivated": "{{email}} was reactivated."
+  }
 }

@@ -1,8 +1,12 @@
-import { SearchIcon, SearchXIcon } from 'lucide-react';
-import { useId } from 'react';
+import { SearchIcon, SearchXIcon, UserPlusIcon, UsersIcon } from 'lucide-react';
+import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { AdminUserResponse, ListUsersStatus } from '@/api/generated/model';
 import { EmptyState } from '@/components/EmptyState';
+import { ErrorState } from '@/components/ErrorState';
 import { PageHeader } from '@/components/PageHeader';
+import { Pagination } from '@/components/Pagination';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -12,41 +16,54 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
-import { formatDate } from '@/lib/format';
-import { SampleDataNotice } from '../components/SampleDataNotice';
-import { UserStatusBadge } from '../components/UserStatusBadge';
-import { useUserFilters } from '../hooks/useUserFilters';
-import { MOCK_USERS, USER_STATUSES, type UserStatus } from '../mock/users';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { useErrorMessage } from '@/hooks/useErrorMessage';
+import { DeactivateUserDialog } from '../components/DeactivateUserDialog';
+import { InviteUserDialog } from '../components/InviteUserDialog';
+import { UserTable } from '../components/UserTable';
+import { USER_STATUSES, useUserFilters } from '../hooks/useUserFilters';
+import { useReactivateUser, useResendInvitation, useUsers } from '../hooks/useUsers';
 
 const ALL = 'ALL';
 
-/** The accounts, with search and a status filter. Sample data until the users API exists. */
+/** The accounts: search, status filter, invite, resend, deactivate and reactivate. */
 export function AdminUsersPage() {
-  const { t, i18n } = useTranslation('admin');
-  const { filters, setFilters } = useUserFilters();
+  const { t } = useTranslation('admin');
+  const { t: tc } = useTranslation();
+  const errorMessage = useErrorMessage();
   const searchId = useId();
+  const { filters, setFilters, hasActiveFilters } = useUserFilters();
+  const users = useUsers(filters);
+  const resend = useResendInvitation();
+  const reactivate = useReactivateUser();
+  const [isInviteOpen, setIsInviteOpen] = useState(false);
+  const [toDeactivate, setToDeactivate] = useState<AdminUserResponse>();
 
-  const query = filters.q.trim().toLowerCase();
-  const users = MOCK_USERS.filter(
-    (user) =>
-      (filters.status === undefined || user.status === filters.status) &&
-      (query === '' ||
-        user.name.toLowerCase().includes(query) ||
-        user.email.toLowerCase().includes(query)),
-  );
+  // Typing updates the URL only after a short pause.
+  const [search, setSearch] = useState(filters.q);
+  const debouncedSearch = useDebouncedValue(search);
+  const isSettled = debouncedSearch === search;
+  useEffect(() => {
+    if (isSettled && debouncedSearch !== filters.q) setFilters({ q: debouncedSearch });
+  }, [isSettled, debouncedSearch, filters.q, setFilters]);
 
   return (
     <>
-      <PageHeader title={t('users.title')} description={t('users.description')} />
-      <SampleDataNotice />
+      <PageHeader
+        title={t('users.title')}
+        description={t('users.description')}
+        actions={
+          <Button
+            onClick={() => {
+              setIsInviteOpen(true);
+            }}
+          >
+            <UserPlusIcon aria-hidden />
+            {t('users.invite')}
+          </Button>
+        }
+      />
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
           <Label htmlFor={searchId} className="sr-only">
@@ -61,16 +78,16 @@ export function AdminUsersPage() {
             type="search"
             className="pl-8"
             placeholder={t('users.searchPlaceholder')}
-            value={filters.q}
+            value={search}
             onChange={(event) => {
-              setFilters({ q: event.target.value });
+              setSearch(event.target.value);
             }}
           />
         </div>
         <Select
           value={filters.status ?? ALL}
           onValueChange={(value) => {
-            setFilters({ status: value === ALL ? undefined : (value as UserStatus) });
+            setFilters({ status: value === ALL ? undefined : (value as ListUsersStatus) });
           }}
         >
           <SelectTrigger className="sm:w-48" aria-label={t('users.statusFilter')}>
@@ -86,49 +103,58 @@ export function AdminUsersPage() {
           </SelectContent>
         </Select>
       </div>
-      {users.length === 0 ? (
-        <EmptyState
-          icon={SearchXIcon}
-          title={t('users.empty.title')}
-          description={t('users.empty.description')}
-        />
-      ) : (
-        <div className="rounded-lg border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>{t('users.columns.name')}</TableHead>
-                <TableHead className="hidden md:table-cell">
-                  {t('users.columns.organization')}
-                </TableHead>
-                <TableHead>{t('users.columns.status')}</TableHead>
-                <TableHead className="hidden lg:table-cell">
-                  {t('users.columns.lastLogin')}
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {users.map((user) => (
-                <TableRow key={user.id}>
-                  <TableCell>
-                    <p className="font-medium">{user.name}</p>
-                    <p className="text-muted-foreground">{user.email}</p>
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell">{user.organization}</TableCell>
-                  <TableCell>
-                    <UserStatusBadge status={user.status} />
-                  </TableCell>
-                  <TableCell className="hidden text-muted-foreground lg:table-cell">
-                    {user.lastLoginAt
-                      ? formatDate(user.lastLoginAt, i18n.language)
-                      : t('users.never')}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+
+      {users.isPending ? (
+        <div className="space-y-2" role="status" aria-label={t('users.loading')}>
+          {Array.from({ length: 5 }, (_, index) => (
+            <Skeleton key={index} className="h-14 w-full" />
+          ))}
         </div>
+      ) : users.isError ? (
+        <ErrorState
+          title={tc('errorState.title')}
+          message={errorMessage(users.error)}
+          onRetry={() => void users.refetch()}
+        />
+      ) : users.data.content.length === 0 ? (
+        hasActiveFilters ? (
+          <EmptyState
+            icon={SearchXIcon}
+            title={t('users.empty.title')}
+            description={t('users.empty.description')}
+          />
+        ) : (
+          <EmptyState icon={UsersIcon} title={t('users.none.title')} />
+        )
+      ) : (
+        <>
+          <UserTable
+            users={users.data.content}
+            onResend={(user) => {
+              resend.mutate({ id: user.id });
+            }}
+            onDeactivate={setToDeactivate}
+            onReactivate={(user) => {
+              reactivate.mutate({ id: user.id });
+            }}
+          />
+          <Pagination
+            page={users.data.page}
+            totalPages={users.data.totalPages}
+            onPageChange={(page) => {
+              setFilters({ page });
+            }}
+          />
+        </>
       )}
+
+      <InviteUserDialog open={isInviteOpen} onOpenChange={setIsInviteOpen} />
+      <DeactivateUserDialog
+        user={toDeactivate}
+        onClose={() => {
+          setToDeactivate(undefined);
+        }}
+      />
     </>
   );
 }

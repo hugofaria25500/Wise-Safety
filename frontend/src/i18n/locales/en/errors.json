@@ -37,10 +37,30 @@
     "displayName": {
       "required": "Enter your name.",
       "tooLong": "Name is too long."
+    },
+    "tokenInvalidOrExpired": "This invitation link is invalid or has expired.",
+    "token": {
+      "required": "The invitation link is incomplete.",
+      "invalid": "The invitation link is invalid."
     }
   },
   "user": {
-    "emailAlreadyUsed": "An account with this email already exists."
+    "emailAlreadyUsed": "An account with this email already exists.",
+    "notInvited": "This account is not waiting for an invitation.",
+    "cannotDeactivateSelf": "You can't deactivate your own account.",
+    "email": {
+      "required": "Enter the email.",
+      "invalid": "Enter a valid email.",
+      "tooLong": "Email is too long."
+    },
+    "displayName": {
+      "required": "Enter the name.",
+      "tooLong": "Name is too long."
+    },
+    "language": {
+      "required": "Choose a language.",
+      "invalid": "Choose a language."
+    }
   },
   "organization": {
     "notFound": "This organization no longer exists.",

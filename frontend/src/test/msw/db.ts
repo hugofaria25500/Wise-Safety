@@ -1,4 +1,4 @@
-import type { OrganizationResponse, UserResponse } from '@/api/generated/model';
+import type { AdminUserResponse, OrganizationResponse, UserResponse } from '@/api/generated/model';
 
 /** In-memory data behind the fake API. Reset before every test. */
 
@@ -27,6 +27,10 @@ type State = {
   organizations: OrganizationResponse[];
   /** Ids of organizations that still have users (delete is refused). */
   organizationsWithUsers: Set<string>;
+  /** Accounts as the admin list shows them. */
+  adminUsers: AdminUserResponse[];
+  /** Invitation links: token → id of the invited account. */
+  invitationTokens: Map<string, string>;
 };
 
 const state: State = {
@@ -34,6 +38,8 @@ const state: State = {
   hasRefreshCookie: false,
   organizations: [],
   organizationsWithUsers: new Set(),
+  adminUsers: [],
+  invitationTokens: new Map(),
 };
 
 let sequence = 0;
@@ -55,7 +61,28 @@ export const db = {
     state.hasRefreshCookie = false;
     state.organizations = [];
     state.organizationsWithUsers = new Set();
+    state.adminUsers = [];
+    state.invitationTokens = new Map();
   },
 };
 
 db.reset();
+
+/** A builder for the accounts of the admin list, so tests state only what matters to them. */
+export function adminUser(overrides: Partial<AdminUserResponse> = {}): AdminUserResponse {
+  const id = overrides.id ?? nextId();
+  return {
+    id,
+    email: `person-${id.slice(-4)}@example.com`,
+    displayName: 'Some Person',
+    role: 'USER',
+    status: 'ACTIVE',
+    language: 'pt-PT',
+    organizationId: null,
+    organizationName: null,
+    lastLoginAt: null,
+    inviteExpiresAt: null,
+    createdAt: '2026-12-01T10:00:00Z',
+    ...overrides,
+  };
+}

@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import {
+  useAcceptInvitation as useAcceptInvitationRequest,
   useLogin as useLoginRequest,
   useLogout as useLogoutRequest,
   useRegister as useRegisterRequest,
@@ -10,6 +11,12 @@ import { useAuthStore } from '@/stores/auth-store';
 export function useLogin() {
   const setSession = useAuthStore((state) => state.setSession);
   return useLoginRequest({ mutation: { onSuccess: setSession } });
+}
+
+/** Accepts an invitation (chooses the password) and logs in. */
+export function useAcceptInvitation() {
+  const setSession = useAuthStore((state) => state.setSession);
+  return useAcceptInvitationRequest({ mutation: { onSuccess: setSession } });
 }
 
 /** Creates the account and logs in. */
