@@ -1,7 +1,7 @@
 # ADR 0018 — MP4 lesson videos without transcoding
 
 - **Status:** Accepted
-- **Date:** 2026-12-07
+- **Date:** 2026-12-06
 
 ## Context
 [ADR 0006](0006-video-storage-and-delivery.md) planned HLS: upload an original, transcode it with ffmpeg on the app server, serve playlists with presigned segments. It gives adaptive quality but needs an ffmpeg worker, a job table and a lot of CPU and code. We have about 5 hours of video and a free tier to respect.

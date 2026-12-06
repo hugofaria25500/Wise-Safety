@@ -24,13 +24,15 @@ create table training_modules
     version     bigint        not null default 0
 );
 
--- Ordered modules of a category. A module in use can't be deleted (RESTRICT).
+-- Ordered modules of a category (a plain join table: no audit columns or version of its own).
+-- A module in use can't be deleted (RESTRICT).
 create table training_category_modules
 (
     category_id uuid    not null,
     position    integer not null,
     module_id   uuid    not null,
     primary key (category_id, position),
+    constraint ck_training_category_modules_position check (position >= 0),
     constraint fk_training_category_modules_category_id
         foreign key (category_id) references training_categories (id) on delete cascade,
     constraint fk_training_category_modules_module_id
@@ -53,7 +55,8 @@ create table training_lessons
     version          bigint        not null default 0,
     constraint fk_training_lessons_module_id
         foreign key (module_id) references training_modules (id) on delete cascade,
+    constraint ck_training_lessons_position check (position >= 0),
     constraint ck_training_lessons_duration check (duration_seconds is null or duration_seconds > 0)
 );
 
-create index idx_training_lessons_module_id on training_lessons (module_id, position);
+create index idx_training_lessons_module_id_position on training_lessons (module_id, position);

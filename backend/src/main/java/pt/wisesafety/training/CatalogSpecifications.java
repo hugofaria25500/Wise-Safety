@@ -8,6 +8,10 @@ final class CatalogSpecifications {
 
   private CatalogSpecifications() {}
 
+  static Specification<Category> hasStatus(CategoryStatus status) {
+    return (root, query, cb) -> cb.equal(root.get("status"), status);
+  }
+
   /** Case-insensitive "contains" on the title. LIKE wildcards in the input are escaped. */
   static <T> Specification<T> titleContains(String text) {
     String escaped =

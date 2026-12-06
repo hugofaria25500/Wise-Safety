@@ -18,7 +18,7 @@ import pt.wisesafety.training.dto.UpdateCategoryRequest;
 /** Admin rules for categories. Only admins reach this service (the {@code /admin} API). */
 @Service
 @Transactional(readOnly = true)
-public class CategoryService {
+class CategoryService {
 
   private final CategoryRepository repository;
   private final TrainingModuleRepository modules;
@@ -32,7 +32,7 @@ public class CategoryService {
       @Nullable CategoryStatus status, @Nullable String search, Pageable pageable) {
     Specification<Category> spec = Specification.unrestricted();
     if (status != null) {
-      spec = spec.and((root, query, cb) -> cb.equal(root.get("status"), status));
+      spec = spec.and(CatalogSpecifications.hasStatus(status));
     }
     if (search != null && !search.isBlank()) {
       spec = spec.and(CatalogSpecifications.titleContains(search.trim()));
@@ -83,7 +83,7 @@ public class CategoryService {
       throw new BusinessRuleException(
           "category.duplicateModules", "A module can only appear once in a category.");
     }
-    if (modules.findAllById(moduleIds).size() != moduleIds.size()) {
+    if (modules.countByIdIn(moduleIds) != moduleIds.size()) {
       throw new BusinessRuleException(
           "category.unknownModule", "One of the modules doesn't exist.");
     }

@@ -1,5 +1,6 @@
 package pt.wisesafety.training;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -7,6 +8,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -21,7 +23,7 @@ import pt.wisesafety.training.dto.UpdateModuleRequest;
 /** Admin rules for modules. A module's response carries its lessons and its categories. */
 @Service
 @Transactional(readOnly = true)
-public class ModuleService {
+class ModuleService {
 
   private final TrainingModuleRepository repository;
   private final LessonRepository lessons;
@@ -84,7 +86,14 @@ public class ModuleService {
     if (categories.existsByModuleId(id)) {
       throw new ModuleInUseException();
     }
-    repository.delete(module);
+    try {
+      repository.delete(module);
+      repository.flush();
+    } catch (DataIntegrityViolationException e) {
+      // A category added the module between the check above and the delete: the foreign key
+      // refused.
+      throw new ModuleInUseException();
+    }
   }
 
   private ModuleResponse respond(TrainingModule module) {
@@ -109,7 +118,7 @@ public class ModuleService {
       return result;
     }
     for (Object[] row : categories.findCategoryIdsByModuleIds(moduleIds)) {
-      result.computeIfAbsent((UUID) row[1], key -> new java.util.ArrayList<>()).add((UUID) row[0]);
+      result.computeIfAbsent((UUID) row[1], key -> new ArrayList<>()).add((UUID) row[0]);
     }
     return result;
   }

@@ -2,7 +2,7 @@
 
 - **Status:** Approved (admin catalogue API implemented; videos, enrollment and the trainee API come next)
 - **Owner:** Hugo Faria
-- **Date:** 2026-12-07
+- **Date:** 2026-12-06
 
 ## 1. Goal
 WiseSafety staff organise training into **categories** (âmbitos), each with **modules**, each with video **lessons**. A module can belong to several categories. Trainees browse them from a sidebar.
@@ -22,7 +22,7 @@ WiseSafety staff organise training into **categories** (âmbitos), each with **m
 - **Video** (step 3): MP4 only, uploaded straight to the storage with a presigned URL, played back with a short-lived presigned URL. Maximum size is set in configuration.
 - Deleting a category keeps its modules. Deleting a module deletes its lessons, and is refused (422 `module.inUse`) while any category includes it.
 - Deleting a lesson closes the gap in the module's order.
-- Updates carry the `version` the client saw; an old version returns 409.
+- Updates carry the `version` the client saw; an old version returns 409. Reordering lessons sends the module's `version` and bumps it.
 - Enrollment per user or organization is decided later (see [Training accounts](training-accounts.md)). Until then every signed-in user sees every published category.
 
 ## 4. Permissions
@@ -47,7 +47,7 @@ WiseSafety staff organise training into **categories** (âmbitos), each with **m
 | GET, POST | /modules | List (filter `q`) with lessons and `categoryIds`; create |
 | GET, PUT, DELETE | /modules/{id} | Delete: 422 `module.inUse` |
 | POST | /modules/{moduleId}/lessons | Add a lesson at the end |
-| PUT | /modules/{moduleId}/lesson-order | Body `lessonIds`: every lesson once, else 422 `module.invalidLessonOrder` |
+| PUT | /modules/{moduleId}/lesson-order | Body `lessonIds` (every lesson once, else 422 `module.invalidLessonOrder`) and the module `version` (409 if stale) |
 | PUT, DELETE | /lessons/{id} | Edit, delete |
 
 Error codes: `category.notFound`, `module.notFound`, `lesson.notFound`, `category.unknownModule` (422), `category.duplicateModules` (422), `module.inUse` (422).

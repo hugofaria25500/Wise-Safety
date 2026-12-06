@@ -8,4 +8,5 @@
 
 export interface LessonOrderRequest {
   lessonIds: string[];
+  version: number;
 }

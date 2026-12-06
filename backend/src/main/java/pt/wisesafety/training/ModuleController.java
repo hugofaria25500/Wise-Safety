@@ -104,13 +104,14 @@ class ModuleController {
   ResponseEntity<LessonResponse> createLesson(
       @PathVariable UUID moduleId, @Valid @RequestBody CreateLessonRequest request) {
     LessonResponse created = lessons.create(moduleId, request);
-    return ResponseEntity.created(URI.create("/api/v1/admin/lessons/" + created.id()))
-        .body(created);
+    return ResponseEntity.created(URI.create("/api/v1/admin/modules/" + moduleId)).body(created);
   }
 
   @Operation(operationId = "reorderLessons", summary = "Set the order of a module's lessons")
   @ApiResponse(responseCode = "200", description = "The lessons in their new order")
+  @ApiResponse(responseCode = "400", description = "Invalid input")
   @ApiResponse(responseCode = "404", description = "Module not found")
+  @ApiResponse(responseCode = "409", description = "Stale version")
   @ApiResponse(responseCode = "422", description = "The list is not exactly the module's lessons")
   @PutMapping("/modules/{moduleId}/lesson-order")
   List<LessonResponse> reorderLessons(

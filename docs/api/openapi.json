@@ -637,6 +637,19 @@
             },
             "description" : "The lessons in their new order"
           },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/LessonResponse"
+                  }
+                }
+              }
+            },
+            "description" : "Invalid input"
+          },
           "404" : {
             "content" : {
               "application/json" : {
@@ -649,6 +662,19 @@
               }
             },
             "description" : "Module not found"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/LessonResponse"
+                  }
+                }
+              }
+            },
+            "description" : "Stale version"
           },
           "422" : {
             "content" : {
@@ -1720,9 +1746,13 @@
               "type" : "string",
               "format" : "uuid"
             }
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64"
           }
         },
-        "required" : [ "lessonIds" ]
+        "required" : [ "lessonIds", "version" ]
       },
       "LessonResponse" : {
         "type" : "object",

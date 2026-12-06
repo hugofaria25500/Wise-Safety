@@ -12,6 +12,7 @@ import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import org.hibernate.annotations.BatchSize;
 import pt.wisesafety.shared.persistence.BaseEntity;
 
 /** A training scope (âmbito): an ordered list of modules, which other categories may share. */
@@ -34,6 +35,7 @@ class Category extends BaseEntity {
   private CategoryStatus status;
 
   @ElementCollection
+  @BatchSize(size = 100)
   @CollectionTable(
       name = "training_category_modules",
       joinColumns = @JoinColumn(name = "category_id"))

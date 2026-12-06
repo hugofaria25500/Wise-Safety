@@ -14,7 +14,7 @@ interface CategoryRepository
   /** Rows of (category id, module id): which of the given modules each category includes. */
   @Query(
       """
-      select c.id, m from Category c join c.moduleIds m where m in :moduleIds
+      select c.id, m from Category c join c.moduleIds m where m in :moduleIds order by c.title
       """)
   List<Object[]> findCategoryIdsByModuleIds(@Param("moduleIds") Collection<UUID> moduleIds);
 

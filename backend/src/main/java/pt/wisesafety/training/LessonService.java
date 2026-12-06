@@ -18,7 +18,7 @@ import pt.wisesafety.training.dto.UpdateLessonRequest;
 /** Admin rules for lessons: create, edit, delete and order them inside their module. */
 @Service
 @Transactional(readOnly = true)
-public class LessonService {
+class LessonService {
 
   private final LessonRepository repository;
   private final TrainingModuleRepository modules;
@@ -59,7 +59,12 @@ public class LessonService {
   /** The new order must list every lesson of the module exactly once. */
   @Transactional
   public List<LessonResponse> reorder(UUID moduleId, LessonOrderRequest request) {
-    requireModule(moduleId);
+    TrainingModule module =
+        modules.findForReorder(moduleId).orElseThrow(ModuleNotFoundException::new);
+    // Reordering is a change to the module: two admins reordering at once get a conflict.
+    if (!module.getVersion().equals(request.version())) {
+      throw new ObjectOptimisticLockingFailureException(TrainingModule.class, moduleId);
+    }
     List<Lesson> current = repository.findByModuleIdOrderByPositionAscCreatedAtAsc(moduleId);
     List<UUID> ids = request.lessonIds();
     if (new HashSet<>(ids).size() != ids.size()

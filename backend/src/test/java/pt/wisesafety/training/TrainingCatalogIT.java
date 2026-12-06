@@ -1,5 +1,6 @@
 package pt.wisesafety.training;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -14,6 +15,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import pt.wisesafety.support.IntegrationTest;
 
 /**
@@ -57,8 +59,7 @@ class TrainingCatalogIT extends IntegrationTest {
     }
   }
 
-  private List<org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder>
-      everyEndpoint() {
+  private List<MockHttpServletRequestBuilder> everyEndpoint() {
     String id = UUID.randomUUID().toString();
     return List.of(
         get(CATEGORIES),
@@ -108,7 +109,7 @@ class TrainingCatalogIT extends IntegrationTest {
             .getResponse()
             .getContentAsString();
 
-    org.assertj.core.api.Assertions.assertThat(JsonPath.<List<String>>read(body, "$.categoryIds"))
+    assertThat(JsonPath.<List<String>>read(body, "$.categoryIds"))
         .containsExactlyInAnyOrder(fire.toString(), events.toString());
   }
 
@@ -192,6 +193,80 @@ class TrainingCatalogIT extends IntegrationTest {
                 .header("Authorization", admin))
         .andExpect(jsonPath("$.totalElements").value(1))
         .andExpect(jsonPath("$.content[0].title").value(prefix + "Visible"));
+  }
+
+  @Test
+  void swappingAndShrinkingACategorysModulesWorks() throws Exception {
+    UUID a = createModule("A");
+    UUID b = createModule("B");
+    UUID c = createModule("C");
+    UUID category = createCategory("Swap", List.of(a, b, c));
+
+    putCategory(category, "Swap", List.of(c, b, a), 0, "DRAFT")
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.moduleIds[0]").value(c.toString()))
+        .andExpect(jsonPath("$.moduleIds[2]").value(a.toString()));
+    putCategory(category, "Swap", List.of(c), 1, "DRAFT")
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.moduleIds.length()").value(1))
+        .andExpect(jsonPath("$.version").value(2));
+  }
+
+  @Test
+  void changingOnlyTheModulesStillBumpsTheCategoryVersion() throws Exception {
+    UUID module = createModule("Only");
+    UUID category = createCategory("Version", List.of());
+
+    mockMvc
+        .perform(
+            put(CATEGORIES + "/" + category)
+                .header("Authorization", admin)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    """
+                    {"title": "%s", "description": "About it", "icon": "FIRE", "status": "DRAFT",
+                     "moduleIds": ["%s"], "version": 0}
+                    """
+                        .formatted(prefix + "Version", module)))
+        .andExpect(jsonPath("$.version").value(1));
+  }
+
+  @Test
+  void reorderRefusesRepeatedForeignAndStaleInput() throws Exception {
+    UUID module = createModule("Strict order");
+    UUID one = createLesson(module, "One");
+    UUID two = createLesson(module, "Two");
+    UUID other = createLesson(createModule("Elsewhere"), "Foreign");
+    long version = versionOf(module);
+
+    reorder(module, version, one, one)
+        .andExpect(status().isUnprocessableContent())
+        .andExpect(jsonPath("$.code").value("module.invalidLessonOrder"));
+    reorder(module, version, one, other)
+        .andExpect(status().isUnprocessableContent())
+        .andExpect(jsonPath("$.code").value("module.invalidLessonOrder"));
+    reorder(UUID.randomUUID(), 0, one, two).andExpect(status().isNotFound());
+
+    reorder(module, version, two, one).andExpect(status().isOk());
+    reorder(module, version, one, two)
+        .andExpect(status().isConflict())
+        .andExpect(jsonPath("$.code").value("resource.stale"));
+  }
+
+  @Test
+  void theBodiesOfModulesLessonsAndOrderAreValidated() throws Exception {
+    UUID module = createModule("Validated");
+    for (var request :
+        List.of(
+            post(MODULES).content("{\"title\": \"\", \"description\": \"x\"}"),
+            post(MODULES + "/" + module + "/lessons")
+                .content("{\"title\": \"\", \"description\": \"x\"}"),
+            put(MODULES + "/" + module + "/lesson-order").content("{\"version\": 0}"))) {
+      mockMvc
+          .perform(request.header("Authorization", admin).contentType(MediaType.APPLICATION_JSON))
+          .andExpect(status().isBadRequest())
+          .andExpect(jsonPath("$.code").value("validation.failed"));
+    }
   }
 
   // --- modules ---
@@ -283,12 +358,7 @@ class TrainingCatalogIT extends IntegrationTest {
     UUID two = createLesson(module, "Two");
     UUID three = createLesson(module, "Three");
 
-    mockMvc
-        .perform(
-            put(MODULES + "/" + module + "/lesson-order")
-                .header("Authorization", admin)
-                .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"lessonIds\": [\"%s\", \"%s\", \"%s\"]}".formatted(three, one, two)))
+    reorder(module, versionOf(module), three, one, two)
         .andExpect(status().isOk())
         .andExpect(jsonPath("$[0].id").value(three.toString()))
         .andExpect(jsonPath("$[2].id").value(two.toString()));
@@ -307,12 +377,7 @@ class TrainingCatalogIT extends IntegrationTest {
     UUID one = createLesson(module, "One");
     createLesson(module, "Two");
 
-    mockMvc
-        .perform(
-            put(MODULES + "/" + module + "/lesson-order")
-                .header("Authorization", admin)
-                .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"lessonIds\": [\"%s\"]}".formatted(one)))
+    reorder(module, versionOf(module), one)
         .andExpect(status().isUnprocessableContent())
         .andExpect(jsonPath("$.code").value("module.invalidLessonOrder"));
   }
@@ -434,6 +499,26 @@ class TrainingCatalogIT extends IntegrationTest {
             .content(
                 "{\"title\": \"%s\", \"description\": \"About it\", \"version\": %d}"
                     .formatted(prefix + title, version)));
+  }
+
+  private ResultActions reorder(UUID module, long version, UUID... lessonIds) throws Exception {
+    return mockMvc.perform(
+        put(MODULES + "/" + module + "/lesson-order")
+            .header("Authorization", admin)
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(
+                "{\"lessonIds\": %s, \"version\": %d}"
+                    .formatted(jsonIds(List.of(lessonIds)), version)));
+  }
+
+  private long versionOf(UUID module) throws Exception {
+    String body =
+        mockMvc
+            .perform(get(MODULES + "/" + module).header("Authorization", admin))
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    return ((Number) JsonPath.read(body, "$.version")).longValue();
   }
 
   private static String jsonIds(List<UUID> ids) {
