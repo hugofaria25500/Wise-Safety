@@ -21,9 +21,10 @@ Only people invited by WiseSafety can use the training area. Staff create accoun
 - Roles: `ADMIN` = WiseSafety staff; `USER` = trainee. Only admins can create accounts. The first admin is created by a startup command or env-based seed, never by a public endpoint.
 - **Invitation:**
   - It creates a user with status `INVITED` and no password.
-  - It sends an email with a one-time link (token: random, 32 bytes, stored **hashed**, valid **7 days**). See [ADR 0007](../adr/0007-transactional-email.md).
+  - It sends an email with a one-time link (token: random, 32 bytes, stored **hashed**, valid **72 hours**). See [ADR 0007](../adr/0007-transactional-email.md).
   - Accepting the invite sets the password (8–128 chars), sets status to `ACTIVE`, invalidates the token and logs the user in.
   - Resending creates a new token and invalidates the old one.
+  - With `app.invitations.email-enabled=false` (dev and tests only) no email is sent and the account is `ACTIVE` at once. See [ADR 0017](../adr/0017-invitations-email-flag.md).
 - **Bulk invite:**
   - Up to 500 emails per batch, one organization and a set of courses for the whole batch.
   - Invalid emails are reported per line.
@@ -62,7 +63,7 @@ Only people invited by WiseSafety can use the training area. Staff create accoun
 | GET | /api/v1/admin/users?q=&organizationId=&status=&page= | 200 page | 401, 403 |
 | POST | /api/v1/admin/users/invitations | 201 | 400, 409 `user.emailAlreadyUsed` |
 | POST | /api/v1/admin/users/invitations/bulk | 200 (per-line report) | 400 |
-| POST | /api/v1/admin/users/{id}/resend-invitation | 202 | 404, 422 `user.notInvited` |
+| POST | /api/v1/admin/users/{id}/resend-invitation | 200 | 404, 422 `user.notInvited` |
 | POST | /api/v1/admin/users/{id}/deactivate · /reactivate | 200 | 404 |
 | GET/POST/PUT/DELETE | /api/v1/admin/organizations[/{id}] | 200/201/204 | 409 `organization.nameAlreadyExists`, 422 `organization.hasUsers` |
 | POST | /api/v1/auth/invitations/accept | 200 + cookie | 400, 410 `auth.tokenInvalidOrExpired` |

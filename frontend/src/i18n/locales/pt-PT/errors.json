@@ -37,10 +37,30 @@
     "displayName": {
       "required": "Indica o teu nome.",
       "tooLong": "O nome é demasiado longo."
+    },
+    "tokenInvalidOrExpired": "Este link de convite é inválido ou já expirou.",
+    "token": {
+      "required": "O link do convite está incompleto.",
+      "invalid": "O link do convite é inválido."
     }
   },
   "user": {
-    "emailAlreadyUsed": "Já existe uma conta com este email."
+    "emailAlreadyUsed": "Já existe uma conta com este email.",
+    "notInvited": "Esta conta não está à espera de um convite.",
+    "cannotDeactivateSelf": "Não podes desativar a tua própria conta.",
+    "email": {
+      "required": "Indica o email.",
+      "invalid": "Indica um email válido.",
+      "tooLong": "O email é demasiado longo."
+    },
+    "displayName": {
+      "required": "Indica o nome.",
+      "tooLong": "O nome é demasiado longo."
+    },
+    "language": {
+      "required": "Escolhe um idioma.",
+      "invalid": "Escolhe um idioma."
+    }
   },
   "organization": {
     "notFound": "Esta organização já não existe.",

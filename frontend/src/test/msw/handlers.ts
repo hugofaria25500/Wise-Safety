@@ -1,6 +1,7 @@
 import { http, HttpResponse } from 'msw';
-import type { LoginRequest, RegisterRequest } from '@/api/generated/model';
+import type { AcceptInvitationRequest, LoginRequest, RegisterRequest } from '@/api/generated/model';
 import { DEMO_ADMIN, DEMO_USER, TEST_ADMIN_TOKEN, TEST_TOKEN, db, nextId } from './db';
+import { adminUserHandlers } from './admin-user-handlers';
 import { organizationHandlers } from './organization-handlers';
 import { problem } from './problem';
 
@@ -48,6 +49,30 @@ export const handlers = [
     return HttpResponse.json(authResponse(user), { status: 201 });
   }),
 
+  http.post('*/api/v1/auth/invitations/accept', async ({ request }) => {
+    const body = (await request.json()) as AcceptInvitationRequest;
+    const userId = db.state.invitationTokens.get(body.token);
+    const invited = db.state.adminUsers.find((user) => user.id === userId);
+    const expired = invited?.inviteExpiresAt && new Date(invited.inviteExpiresAt) < new Date();
+    if (invited?.status !== 'INVITED' || expired) {
+      return problem(410, 'auth.tokenInvalidOrExpired');
+    }
+    db.state.invitationTokens.delete(body.token);
+    invited.status = 'ACTIVE';
+    invited.inviteExpiresAt = null;
+    invited.lastLoginAt = new Date().toISOString();
+    const user = {
+      id: invited.id,
+      email: invited.email,
+      displayName: invited.displayName,
+      role: 'USER' as const,
+      createdAt: invited.createdAt,
+    };
+    db.state.users.push({ ...user, password: body.password });
+    db.state.hasRefreshCookie = true;
+    return HttpResponse.json(authResponse(user));
+  }),
+
   http.post('*/api/v1/auth/refresh', () => {
     if (!db.state.hasRefreshCookie) return problem(401, 'auth.invalidRefreshToken');
     return HttpResponse.json(authResponse());
@@ -67,4 +92,5 @@ export const handlers = [
   }),
 
   ...organizationHandlers,
+  ...adminUserHandlers,
 ];

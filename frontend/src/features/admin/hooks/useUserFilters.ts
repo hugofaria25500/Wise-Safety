@@ -1,14 +1,20 @@
 import { useCallback } from 'react';
 import { useSearchParams } from 'react-router';
-import { USER_STATUSES, type UserStatus } from '../mock/users';
+import type { ListUsersStatus } from '@/api/generated/model';
 
-export type UserFilters = { q: string; status: UserStatus | undefined };
+export const USER_STATUSES = [
+  'ACTIVE',
+  'INVITED',
+  'DISABLED',
+] as const satisfies readonly ListUsersStatus[];
 
-function isUserStatus(value: string | null): value is UserStatus {
+export type UserFilters = { q: string; status: ListUsersStatus | undefined; page: number };
+
+function isUserStatus(value: string | null): value is ListUsersStatus {
   return USER_STATUSES.some((status) => status === value);
 }
 
-/** Filters live in the URL (?q=&status=), like the organizations list. */
+/** Filters live in the URL (?q=&status=&page=), like the organizations list. */
 export function useUserFilters() {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -16,6 +22,7 @@ export function useUserFilters() {
   const filters: UserFilters = {
     q: searchParams.get('q') ?? '',
     status: isUserStatus(status) ? status : undefined,
+    page: Math.max(0, Number(searchParams.get('page')) || 0),
   };
 
   const setFilters = useCallback(
@@ -23,12 +30,13 @@ export function useUserFilters() {
       setSearchParams(
         (current) => {
           const next = new URLSearchParams(current);
-          // `{ status: undefined }` means "remove the filter".
-          const entries = Object.entries(changes) as [string, string | undefined][];
+          // `{ status: undefined }` means "remove the filter", so undefined values are expected.
+          const entries = Object.entries(changes) as [string, string | number | undefined][];
           for (const [key, value] of entries) {
-            if (value === undefined || value === '') next.delete(key);
-            else next.set(key, value);
+            if (value === undefined || value === '' || value === 0) next.delete(key);
+            else next.set(key, String(value));
           }
+          if (!('page' in changes)) next.delete('page');
           return next;
         },
         { replace: true },
@@ -37,5 +45,9 @@ export function useUserFilters() {
     [setSearchParams],
   );
 
-  return { filters, setFilters };
+  return {
+    filters,
+    setFilters,
+    hasActiveFilters: filters.q !== '' || filters.status !== undefined,
+  };
 }

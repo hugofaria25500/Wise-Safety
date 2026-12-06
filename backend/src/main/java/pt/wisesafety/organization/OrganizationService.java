@@ -1,6 +1,9 @@
 package pt.wisesafety.organization;
 
+import java.util.Collection;
+import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Pageable;
@@ -43,6 +46,17 @@ public class OrganizationService {
       spec = spec.and(OrganizationSpecifications.nameContains(search.trim()));
     }
     return PageResponse.from(repository.findAll(spec, pageable), mapper::toResponse);
+  }
+
+  /** Names of the given organizations, by id (ids that don't exist are left out). */
+  public Map<UUID, String> namesByIds(Collection<UUID> ids) {
+    return repository.findAllById(ids).stream()
+        .collect(Collectors.toMap(Organization::getId, Organization::getName));
+  }
+
+  /** Throws a 404 if the organization doesn't exist. */
+  public void requireExists(UUID id) {
+    find(id);
   }
 
   public OrganizationResponse get(UUID id) {

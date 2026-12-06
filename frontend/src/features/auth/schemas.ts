@@ -16,6 +16,21 @@ export const loginSchema = z.object({
 });
 export type LoginValues = z.infer<typeof loginSchema>;
 
+/** Choosing a password when accepting an invitation. */
+export const acceptInvitationSchema = z
+  .object({
+    password: z
+      .string()
+      .min(8, { error: 'auth.password.length' })
+      .max(128, { error: 'auth.password.length' }),
+    confirmPassword: z.string(),
+  })
+  .refine((values) => values.password === values.confirmPassword, {
+    error: 'auth.password.mismatch',
+    path: ['confirmPassword'],
+  });
+export type AcceptInvitationValues = z.infer<typeof acceptInvitationSchema>;
+
 export const registerSchema = z
   .object({
     displayName: z

@@ -64,6 +64,27 @@ class EmailOutboxIT extends IntegrationTest {
   }
 
   @Test
+  void rendersTheInvitationWithItsLinkAndValidity() throws Exception {
+    String link = "http://localhost:3000/convite/abc-123_XYZ";
+    transaction.executeWithoutResult(status ->
+        outbox.enqueue(
+            "ana@example.com",
+            "invitation",
+            "pt-PT",
+            Map.of("name", "Ana", "link", link, "hours", "72")));
+
+    outbox.sendDueEmails();
+
+    String id = JsonPath.read(get("/api/v1/messages"), "$.messages[0].ID");
+    String message = get("/api/v1/message/" + id);
+    assertThat(JsonPath.<String>read(message, "$.Subject"))
+        .isEqualTo("Foste convidado para a formação da WiseSafety");
+    assertThat(JsonPath.<String>read(message, "$.Text")).contains("Olá Ana", link, "72 horas");
+    assertThat(JsonPath.<String>read(message, "$.HTML"))
+        .contains("Ativar o meu acesso", "href=\"" + link + "\"");
+  }
+
+  @Test
   void escapesUserDataInTheHtml() throws Exception {
     transaction.executeWithoutResult(status ->
         outbox.enqueue(

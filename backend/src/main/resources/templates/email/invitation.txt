@@ -1,0 +1,7 @@
+[(#{email.invitation.hello(${name})})]
+
+[(#{email.invitation.intro})]
+
+[(${link})]
+
+[(#{email.invitation.validity(${hours})})]

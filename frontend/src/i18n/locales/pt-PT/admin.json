@@ -15,9 +15,10 @@
       "invited": "Convites pendentes",
       "organizations": "Organizações"
     },
-    "recent": {
-      "title": "Atividade recente",
-      "description": "Os últimos acessos.",
+    "pending": {
+      "title": "Convites pendentes",
+      "description": "Pessoas convidadas que ainda não aceitaram.",
+      "empty": "Não há convites pendentes.",
       "all": "Ver todos os utilizadores"
     }
   },
@@ -37,13 +38,50 @@
       "name": "Utilizador",
       "organization": "Organização",
       "status": "Estado",
-      "lastLogin": "Último acesso"
+      "lastLogin": "Último acesso",
+      "actions": "Ações"
     },
     "never": "Nunca",
     "empty": {
       "title": "Nenhum utilizador encontrado",
       "description": "Experimenta outra pesquisa ou estado."
+    },
+    "invite": "Convidar utilizador",
+    "loading": "A carregar utilizadores",
+    "expires": "Expira a {{date}}",
+    "none": {
+      "title": "Ainda não há utilizadores"
+    },
+    "actions": {
+      "resend": "Reenviar o convite a {{name}}",
+      "deactivate": "Desativar {{name}}",
+      "reactivate": "Reativar {{name}}"
     }
   },
-  "sampleData": "Estes valores são dados de exemplo até a gestão de contas estar construída."
+  "invite": {
+    "title": "Convidar um utilizador",
+    "description": "Recebe um email com um link. O acesso fica válido quando aceitar o convite, no prazo de 72 horas.",
+    "name": "Nome",
+    "email": "Email",
+    "organization": "Organização",
+    "noOrganization": "Sem organização",
+    "language": "Idioma do email",
+    "languages": {
+      "pt-PT": "Português",
+      "en": "English"
+    },
+    "submit": "Enviar convite"
+  },
+  "deactivate": {
+    "title": "Desativar {{name}}?",
+    "description": "Perde o acesso de imediato. O progresso é mantido e podes reativar a conta mais tarde.",
+    "confirm": "Desativar"
+  },
+  "toast": {
+    "invited": "Convite enviado para {{email}}.",
+    "createdActive": "Conta de {{email}} criada e ativa (o envio de emails de convite está desligado).",
+    "resent": "Novo convite enviado para {{email}}.",
+    "deactivated": "{{email}} foi desativado.",
+    "reactivated": "{{email}} foi reativado."
+  }
 }

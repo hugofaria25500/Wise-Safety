@@ -13,7 +13,12 @@ import type {
   UseMutationResult,
 } from '@tanstack/react-query';
 
-import type { AuthResponse, LoginRequest, RegisterRequest } from '../model';
+import type {
+  AcceptInvitationRequest,
+  AuthResponse,
+  LoginRequest,
+  RegisterRequest,
+} from '../model';
 
 import { httpClient } from '../../http-client';
 import type { ErrorType } from '../../http-client';
@@ -55,6 +60,90 @@ const getHeaders = (
   >;
 };
 
+export const getAcceptInvitationUrl = () => {
+  return `/api/v1/auth/invitations/accept`;
+};
+
+/**
+ * @summary Accept an invitation: choose a password, activate the account and log in
+ */
+export const acceptInvitation = async (
+  acceptInvitationRequest: AcceptInvitationRequest,
+  options?: Parameters<typeof httpClient>[1],
+): Promise<AuthResponse> => {
+  return httpClient<AuthResponse>(getAcceptInvitationUrl(), {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(acceptInvitationRequest),
+  });
+};
+
+export const getAcceptInvitationMutationKey = () => ['acceptInvitation'] as const;
+
+export const getAcceptInvitationMutationOptions = <
+  TError = ErrorType<AuthResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof acceptInvitation>>,
+    TError,
+    AcceptInvitationMutationVariables,
+    TContext
+  >;
+  request?: SecondParameter<typeof httpClient>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof acceptInvitation>>,
+  TError,
+  AcceptInvitationMutationVariables,
+  TContext
+> => {
+  const mutationKey = getAcceptInvitationMutationKey();
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof acceptInvitation>>,
+    AcceptInvitationMutationVariables
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return acceptInvitation(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type AcceptInvitationMutationResult = NonNullable<
+  Awaited<ReturnType<typeof acceptInvitation>>
+>;
+export type AcceptInvitationMutationBody = AcceptInvitationRequest;
+export type AcceptInvitationMutationError = ErrorType<AuthResponse>;
+export type AcceptInvitationMutationVariables = { data: AcceptInvitationRequest };
+
+/** @summary Accept an invitation: choose a password, activate the account and log in */
+export const useAcceptInvitation = <TError = ErrorType<AuthResponse>, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof acceptInvitation>>,
+      TError,
+      AcceptInvitationMutationVariables,
+      TContext
+    >;
+    request?: SecondParameter<typeof httpClient>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof acceptInvitation>>,
+  TError,
+  AcceptInvitationMutationVariables,
+  TContext
+> => {
+  return useMutation(getAcceptInvitationMutationOptions(options), queryClient);
+};
 export const getLoginUrl = () => {
   return `/api/v1/auth/login`;
 };

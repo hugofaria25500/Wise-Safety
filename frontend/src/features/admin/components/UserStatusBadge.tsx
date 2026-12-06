@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
+import type { AdminUserResponseStatus } from '@/api/generated/model';
 import { Badge } from '@/components/ui/badge';
-import type { UserStatus } from '../mock/users';
 
 const VARIANTS = { ACTIVE: 'success', INVITED: 'warning', DISABLED: 'secondary' } as const;
 
-export function UserStatusBadge({ status }: { status: UserStatus }) {
+export function UserStatusBadge({ status }: { status: AdminUserResponseStatus }) {
   const { t } = useTranslation('admin');
   return <Badge variant={VARIANTS[status]}>{t(`users.status.${status}`)}</Badge>;
 }

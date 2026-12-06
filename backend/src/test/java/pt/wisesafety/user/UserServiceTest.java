@@ -26,7 +26,9 @@ class UserServiceTest {
 
   @BeforeEach
   void setUp() {
-    service = new UserService(repository, passwordEncoder, new UserMapperImpl());
+    service =
+        new UserService(
+            repository, passwordEncoder, new UserMapperImpl(), java.time.Clock.systemUTC());
   }
 
   @Test
