@@ -17,9 +17,9 @@ describe('RequireRole', () => {
     const { router } = renderApp('/admin');
 
     expect(
-      await screen.findByRole('heading', { name: 'Organizations', level: 1 }),
+      await screen.findByRole('heading', { name: 'Administration', level: 1 }),
     ).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe('/admin/organizacoes');
+    expect(router.state.location.pathname).toBe('/admin');
     expect(screen.getByRole('link', { name: 'Administration' })).toBeInTheDocument();
   });
 });

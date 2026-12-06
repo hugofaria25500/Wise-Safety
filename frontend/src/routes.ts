@@ -1,6 +1,7 @@
 import { type RouteConfig, index, layout, route } from '@react-router/dev/routes';
 // Route lists are imported from each feature's routes.ts directly (not its index.ts): this file is
 // read by the build in Node, so it must not pull in React components.
+import { adminRoutes } from './features/admin/routes';
 import { authRoutes } from './features/auth/routes';
 import { organizationRoutes } from './features/organizations/routes';
 import { siteRoutes } from './features/site/routes';
@@ -13,10 +14,7 @@ export default [
   layout('app/routes/guest.tsx', authRoutes),
   layout('app/routes/authenticated.tsx', [
     ...trainingRoutes,
-    route('admin', 'app/routes/admin.tsx', [
-      index('app/routes/admin-index.tsx'),
-      ...organizationRoutes,
-    ]),
+    route('admin', 'app/routes/admin.tsx', [...adminRoutes, ...organizationRoutes]),
   ]),
   route('*', 'app/routes/not-found.tsx'),
 ] satisfies RouteConfig;

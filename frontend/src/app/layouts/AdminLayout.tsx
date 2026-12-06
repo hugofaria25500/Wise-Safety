@@ -1,35 +1,40 @@
-import { Building2Icon } from 'lucide-react';
+import { BuildingIcon, LayoutDashboardIcon, UsersIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { NavLink, Outlet } from 'react-router';
-import { cn } from '@/lib/utils';
+import { NavLink } from 'react-router';
+import { SidebarLayout } from '@/components/SidebarLayout';
+import { sidebarLinkClass } from '@/components/sidebar-link-class';
 
-/** Admin area: section navigation on the side, the page on the right. */
+/** Admin area: the section navigation on the side, the page on the right. */
 export function AdminLayout() {
   const { t } = useTranslation('admin');
 
   return (
-    <div className="flex flex-col gap-6 md:flex-row md:gap-8">
-      <nav aria-label={t('nav.label')} className="md:w-52 md:shrink-0">
-        <ul className="flex gap-1 md:flex-col">
-          <li>
-            <NavLink
-              to="/admin/organizacoes"
-              className={({ isActive }) =>
-                cn(
-                  'flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
-                  isActive && 'bg-accent text-accent-foreground',
-                )
-              }
-            >
-              <Building2Icon className="size-4" aria-hidden />
-              {t('nav.organizations')}
-            </NavLink>
-          </li>
-        </ul>
-      </nav>
-      <div className="min-w-0 flex-1 space-y-6">
-        <Outlet />
-      </div>
-    </div>
+    <SidebarLayout
+      menuLabel={t('nav.menu')}
+      navigation={(closeMenu) => (
+        <nav aria-label={t('nav.label')}>
+          <ul className="space-y-1">
+            <li>
+              <NavLink to="/admin" end className={sidebarLinkClass} onClick={closeMenu}>
+                <LayoutDashboardIcon className="size-4" aria-hidden />
+                {t('nav.overview')}
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/admin/utilizadores" className={sidebarLinkClass} onClick={closeMenu}>
+                <UsersIcon className="size-4" aria-hidden />
+                {t('nav.users')}
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/admin/organizacoes" className={sidebarLinkClass} onClick={closeMenu}>
+                <BuildingIcon className="size-4" aria-hidden />
+                {t('nav.organizations')}
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
+      )}
+    />
   );
 }

@@ -2,15 +2,9 @@ import { CheckCircle2Icon, HomeIcon, PlayCircleIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
-import { cn } from '@/lib/utils';
+import { sidebarLinkClass } from '@/components/sidebar-link-class';
 import { useCatalog } from '../hooks/useCatalog';
 import { CategoryIcon } from './CategoryIcon';
-
-const linkClass = ({ isActive }: { isActive: boolean }) =>
-  cn(
-    'flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
-    isActive && 'bg-accent text-accent-foreground',
-  );
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -39,19 +33,19 @@ export function TrainingSidebar({ onNavigate }: TrainingSidebarProps) {
     <nav aria-label={t('nav.label')} className="space-y-6">
       <ul className="space-y-1">
         <li>
-          <NavLink to="/formacao" end className={linkClass} onClick={onNavigate}>
+          <NavLink to="/formacao" end className={sidebarLinkClass} onClick={onNavigate}>
             <HomeIcon className="size-4" aria-hidden />
             {t('nav.home')}
           </NavLink>
         </li>
         <li>
-          <NavLink to="/formacao/em-curso" className={linkClass} onClick={onNavigate}>
+          <NavLink to="/formacao/em-curso" className={sidebarLinkClass} onClick={onNavigate}>
             <PlayCircleIcon className="size-4" aria-hidden />
             {t('nav.inProgress')}
           </NavLink>
         </li>
         <li>
-          <NavLink to="/formacao/concluidas" className={linkClass} onClick={onNavigate}>
+          <NavLink to="/formacao/concluidas" className={sidebarLinkClass} onClick={onNavigate}>
             <CheckCircle2Icon className="size-4" aria-hidden />
             {t('nav.completed')}
           </NavLink>
@@ -63,7 +57,7 @@ export function TrainingSidebar({ onNavigate }: TrainingSidebarProps) {
             <li key={category.id}>
               <NavLink
                 to={`/formacao/categorias/${category.id}`}
-                className={linkClass}
+                className={sidebarLinkClass}
                 onClick={onNavigate}
               >
                 <CategoryIcon icon={category.icon} className="size-4" />
