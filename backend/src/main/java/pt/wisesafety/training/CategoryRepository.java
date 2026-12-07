@@ -20,4 +20,12 @@ interface CategoryRepository
 
   @Query("select count(c) > 0 from Category c join c.moduleIds m where m = :moduleId")
   boolean existsByModuleId(@Param("moduleId") UUID moduleId);
+
+  /** Whether a published category includes the module. */
+  @Query(
+      """
+      select count(c) > 0 from Category c join c.moduleIds m
+      where m = :moduleId and c.status = pt.wisesafety.training.CategoryStatus.PUBLISHED
+      """)
+  boolean existsPublishedWithModule(@Param("moduleId") UUID moduleId);
 }

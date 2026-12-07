@@ -95,6 +95,7 @@ app:
     video:
       max-size: ${TRAINING_VIDEO_MAX_SIZE:2GB}
       upload-ttl: 2h # how long the browser has to start sending the file
+      playback-ttl: ${TRAINING_VIDEO_PLAYBACK_TTL:4h} # how long a playback link works
   storage: # S3 API: Cloudflare R2 in prod, RustFS in dev/tests (ADR 0006, 0012)
     endpoint: ${STORAGE_ENDPOINT:}
     public-endpoint: ${STORAGE_PUBLIC_ENDPOINT:}

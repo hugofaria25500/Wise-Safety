@@ -1661,6 +1661,87 @@
         "tags" : [ "Auth" ]
       }
     },
+    "/api/v1/training/catalog" : {
+      "get" : {
+        "operationId" : "getTrainingCatalog",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TraineeCatalogResponse"
+                }
+              }
+            },
+            "description" : "Categories, modules, lessons and finished lessons"
+          }
+        },
+        "summary" : "The published training with the signed-in user's progress",
+        "tags" : [ "Training" ]
+      }
+    },
+    "/api/v1/training/lessons/{lessonId}/completion" : {
+      "put" : {
+        "operationId" : "completeLesson",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "lessonId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "Marked (also when it already was)"
+          },
+          "404" : {
+            "description" : "No such lesson, or it has no video yet"
+          }
+        },
+        "summary" : "Mark the lesson as finished",
+        "tags" : [ "Training" ]
+      }
+    },
+    "/api/v1/training/lessons/{lessonId}/playback" : {
+      "get" : {
+        "operationId" : "getLessonPlayback",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "lessonId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlaybackResponse"
+                }
+              }
+            },
+            "description" : "The link and when it expires"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlaybackResponse"
+                }
+              }
+            },
+            "description" : "No such lesson, or it has no video yet"
+          }
+        },
+        "summary" : "A temporary link to stream the lesson's video",
+        "tags" : [ "Training" ]
+      }
+    },
     "/api/v1/users/me" : {
       "get" : {
         "operationId" : "getCurrentUser",
@@ -2186,6 +2267,19 @@
         },
         "required" : [ "content", "page", "size", "totalElements", "totalPages" ]
       },
+      "PlaybackResponse" : {
+        "type" : "object",
+        "properties" : {
+          "expiresAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "url" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "expiresAt", "url" ]
+      },
       "RegisterRequest" : {
         "type" : "object",
         "properties" : {
@@ -2222,6 +2316,111 @@
           }
         },
         "required" : [ "contentType", "sizeBytes" ]
+      },
+      "TraineeCatalogResponse" : {
+        "type" : "object",
+        "properties" : {
+          "categories" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraineeCategory"
+            }
+          },
+          "completedLessonIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "format" : "uuid"
+            }
+          },
+          "lessons" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraineeLesson"
+            }
+          },
+          "modules" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraineeModule"
+            }
+          }
+        },
+        "required" : [ "categories", "completedLessonIds", "lessons", "modules" ]
+      },
+      "TraineeCategory" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          },
+          "icon" : {
+            "type" : "string",
+            "enum" : [ "FIRE", "EVENTS", "FIRST_AID", "BUILDINGS" ]
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "moduleIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "format" : "uuid"
+            }
+          },
+          "title" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "description", "icon", "id", "moduleIds", "title" ]
+      },
+      "TraineeLesson" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          },
+          "durationSeconds" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "moduleId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "description", "durationSeconds", "id", "moduleId", "title" ]
+      },
+      "TraineeModule" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "lessonIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "format" : "uuid"
+            }
+          },
+          "title" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "description", "id", "lessonIds", "title" ]
       },
       "UpdateCategoryRequest" : {
         "type" : "object",

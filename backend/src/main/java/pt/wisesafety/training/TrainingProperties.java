@@ -15,6 +15,9 @@ record TrainingProperties(@Valid @NotNull Video video) {
   /**
    * @param maxSize largest video file accepted
    * @param uploadTtl how long an upload link works
+   * @param playbackTtl how long a playback link works (longer than a lesson, so it never expires
+   *     mid-video)
    */
-  record Video(@NotNull DataSize maxSize, @NotNull Duration uploadTtl) {}
+  record Video(
+      @NotNull DataSize maxSize, @NotNull Duration uploadTtl, @NotNull Duration playbackTtl) {}
 }
