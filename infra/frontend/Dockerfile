@@ -27,6 +27,9 @@ RUN apk upgrade --no-cache
 USER 101
 # Where nginx forwards /api. Templates in /etc/nginx/templates are filled from env vars at startup.
 ENV API_UPSTREAM=http://backend:8080
+# The storage origin that browsers may upload videos to and play them from (see the CSP in the
+# nginx template). Empty = same origin only.
+ENV STORAGE_ORIGIN=
 # Makes the image's entrypoint export NGINX_LOCAL_RESOLVERS (the DNS servers from /etc/resolv.conf,
 # Docker's embedded DNS in compose) for the template.
 ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1

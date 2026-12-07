@@ -91,6 +91,9 @@ services:
       dockerfile: ../infra/frontend/Dockerfile
       additional_contexts:
         nginx-config: ./infra/nginx
+    environment:
+      # Where the browser uploads lesson videos and plays them from (the local storage).
+      STORAGE_ORIGIN: http://localhost:${STORAGE_PORT:-9000}
     ports:
       - "${APP_PORT:-3000}:8080"
     depends_on:
