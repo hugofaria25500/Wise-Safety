@@ -22,3 +22,13 @@ test('pages run under the CSP with a fresh nonce on every request', async ({ pag
   );
   expect(nonces[0]).not.toEqual(nonces[1]);
 });
+
+// The admin form reads a chosen video's length through a blob: URL; without this it fails with "unreadable".
+test('the CSP lets the browser open a chosen video file to read its length', async ({
+  request,
+}) => {
+  const response = await request.get('/login');
+  const csp = response.headers()['content-security-policy'] ?? '';
+  const mediaSrc = /media-src ([^;]+)/.exec(csp)?.[1] ?? '';
+  expect(mediaSrc.split(' ')).toContain('blob:');
+});

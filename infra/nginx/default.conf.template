@@ -16,7 +16,7 @@ server {
 
     # Browsers upload lesson videos to the storage and play them from there (presigned URLs), so its
     # origin is allowed for connections and media. ${STORAGE_ORIGIN} is empty when not set.
-    set $content_security_policy "default-src 'self'; script-src 'self' 'nonce-$request_id'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ${STORAGE_ORIGIN}; media-src 'self' ${STORAGE_ORIGIN}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+    set $content_security_policy "default-src 'self'; script-src 'self' 'nonce-$request_id'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ${STORAGE_ORIGIN}; media-src 'self' blob: ${STORAGE_ORIGIN}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 
     include /etc/nginx/snippets/security-headers.conf;
 

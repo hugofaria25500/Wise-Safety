@@ -71,4 +71,4 @@ The browser sends lesson videos straight to the storage and plays them from ther
 | Where | What | Dev (automatic) | Production (R2, once, by hand) |
 |---|---|---|---|
 | Bucket CORS | Allow `PUT`, `GET`, `HEAD` from the site's origin | The backend sets it on startup (`DevStorageInitializer`) | Cloudflare dashboard → the videos bucket → Settings → CORS policy |
-| Content-Security-Policy | The storage origin in `connect-src` and `media-src` | `STORAGE_ORIGIN` in `compose.yml` | Set `STORAGE_ORIGIN` on the frontend container to the R2 endpoint |
+| Content-Security-Policy | The storage origin in `connect-src` and `media-src`; `blob:` in `media-src` so the browser can read the length of a chosen video | `STORAGE_ORIGIN` in `compose.yml` | Set `STORAGE_ORIGIN` on the frontend container to the R2 endpoint |
