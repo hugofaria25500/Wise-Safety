@@ -64,3 +64,11 @@ The two images (`infra/backend`, `infra/frontend`) are production-ready; how to 
 | Backend `unhealthy` | `docker compose logs backend` — usually the database isn't reachable |
 | Login returns 403 through nginx | The proxy must send `Host` with the port (`$http_host`) — see `infra/nginx/default.conf.template` |
 | Old data / broken schema in dev | `docker compose down -v` deletes the database volume; it's recreated on the next start |
+
+## Video upload: what the storage must allow
+The browser sends lesson videos straight to the storage and plays them from there, so two things must be set:
+
+| Where | What | Dev (automatic) | Production (R2, once, by hand) |
+|---|---|---|---|
+| Bucket CORS | Allow `PUT`, `GET`, `HEAD` from the site's origin | The backend sets it on startup (`DevStorageInitializer`) | Cloudflare dashboard → the videos bucket → Settings → CORS policy |
+| Content-Security-Policy | The storage origin in `connect-src` and `media-src` | `STORAGE_ORIGIN` in `compose.yml` | Set `STORAGE_ORIGIN` on the frontend container to the R2 endpoint |
