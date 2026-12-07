@@ -1,17 +1,15 @@
-import { ArrowRightIcon, CheckIcon, PlayIcon } from 'lucide-react';
+import { ArrowRightIcon, CheckIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import { NotFoundPage } from '@/components/NotFoundPage';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
 import { CatalogGate } from '../components/CatalogGate';
+import { LessonPlayer } from '../components/LessonPlayer';
 import { useCompleteLesson } from '../hooks/useCatalog';
 import { lessonsOfModule } from '../progress';
 
-/**
- * A video lesson with the other lessons of its module beside it. The player is a placeholder until
- * video delivery exists (docs/adr/0006-video-storage-and-delivery.md).
- */
+/** A video lesson with the other lessons of its module beside it. */
 export function LessonPage() {
   const { t } = useTranslation('training');
   const { lessonId } = useParams();
@@ -36,10 +34,10 @@ export function LessonPage() {
             />
             <div className="grid gap-6 lg:grid-cols-3">
               <div className="space-y-4 lg:col-span-2">
-                <div className="flex aspect-video flex-col items-center justify-center gap-3 rounded-lg bg-inverse text-inverse-foreground">
-                  <PlayIcon className="size-10" aria-hidden />
-                  <p className="text-sm text-inverse-muted-foreground">{t('lesson.placeholder')}</p>
-                </div>
+                <LessonPlayer lessonId={lesson.id} title={lesson.title} />
+                {lesson.description && (
+                  <p className="text-sm text-muted-foreground">{lesson.description}</p>
+                )}
                 <div className="flex flex-wrap gap-2">
                   <Button
                     onClick={() => {

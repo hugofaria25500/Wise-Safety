@@ -1,6 +1,6 @@
 import { PencilIcon, Trash2Icon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { CategoryResponse, CategoryResponseIcon } from '@/api/generated/model';
+import type { CategoryResponse } from '@/api/generated/model';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -12,13 +12,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { CategoryIcon } from '@/features/training';
-
-const ICON_KEYS = {
-  FIRE: 'fire',
-  EVENTS: 'events',
-  FIRST_AID: 'firstAid',
-  BUILDINGS: 'buildings',
-} as const satisfies Record<CategoryResponseIcon, string>;
 
 type CategoryTableProps = {
   categories: CategoryResponse[];
@@ -47,7 +40,7 @@ export function CategoryTable({ categories, onEdit, onDelete }: CategoryTablePro
             <TableRow key={category.id}>
               <TableCell className="font-medium whitespace-normal">
                 <span className="flex items-center gap-2">
-                  <CategoryIcon icon={ICON_KEYS[category.icon]} className="size-4 shrink-0" />
+                  <CategoryIcon icon={category.icon} className="size-4 shrink-0" />
                   {category.title}
                 </span>
               </TableCell>

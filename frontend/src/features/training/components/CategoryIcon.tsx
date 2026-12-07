@@ -2,10 +2,10 @@ import { BuildingIcon, CalendarDaysIcon, FlameIcon, HeartPulseIcon } from 'lucid
 import type { CategoryIcon as CategoryIconKey } from '../types';
 
 const ICONS = {
-  fire: FlameIcon,
-  events: CalendarDaysIcon,
-  firstAid: HeartPulseIcon,
-  buildings: BuildingIcon,
+  FIRE: FlameIcon,
+  EVENTS: CalendarDaysIcon,
+  FIRST_AID: HeartPulseIcon,
+  BUILDINGS: BuildingIcon,
 } satisfies Record<CategoryIconKey, typeof FlameIcon>;
 
 /** Decorative icon of a category. */

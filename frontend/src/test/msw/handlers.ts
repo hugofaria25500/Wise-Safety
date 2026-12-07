@@ -5,6 +5,7 @@ import { adminUserHandlers } from './admin-user-handlers';
 import { catalogHandlers } from './catalog-handlers';
 import { organizationHandlers } from './organization-handlers';
 import { problem } from './problem';
+import { trainingHandlers } from './training-handlers';
 
 /**
  * A fake backend with the same rules and error codes as the real one, so tests exercise
@@ -95,4 +96,5 @@ export const handlers = [
   ...organizationHandlers,
   ...adminUserHandlers,
   ...catalogHandlers,
+  ...trainingHandlers,
 ];

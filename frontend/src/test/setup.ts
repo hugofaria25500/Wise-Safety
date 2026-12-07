@@ -1,9 +1,13 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import i18n from '@/i18n';
 import { useAuthStore } from '@/stores/auth-store';
 import { db } from './msw/db';
 import { server } from './msw/server';
+
+// The first render of a page loads its route module; with parallel workers that can pass the
+// default 1 s. A longer limit only matters when something is slow, so passing tests stay fast.
+configure({ asyncUtilTimeout: 4000 });
 
 // ---- Browser APIs that jsdom doesn't implement (used by Radix UI / theme) ----
 window.matchMedia = (query: string) =>

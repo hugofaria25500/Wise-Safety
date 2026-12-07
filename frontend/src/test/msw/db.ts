@@ -4,8 +4,11 @@ import type {
   LessonResponse,
   ModuleResponse,
   OrganizationResponse,
+  TraineeCatalogResponse,
   UserResponse,
 } from '@/api/generated/model';
+
+type Catalog = TraineeCatalogResponse;
 
 /** A module as stored: lessons and categories are worked out when it is returned. */
 export type CatalogModule = Omit<ModuleResponse, 'lessons' | 'categoryIds'>;
@@ -42,6 +45,8 @@ type State = {
     /** Upload keys whose file reached the fake storage. */
     uploads: Map<string, number>; // key → size in bytes
   };
+  /** What a trainee sees, and which lessons the signed-in user finished. */
+  training: { catalog: Catalog; completed: Set<string> };
   /** Ids of organizations that still have users (delete is refused). */
   organizationsWithUsers: Set<string>;
   /** Accounts as the admin list shows them. */
@@ -50,11 +55,19 @@ type State = {
   invitationTokens: Map<string, string>;
 };
 
+function emptyTraining(): State['training'] {
+  return {
+    catalog: { categories: [], modules: [], lessons: [], completedLessonIds: [] },
+    completed: new Set(),
+  };
+}
+
 const state: State = {
   users: [],
   hasRefreshCookie: false,
   organizations: [],
   catalog: { categories: [], modules: [], lessons: [], uploads: new Map() },
+  training: emptyTraining(),
   organizationsWithUsers: new Set(),
   adminUsers: [],
   invitationTokens: new Map(),
@@ -79,6 +92,7 @@ export const db = {
     state.hasRefreshCookie = false;
     state.organizations = [];
     state.catalog = { categories: [], modules: [], lessons: [], uploads: new Map() };
+    state.training = emptyTraining();
     state.organizationsWithUsers = new Set();
     state.adminUsers = [];
     state.invitationTokens = new Map();

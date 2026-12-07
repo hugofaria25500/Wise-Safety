@@ -1,33 +1,14 @@
-/** The training catalogue. Mirrors what the backend will return (docs/features/training-courses.md). */
-export type CategoryIcon = 'fire' | 'events' | 'firstAid' | 'buildings';
+import type {
+  TraineeCatalogResponse,
+  TraineeCategory,
+  TraineeCategoryIcon,
+  TraineeLesson,
+  TraineeModule,
+} from '@/api/generated/model';
 
-export type Lesson = {
-  id: string;
-  moduleId: string;
-  title: string;
-  durationMinutes: number;
-};
-
-/** A module can belong to several categories. */
-export type TrainingModule = {
-  id: string;
-  title: string;
-  description: string;
-  lessonIds: string[];
-};
-
-export type Category = {
-  id: string;
-  title: string;
-  description: string;
-  icon: CategoryIcon;
-  moduleIds: string[];
-};
-
-export type Catalog = {
-  categories: Category[];
-  modules: TrainingModule[];
-  lessons: Lesson[];
-  /** Ids of the lessons the signed-in user has finished. */
-  completedLessonIds: string[];
-};
+/** The trainee catalogue, as the API returns it (docs/features/training-courses.md). */
+export type Catalog = TraineeCatalogResponse;
+export type Category = TraineeCategory;
+export type CategoryIcon = TraineeCategoryIcon;
+export type Lesson = TraineeLesson;
+export type TrainingModule = TraineeModule;

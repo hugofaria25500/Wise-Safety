@@ -12,27 +12,43 @@
     "title": "Courses",
     "description": "Your WiseSafety training, by category.",
     "overall": "Overall progress",
-    "continue": { "label": "Pick up where you left off", "action": "Continue" },
+    "continue": {
+      "label": "Pick up where you left off",
+      "action": "Continue"
+    },
     "allDone": {
       "title": "You have finished everything",
       "description": "Well done! New training will appear here."
     },
     "categories": "Categories"
   },
-  "category": { "modules_one": "{{count}} module", "modules_other": "{{count}} modules" },
-  "module": { "partOf": "Part of:" },
+  "category": {
+    "modules_one": "{{count}} module",
+    "modules_other": "{{count}} modules"
+  },
+  "module": {
+    "partOf": "Part of:"
+  },
   "lesson": {
     "minutes_one": "{{count}} min",
     "minutes_other": "{{count}} min",
     "inModule": "Module: {{module}}",
-    "placeholder": "Sample video: the real lesson video arrives with the courses feature.",
     "markDone": "Mark as completed",
     "done": "Completed",
     "next": "Next lesson",
-    "listLabel": "Lessons in this module"
+    "listLabel": "Lessons in this module",
+    "videoError": {
+      "title": "The video could not be loaded",
+      "message": "Check your connection and try again."
+    }
   },
-  "progress": { "lessonsDone": "{{done}} of {{total}} lessons" },
-  "status": { "completed": "Completed", "lessonCompleted": "Completed" },
+  "progress": {
+    "lessonsDone": "{{done}} of {{total}} lessons"
+  },
+  "status": {
+    "completed": "Completed",
+    "lessonCompleted": "Completed"
+  },
   "inProgress": {
     "title": "In progress",
     "description": "Modules you have started.",
