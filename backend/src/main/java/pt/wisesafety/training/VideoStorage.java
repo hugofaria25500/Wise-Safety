@@ -41,10 +41,14 @@ class VideoStorage {
         .toString();
   }
 
-  /** The size of the stored object, or empty when nothing was uploaded under this key. */
-  Optional<Long> sizeOf(String key) {
+  /** What is stored under the key. */
+  record StoredVideo(long sizeBytes, String contentType) {}
+
+  /** The stored object, or empty when nothing was uploaded under this key. */
+  Optional<StoredVideo> inspect(String key) {
     try {
-      return Optional.of(s3.headObject(request -> request.bucket(bucket).key(key)).contentLength());
+      var head = s3.headObject(request -> request.bucket(bucket).key(key));
+      return Optional.of(new StoredVideo(head.contentLength(), head.contentType()));
     } catch (NoSuchKeyException missing) {
       return Optional.empty();
     }

@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { FilmIcon, UploadIcon, XIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { LessonResponse } from '@/api/generated/model';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { formatDuration, formatFileSize } from '@/lib/format';
 import { cn } from '@/lib/utils';
+import { ConfirmDeleteDialog } from './ConfirmDeleteDialog';
 import { useLessonVideo } from '../hooks/useLessonVideo';
 import { VIDEO_TYPE } from '../lib/video-upload';
 
@@ -13,6 +15,7 @@ type LessonVideoProps = { lesson: LessonResponse };
 export function LessonVideo({ lesson }: LessonVideoProps) {
   const { t, i18n } = useTranslation('trainingAdmin');
   const { upload, remove, percent } = useLessonVideo(lesson);
+  const [isConfirmingRemoval, setIsConfirmingRemoval] = useState(false);
   const hasVideo = lesson.videoSizeBytes != null && lesson.durationSeconds != null;
 
   if (upload.isPending) {
@@ -64,16 +67,33 @@ export function LessonVideo({ lesson }: LessonVideoProps) {
         <Button
           variant="ghost"
           size="sm"
-          disabled={remove.isPending}
           aria-label={t('video.removeFor', { name: lesson.title })}
           onClick={() => {
-            remove.mutate({ lessonId: lesson.id });
+            setIsConfirmingRemoval(true);
           }}
         >
           <XIcon aria-hidden />
           {t('video.remove')}
         </Button>
       )}
+      <ConfirmDeleteDialog
+        title={isConfirmingRemoval ? t('video.removeTitle', { name: lesson.title }) : undefined}
+        description={t('video.removeDescription')}
+        isPending={remove.isPending}
+        onClose={() => {
+          setIsConfirmingRemoval(false);
+        }}
+        onConfirm={() => {
+          remove.mutate(
+            { lessonId: lesson.id },
+            {
+              onSettled: () => {
+                setIsConfirmingRemoval(false);
+              },
+            },
+          );
+        }}
+      />
     </div>
   );
 }

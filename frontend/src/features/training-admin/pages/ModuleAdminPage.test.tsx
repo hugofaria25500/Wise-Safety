@@ -178,7 +178,7 @@ describe('ModuleAdminPage lesson videos', () => {
 
   it('uploads an MP4 and shows its length and size', async () => {
     await openLesson();
-    const file = new File(['video'], 'plan.mp4', { type: 'video/mp4' });
+    const file = new File([new Uint8Array(1_500_000)], 'plan.mp4', { type: 'video/mp4' });
 
     fireEvent.change(screen.getByLabelText('Upload video for Lesson A'), {
       target: { files: [file] },
@@ -209,6 +209,7 @@ describe('ModuleAdminPage lesson videos', () => {
     expect(screen.getByText('1:30 · 3 MB')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Remove video of Lesson A' }));
+    await user.click(await screen.findByRole('button', { name: 'Delete' }));
 
     expect(await screen.findByText('No video yet')).toBeInTheDocument();
   });

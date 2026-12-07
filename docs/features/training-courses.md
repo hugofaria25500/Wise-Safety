@@ -53,7 +53,9 @@ WiseSafety staff organise training into **categories** (âmbitos), each with **m
 | POST | /lessons/{id}/video-upload/complete | Body `key` and `durationSeconds`. Attaches the file. 422 `lesson.video.notUploaded` |
 | DELETE | /lessons/{id}/video | Remove the video |
 
-Error codes: `category.notFound`, `module.notFound`, `lesson.notFound`, `category.unknownModule` (422), `category.duplicateModules` (422), `module.inUse` (422).
+Error codes: `category.notFound`, `module.notFound`, `lesson.notFound`, `category.unknownModule` (422), `category.duplicateModules` (422), `module.inUse` (422), `lesson.video.notMp4`, `lesson.video.tooLarge`, `lesson.video.notUploaded` (all 422).
+
+An upload that is never completed leaves a file in the bucket. Add a lifecycle rule in R2 to expire old `lessons/` objects that no lesson uses, or clean them by hand.
 Planned next: the trainee read API (`GET /categories`, `GET /modules/{id}`) and `GET /lessons/{id}/playback`.
 
 ## 7. UI
@@ -67,7 +69,8 @@ Planned next: the trainee read API (`GET /categories`, `GET /modules/{id}`) and 
 
 ## 9. Tests
 - Integration (`TrainingCatalogIT`): every endpoint 401 and 403, CRUD, ordering, shared modules, delete rules, stale versions.
-- Frontend: the admin pages against the fake API (`TrainingAdminPage.test.tsx`, `ModuleAdminPage.test.tsx`). E2E: an admin builds a category, a module and a lesson, then removes them.
+- Integration (`LessonVideoIT`, real RustFS): 401/403, upload and attach, replace, remove, deleting a lesson or module deletes its files, wrong type/size/key refused.
+- Frontend: the admin pages against the fake API (`TrainingAdminPage.test.tsx`, `ModuleAdminPage.test.tsx`, including the video cases). E2E: an admin builds a category, a module and a lesson, then removes them (`training-catalog.spec.ts`), and uploads a video (`lesson-video.spec.ts`).
 
 ## 10. Out of scope
 Subtitles, downloadable attachments, prerequisites, multiple admins editing live, quizzes ([Quizzes](training-quizzes.md)), transcoding to HLS.

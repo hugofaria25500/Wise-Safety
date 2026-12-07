@@ -40,7 +40,7 @@ type State = {
     modules: CatalogModule[];
     lessons: LessonResponse[];
     /** Upload keys whose file reached the fake storage. */
-    uploads: Set<string>;
+    uploads: Map<string, number>; // key → size in bytes
   };
   /** Ids of organizations that still have users (delete is refused). */
   organizationsWithUsers: Set<string>;
@@ -54,7 +54,7 @@ const state: State = {
   users: [],
   hasRefreshCookie: false,
   organizations: [],
-  catalog: { categories: [], modules: [], lessons: [], uploads: new Set() },
+  catalog: { categories: [], modules: [], lessons: [], uploads: new Map() },
   organizationsWithUsers: new Set(),
   adminUsers: [],
   invitationTokens: new Map(),
@@ -78,7 +78,7 @@ export const db = {
     ];
     state.hasRefreshCookie = false;
     state.organizations = [];
-    state.catalog = { categories: [], modules: [], lessons: [], uploads: new Set() };
+    state.catalog = { categories: [], modules: [], lessons: [], uploads: new Map() };
     state.organizationsWithUsers = new Set();
     state.adminUsers = [];
     state.invitationTokens = new Map();

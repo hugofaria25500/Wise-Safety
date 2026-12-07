@@ -106,6 +106,8 @@
     "removeFor": "Remover o vídeo de {{name}}",
     "uploading": "A carregar o vídeo de {{name}}",
     "uploaded": "Vídeo carregado.",
+    "removeTitle": "Remover o vídeo de {{name}}?",
+    "removeDescription": "O ficheiro é apagado definitivamente. Os formandos deixam de ver este vídeo.",
     "removed": "Vídeo removido."
   }
 }

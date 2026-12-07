@@ -39,6 +39,7 @@ class LessonVideoIT extends IntegrationTest {
   private String admin;
   private String bucket;
   private String prefix;
+  private Object lastModuleId;
 
   @BeforeEach
   void setUp() throws Exception {
@@ -209,8 +210,61 @@ class LessonVideoIT extends IntegrationTest {
   }
 
   @Test
+  void deletingTheModuleDeletesTheFilesOfItsLessons() throws Exception {
+    UUID lesson = createLesson();
+    String key = upload(lesson, FILE);
+    complete(lesson, key, 10);
+
+    mockMvc
+        .perform(delete("/api/v1/admin/modules/" + lastModuleId).header("Authorization", admin))
+        .andExpect(status().isNoContent());
+
+    assertThat(exists(key)).isFalse();
+  }
+
+  @Test
+  void theUploadLinkRefusesAnotherContentType() throws Exception {
+    UUID lesson = createLesson();
+    String url =
+        JsonPath.read(
+            start(lesson, "video/mp4", FILE.length).andReturn().getResponse().getContentAsString(),
+            "$.uploadUrl");
+
+    HttpResponse<Void> response =
+        http.send(
+            HttpRequest.newBuilder(URI.create(url))
+                .header("Content-Type", "text/html")
+                .PUT(HttpRequest.BodyPublishers.ofByteArray(FILE))
+                .build(),
+            HttpResponse.BodyHandlers.discarding());
+
+    assertThat(response.statusCode()).isGreaterThanOrEqualTo(400);
+  }
+
+  @Test
+  void aStoredFileThatIsNotAnMp4IsRefusedAndDeleted() throws Exception {
+    UUID lesson = createLesson();
+    String key = "lessons/" + lesson + "/" + UUID.randomUUID() + ".mp4";
+    s3.putObject(
+        request -> request.bucket(bucket).key(key).contentType("text/html"),
+        software.amazon.awssdk.core.sync.RequestBody.fromBytes(FILE));
+
+    complete(lesson, key, 10)
+        .andExpect(status().isUnprocessableContent())
+        .andExpect(jsonPath("$.code").value("lesson.video.notUploaded"));
+
+    assertThat(exists(key)).isFalse();
+  }
+
+  @Test
   void unknownLessonsAreNotFound() throws Exception {
     start(UUID.randomUUID(), "video/mp4", 10).andExpect(status().isNotFound());
+    complete(UUID.randomUUID(), "lessons/x/y.mp4", 10).andExpect(status().isNotFound());
+    mockMvc
+        .perform(
+            delete("/api/v1/admin/lessons/" + UUID.randomUUID() + "/video")
+                .header("Authorization", admin))
+        .andExpect(status().isNotFound());
   }
 
   @Test
@@ -291,10 +345,11 @@ class LessonVideoIT extends IntegrationTest {
             .andReturn()
             .getResponse()
             .getContentAsString();
+    lastModuleId = JsonPath.read(module, "$.id");
     String lesson =
         mockMvc
             .perform(
-                post("/api/v1/admin/modules/" + JsonPath.read(module, "$.id") + "/lessons")
+                post("/api/v1/admin/modules/" + lastModuleId + "/lessons")
                     .header("Authorization", admin)
                     .contentType(MediaType.APPLICATION_JSON)
                     .content("{\"title\": \"%sLesson\", \"description\": \"x\"}".formatted(prefix)))

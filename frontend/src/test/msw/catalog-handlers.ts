@@ -25,7 +25,7 @@ function guard(request: Request) {
 }
 
 const catalog = () => db.state.catalog;
-const MAX_VIDEO_BYTES = 2_000_000_000;
+const MAX_VIDEO_BYTES = 2 * 1024 ** 3;
 
 function lessonsOf(moduleId: string) {
   return catalog()
@@ -213,7 +213,8 @@ export const catalogHandlers = [
   ),
 
   http.put('https://storage.test/videos/*', ({ request }) => {
-    catalog().uploads.add(new URL(request.url).pathname.replace('/videos/', ''));
+    const size = Number(request.headers.get('content-length') ?? 0);
+    catalog().uploads.set(new URL(request.url).pathname.replace('/videos/', ''), size);
     return new HttpResponse(null, {
       status: 200,
       headers: { 'Access-Control-Allow-Origin': '*' },
@@ -227,7 +228,10 @@ export const catalogHandlers = [
     if (!lesson) return problem(404, 'lesson.notFound');
     const body = (await request.json()) as CompleteVideoUploadRequest;
     if (!catalog().uploads.has(body.key)) return problem(422, 'lesson.video.notUploaded');
-    Object.assign(lesson, { durationSeconds: body.durationSeconds, videoSizeBytes: 1_500_000 });
+    Object.assign(lesson, {
+      durationSeconds: body.durationSeconds,
+      videoSizeBytes: catalog().uploads.get(body.key),
+    });
     touch(lesson);
     return HttpResponse.json(lesson);
   }),

@@ -106,6 +106,8 @@
     "removeFor": "Remove video of {{name}}",
     "uploading": "Uploading video of {{name}}",
     "uploaded": "Video uploaded.",
+    "removeTitle": "Remove the video of {{name}}?",
+    "removeDescription": "The file is deleted for good. Trainees will no longer see this video.",
     "removed": "Video removed."
   }
 }
