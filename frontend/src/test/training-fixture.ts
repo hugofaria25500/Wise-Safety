@@ -1,7 +1,11 @@
-import type { Category, Lesson, TrainingModule } from '../types';
+import type { Catalog } from '@/features/training/types';
 
-// Mock content, written in Portuguese like the real catalogue will be (it is data from the
-// backend, not UI text). Replaced by the API in the courses feature.
+type Lesson = Catalog['lessons'][number];
+type TrainingModule = Catalog['modules'][number];
+type Category = Catalog['categories'][number];
+
+// A catalogue like the real one: Portuguese content (it is data from the backend, not UI text),
+// one module shared by two categories. The fake API serves it when a test asks for it.
 
 type LessonSeed = [title: string, minutes: number];
 
@@ -10,7 +14,8 @@ function buildModule(id: string, title: string, description: string, seeds: Less
     id: `${id}-${index + 1}`,
     moduleId: id,
     title: lessonTitle,
-    durationMinutes,
+    description: '',
+    durationSeconds: durationMinutes * 60,
   }));
   const trainingModule: TrainingModule = {
     id,
@@ -101,36 +106,43 @@ const built = [
   ),
 ];
 
-export const MOCK_MODULES: TrainingModule[] = built.map((entry) => entry.trainingModule);
-export const MOCK_LESSONS: Lesson[] = built.flatMap((entry) => entry.lessons);
+export const TRAINING_MODULES: TrainingModule[] = built.map((entry) => entry.trainingModule);
+export const TRAINING_LESSONS: Lesson[] = built.flatMap((entry) => entry.lessons);
 
-export const MOCK_CATEGORIES: Category[] = [
+export const TRAINING_CATEGORIES: Category[] = [
   {
     id: 'fire-safety',
     title: 'Segurança contra incêndio',
     description: 'Prevenir, combater e evacuar em caso de incêndio.',
-    icon: 'fire',
+    icon: 'FIRE',
     moduleIds: ['fire-basics', 'first-response', 'evacuation'],
   },
   {
     id: 'events',
     title: 'Segurança em eventos',
     description: 'Proteger pessoas em concertos, festivais e grandes encontros.',
-    icon: 'events',
+    icon: 'EVENTS',
     moduleIds: ['crowd-management', 'access-control', 'evacuation', 'emergency-comms'],
   },
   {
     id: 'first-aid',
     title: 'Primeiros socorros',
     description: 'Saber agir nos primeiros minutos de uma emergência médica.',
-    icon: 'firstAid',
+    icon: 'FIRST_AID',
     moduleIds: ['basic-life-support', 'emergency-comms'],
   },
   {
     id: 'buildings',
     title: 'Segurança de edifícios',
     description: 'Avaliar riscos e manter edifícios seguros.',
-    icon: 'buildings',
+    icon: 'BUILDINGS',
     moduleIds: ['risk-analysis', 'fire-basics'],
   },
 ];
+
+export const TRAINING_CATALOG: Catalog = {
+  categories: TRAINING_CATEGORIES,
+  modules: TRAINING_MODULES,
+  lessons: TRAINING_LESSONS,
+  completedLessonIds: [],
+};

@@ -49,7 +49,9 @@ export function ModulePage() {
                       {index + 1}. {lesson.title}
                     </span>
                     <span className="text-sm text-muted-foreground tabular-nums">
-                      {t('lesson.minutes', { count: lesson.durationMinutes })}
+                      {t('lesson.minutes', {
+                        count: Math.max(1, Math.round(lesson.durationSeconds / 60)),
+                      })}
                     </span>
                     {completed.has(lesson.id) && (
                       <span className="sr-only">{t('status.lessonCompleted')}</span>

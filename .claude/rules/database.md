@@ -39,6 +39,9 @@ paths:
 - Booleans: `boolean not null default false` — avoid nullable booleans.
 - Email uniqueness: unique index on `lower(email)`.
 
+## Link tables
+- A pure link table (no behavior of its own, e.g. `training_lesson_completions`) may use a composite primary key and skip `id`, `updated_at` and `version`. It is then read and written with plain SQL (`JdbcClient`, `ON CONFLICT DO NOTHING` for idempotency) instead of a JPA entity.
+
 ## Integrity & performance
 - Foreign keys always declared, with explicit `ON DELETE` behavior.
 - Index every foreign key and every column used in frequent `WHERE`/`ORDER BY`.

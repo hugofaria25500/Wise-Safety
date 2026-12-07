@@ -1,4 +1,4 @@
-import { ArrowRightIcon, PartyPopperIcon } from 'lucide-react';
+import { ArrowRightIcon, GraduationCapIcon, PartyPopperIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { EmptyState } from '@/components/EmptyState';
@@ -41,6 +41,12 @@ export function TrainingHomePage() {
                     </Button>
                   </CardContent>
                 </Card>
+              ) : overall.total === 0 ? (
+                <EmptyState
+                  icon={GraduationCapIcon}
+                  title={t('home.nothingYet.title')}
+                  description={t('home.nothingYet.description')}
+                />
               ) : (
                 <EmptyState
                   icon={PartyPopperIcon}

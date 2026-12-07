@@ -1,7 +1,13 @@
 import { screen, within } from '@testing-library/react';
+import { http } from 'msw';
+import { problem } from '@/test/msw/problem';
+import { server } from '@/test/msw/server';
+import { db } from '@/test/msw/db';
 import { renderApp, signIn } from '@/test/render';
+import { TRAINING_CATALOG } from '@/test/training-fixture';
 
 async function open(route: string) {
+  db.state.training.catalog = TRAINING_CATALOG;
   signIn();
   const view = renderApp(route);
   await screen.findByRole('heading', { level: 1 });
@@ -9,6 +15,16 @@ async function open(route: string) {
 }
 
 describe('training area', () => {
+  it('shows an empty catalogue to a new trainee with nothing in progress', async () => {
+    signIn();
+    renderApp('/formacao');
+
+    expect(await screen.findByRole('heading', { name: 'Courses', level: 1 })).toBeInTheDocument();
+    expect(await screen.findByText('No training available yet')).toBeInTheDocument();
+    expect(screen.queryByText('You have finished everything')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Continue/ })).not.toBeInTheDocument();
+  });
+
   it('requires login', async () => {
     renderApp('/formacao');
 
@@ -63,6 +79,25 @@ describe('training area', () => {
     expect(screen.getByText('1 of 3 lessons')).toBeInTheDocument();
   });
 
+  it('tells the trainee when the lesson cannot be marked as completed', async () => {
+    const { user } = await open('/formacao/aulas/evacuation-1');
+    server.use(
+      http.put('*/api/v1/training/lessons/:id/completion', () => problem(404, 'lesson.notFound')),
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Mark as completed' }));
+
+    expect(await screen.findByText(/lesson no longer exists/i)).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Mark as completed' })).toBeEnabled();
+  });
+
+  it('plays the video of the lesson', async () => {
+    await open('/formacao/aulas/evacuation-1');
+
+    const video = await screen.findByLabelText('Sinalética de emergência');
+    expect(video).toHaveAttribute('src', 'https://storage.test/videos/evacuation-1.mp4');
+  });
+
   it('moves a finished module to Completed', async () => {
     const { user } = await open('/formacao/aulas/access-control-1');
     const markDone = () => user.click(screen.getByRole('button', { name: 'Mark as completed' }));
@@ -86,6 +121,7 @@ describe('training area', () => {
   });
 
   it('shows not found for an unknown module', async () => {
+    db.state.training.catalog = TRAINING_CATALOG;
     signIn();
     renderApp('/formacao/modulos/nope');
 

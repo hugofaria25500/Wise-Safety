@@ -1,4 +1,4 @@
-import { MOCK_CATEGORIES, MOCK_LESSONS, MOCK_MODULES } from './mock/catalog-data';
+import { TRAINING_CATEGORIES, TRAINING_LESSONS, TRAINING_MODULES } from '@/test/training-fixture';
 import {
   categoriesOfModule,
   categoryProgress,
@@ -11,9 +11,9 @@ import type { Catalog } from './types';
 
 function catalogWith(completedLessonIds: string[]): Catalog {
   return {
-    categories: MOCK_CATEGORIES,
-    modules: MOCK_MODULES,
-    lessons: MOCK_LESSONS,
+    categories: TRAINING_CATEGORIES,
+    modules: TRAINING_MODULES,
+    lessons: TRAINING_LESSONS,
     completedLessonIds,
   };
 }
@@ -24,7 +24,7 @@ describe('training progress', () => {
   it('counts the lessons done in a module', () => {
     const catalog = catalogWith(['fire-basics-1', 'fire-basics-2']);
 
-    const progress = moduleProgress(catalog, find(MOCK_MODULES, 'fire-basics'));
+    const progress = moduleProgress(catalog, find(TRAINING_MODULES, 'fire-basics'));
 
     expect(progress).toEqual({ done: 2, total: 3 });
   });
@@ -38,9 +38,9 @@ describe('training progress', () => {
   it('counts a lesson of a shared module in every category that has the module', () => {
     const catalog = catalogWith(['evacuation-1']);
 
-    const fire = categoryProgress(catalog, find(MOCK_CATEGORIES, 'fire-safety'));
-    const events = categoryProgress(catalog, find(MOCK_CATEGORIES, 'events'));
-    const firstAid = categoryProgress(catalog, find(MOCK_CATEGORIES, 'first-aid'));
+    const fire = categoryProgress(catalog, find(TRAINING_CATEGORIES, 'fire-safety'));
+    const events = categoryProgress(catalog, find(TRAINING_CATEGORIES, 'events'));
+    const firstAid = categoryProgress(catalog, find(TRAINING_CATEGORIES, 'first-aid'));
 
     expect([fire.done, events.done, firstAid.done]).toEqual([1, 1, 0]);
     expect(categoriesOfModule(catalog, 'evacuation').map((c) => c.id)).toEqual([
@@ -53,7 +53,7 @@ describe('training progress', () => {
     const progress = overallProgress(catalogWith(['fire-basics-1']));
 
     expect(progress.done).toBe(1);
-    expect(progress.total).toBe(MOCK_LESSONS.length);
+    expect(progress.total).toBe(TRAINING_LESSONS.length);
   });
 
   it('suggests the first lesson when nothing was started', () => {
@@ -67,6 +67,6 @@ describe('training progress', () => {
   });
 
   it('suggests nothing when every lesson is done', () => {
-    expect(nextLesson(catalogWith(MOCK_LESSONS.map((l) => l.id)))).toBeUndefined();
+    expect(nextLesson(catalogWith(TRAINING_LESSONS.map((l) => l.id)))).toBeUndefined();
   });
 });

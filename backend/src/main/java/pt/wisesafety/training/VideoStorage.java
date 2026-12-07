@@ -41,6 +41,15 @@ class VideoStorage {
         .toString();
   }
 
+  /** A URL the player streams the video from. Supports range requests, so seeking works. */
+  String presignPlayback(String key, Duration ttl) {
+    return presigner
+        .presignGetObject(request ->
+            request.signatureDuration(ttl).getObjectRequest(get -> get.bucket(bucket).key(key)))
+        .url()
+        .toString();
+  }
+
   /** What is stored under the key. */
   record StoredVideo(long sizeBytes, String contentType) {}
 
