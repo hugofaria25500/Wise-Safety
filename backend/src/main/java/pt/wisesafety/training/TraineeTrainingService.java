@@ -88,6 +88,8 @@ class TraineeTrainingService {
                     category.getDescription(),
                     category.getIcon(),
                     category.getModuleIds().stream().filter(visibleModuleIds::contains).toList()))
+            // A category with nothing to watch yet is hidden, like an empty module.
+            .filter(category -> !category.moduleIds().isEmpty())
             .toList();
     var visibleLessons =
         watchable.stream()

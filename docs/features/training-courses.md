@@ -23,7 +23,7 @@ WiseSafety staff organise training into **categories** (âmbitos), each with **m
 - Deleting a category keeps its modules. Deleting a module deletes its lessons, and is refused (422 `module.inUse`) while any category includes it.
 - Deleting a lesson closes the gap in the module's order.
 - Updates carry the `version` the client saw; an old version returns 409. Reordering lessons sends the module's `version` and bumps it.
-- **Trainee visibility:** a lesson is visible only when it has a video and its module is in a published category. A module with no visible lesson is hidden. Anything else is 404, so drafts never leak.
+- **Trainee visibility:** a lesson is visible only when it has a video and its module is in a published category. A module with no visible lesson is hidden, and so is a category left with no visible module. Anything else is 404, so drafts never leak.
 - **Progress** is per user and stored on the server: finishing a lesson is idempotent. A shared module's lessons count in every category that has it.
 - Enrollment per user or organization is decided later (see [Training accounts](training-accounts.md)). Until then every signed-in user sees every published category.
 

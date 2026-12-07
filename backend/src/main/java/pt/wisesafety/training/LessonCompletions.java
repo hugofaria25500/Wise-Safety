@@ -1,5 +1,6 @@
 package pt.wisesafety.training;
 
+import java.sql.Timestamp;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
@@ -36,7 +37,7 @@ class LessonCompletions {
             """)
         .param("userId", userId)
         .param("lessonId", lessonId)
-        .param("completedAt", java.sql.Timestamp.from(Instant.now(clock)))
+        .param("completedAt", Timestamp.from(Instant.now(clock)))
         .update();
   }
 }

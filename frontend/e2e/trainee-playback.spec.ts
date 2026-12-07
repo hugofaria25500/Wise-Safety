@@ -37,10 +37,11 @@ test('a trainee sees a published lesson, streams its video and keeps their progr
     data: CONTENT,
   });
   expect(uploaded.ok()).toBe(true);
-  await request.post(`/api/v1/admin/lessons/${lessonId}/video-upload/complete`, {
+  const completed = await request.post(`/api/v1/admin/lessons/${lessonId}/video-upload/complete`, {
     headers,
     data: { key: target.key, durationSeconds: 42 },
   });
+  expect(completed.ok()).toBe(true);
   const category = await request.post('/api/v1/admin/categories', {
     headers,
     data: {
@@ -61,7 +62,7 @@ test('a trainee sees a published lesson, streams its video and keeps their progr
     const video = page.getByLabel(lessonTitle);
     await expect(video).toHaveAttribute('src', /lessons\/.+\.mp4/);
 
-    // The browser, not the test, fetches it: this is what the CSP and the bucket CORS allow.
+    // The browser fetches the file: the CSP (connect-src) and the bucket CORS must allow it.
     const src = await video.getAttribute('src');
     const body = await page.evaluate(async (url) => (await fetch(url)).text(), src ?? '');
     expect(body).toBe(CONTENT);

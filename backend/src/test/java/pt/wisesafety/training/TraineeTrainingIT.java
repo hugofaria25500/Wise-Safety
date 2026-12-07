@@ -108,6 +108,15 @@ class TraineeTrainingIT extends IntegrationTest {
         .containsExactly(ready.toString());
   }
 
+  @Test
+  void aPublishedCategoryWithNothingToWatchIsHidden() throws Exception {
+    UUID module = createModule("No videos");
+    createLesson(module, "Not recorded yet");
+    UUID category = createCategory("Empty", "PUBLISHED", List.of(module));
+
+    assertThat(ids(catalog(trainee), "categories", category)).isEmpty();
+  }
+
   // --- progress ---
 
   @Test

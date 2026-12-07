@@ -20,7 +20,11 @@
       "title": "You have finished everything",
       "description": "Well done! New training will appear here."
     },
-    "categories": "Categories"
+    "categories": "Categories",
+    "nothingYet": {
+      "title": "No training available yet",
+      "description": "New training will appear here when it is published."
+    }
   },
   "category": {
     "modules_one": "{{count}} module",

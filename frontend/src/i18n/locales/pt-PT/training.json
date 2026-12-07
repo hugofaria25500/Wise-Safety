@@ -20,7 +20,11 @@
       "title": "Concluíste tudo",
       "description": "Parabéns! As novas formações vão aparecer aqui."
     },
-    "categories": "Categorias"
+    "categories": "Categorias",
+    "nothingYet": {
+      "title": "Ainda não há formações disponíveis",
+      "description": "As novas formações aparecem aqui quando forem publicadas."
+    }
   },
   "category": {
     "modules_one": "{{count}} módulo",
@@ -39,7 +43,7 @@
     "listLabel": "Aulas deste módulo",
     "videoError": {
       "title": "Não foi possível carregar o vídeo",
-      "message": "Verifique a ligação e tente novamente."
+      "message": "Verifica a ligação e tenta novamente."
     }
   },
   "progress": {
