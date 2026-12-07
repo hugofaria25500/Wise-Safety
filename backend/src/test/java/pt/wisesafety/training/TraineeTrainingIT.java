@@ -16,16 +16,23 @@ import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import pt.wisesafety.shared.storage.StorageProperties;
 import pt.wisesafety.support.IntegrationTest;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.NoSuchBucketException;
 
 class TraineeTrainingIT extends IntegrationTest {
 
   private static final byte[] FILE = "not really a video, but bytes".getBytes();
 
   private final HttpClient http = HttpClient.newHttpClient();
+
+  @Autowired private S3Client s3;
+  @Autowired private StorageProperties storageProperties;
 
   private String admin;
   private String trainee;
@@ -36,6 +43,12 @@ class TraineeTrainingIT extends IntegrationTest {
     admin = newAdminBearer();
     trainee = newUserBearer();
     prefix = "tt-" + UUID.randomUUID().toString().substring(0, 8) + " ";
+    String bucket = storageProperties.buckets().videos();
+    try {
+      s3.headBucket(request -> request.bucket(bucket));
+    } catch (NoSuchBucketException missing) {
+      s3.createBucket(request -> request.bucket(bucket));
+    }
   }
 
   // --- security ---
