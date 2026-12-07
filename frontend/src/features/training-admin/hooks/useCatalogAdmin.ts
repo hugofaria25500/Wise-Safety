@@ -8,6 +8,7 @@ import {
   useListCategories,
   useUpdateCategory as useUpdateCategoryRequest,
 } from '@/api/generated/training-categories-admin/training-categories-admin';
+import { useRemoveVideo as useRemoveVideoRequest } from '@/api/generated/lesson-videos-admin/lesson-videos-admin';
 import {
   getListModulesQueryKey,
   useCreateLesson as useCreateLessonRequest,
@@ -98,4 +99,17 @@ export function useDeleteLesson() {
 export function useReorderLessons() {
   const invalidate = useInvalidateCatalog();
   return useReorderLessonsRequest({ mutation: { onSuccess: invalidate } });
+}
+
+export function useRemoveVideo() {
+  const { t } = useTranslation('trainingAdmin');
+  const invalidate = useInvalidateCatalog();
+  return useRemoveVideoRequest({
+    mutation: {
+      onSuccess: async () => {
+        toast.success(t('video.removed'));
+        await invalidate();
+      },
+    },
+  });
 }

@@ -118,6 +118,26 @@
     "description": {
       "required": "Enter a description.",
       "tooLong": "The description is too long (2000 characters at most)."
+    },
+    "video": {
+      "notMp4": "Only MP4 videos can be uploaded.",
+      "tooLarge": "This video is too large.",
+      "notUploaded": "The video did not arrive. Try uploading it again.",
+      "uploadFailed": "The upload failed. Check your connection and try again.",
+      "unreadable": "This file could not be read as a video.",
+      "duration": {
+        "required": "The video length could not be read.",
+        "tooLong": "The video is too long."
+      },
+      "size": {
+        "required": "The file is empty."
+      },
+      "contentType": {
+        "required": "The file type is missing."
+      },
+      "key": {
+        "required": "The upload is missing."
+      }
     }
   }
 }

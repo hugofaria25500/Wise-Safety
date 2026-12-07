@@ -3,9 +3,11 @@ import type {
   CategoryResponse,
   CreateCategoryRequest,
   CreateLessonRequest,
+  CompleteVideoUploadRequest,
   CreateModuleRequest,
   LessonOrderRequest,
   LessonResponse,
+  StartVideoUploadRequest,
   UpdateCategoryRequest,
   UpdateLessonRequest,
   UpdateModuleRequest,
@@ -23,6 +25,7 @@ function guard(request: Request) {
 }
 
 const catalog = () => db.state.catalog;
+const MAX_VIDEO_BYTES = 2_000_000_000;
 
 function lessonsOf(moduleId: string) {
   return catalog()
@@ -176,6 +179,69 @@ export const catalogHandlers = [
     return new HttpResponse(null, { status: 204 });
   }),
 
+  // ---- lesson videos ----
+  http.post('*/api/v1/admin/lessons/:id/video-upload', async ({ request, params }) => {
+    const denied = guard(request);
+    if (denied) return denied;
+    if (!catalog().lessons.some((lesson) => lesson.id === params.id)) {
+      return problem(404, 'lesson.notFound');
+    }
+    const body = (await request.json()) as StartVideoUploadRequest;
+    if (body.contentType !== 'video/mp4') return problem(422, 'lesson.video.notMp4');
+    if (body.sizeBytes > MAX_VIDEO_BYTES) return problem(422, 'lesson.video.tooLarge');
+    const key = `lessons/${String(params.id)}/${nextId()}.mp4`;
+    return HttpResponse.json({
+      uploadUrl: `https://storage.test/videos/${key}`,
+      key,
+      expiresAt: new Date(Date.now() + 7_200_000).toISOString(),
+    });
+  }),
+
+  // The fake storage that the presigned URL points to. It allows cross-origin uploads, like the
+  // real one is configured to.
+  http.options(
+    'https://storage.test/videos/*',
+    () =>
+      new HttpResponse(null, {
+        status: 204,
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Methods': 'PUT',
+          'Access-Control-Allow-Headers': '*',
+        },
+      }),
+  ),
+
+  http.put('https://storage.test/videos/*', ({ request }) => {
+    catalog().uploads.add(new URL(request.url).pathname.replace('/videos/', ''));
+    return new HttpResponse(null, {
+      status: 200,
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    });
+  }),
+
+  http.post('*/api/v1/admin/lessons/:id/video-upload/complete', async ({ request, params }) => {
+    const denied = guard(request);
+    if (denied) return denied;
+    const lesson = catalog().lessons.find((other) => other.id === params.id);
+    if (!lesson) return problem(404, 'lesson.notFound');
+    const body = (await request.json()) as CompleteVideoUploadRequest;
+    if (!catalog().uploads.has(body.key)) return problem(422, 'lesson.video.notUploaded');
+    Object.assign(lesson, { durationSeconds: body.durationSeconds, videoSizeBytes: 1_500_000 });
+    touch(lesson);
+    return HttpResponse.json(lesson);
+  }),
+
+  http.delete('*/api/v1/admin/lessons/:id/video', ({ request, params }) => {
+    const denied = guard(request);
+    if (denied) return denied;
+    const lesson = catalog().lessons.find((other) => other.id === params.id);
+    if (!lesson) return problem(404, 'lesson.notFound');
+    Object.assign(lesson, { durationSeconds: null, videoSizeBytes: null });
+    touch(lesson);
+    return HttpResponse.json(lesson);
+  }),
+
   // ---- lessons ----
   http.post('*/api/v1/admin/modules/:moduleId/lessons', async ({ request, params }) => {
     const denied = guard(request);
@@ -192,6 +258,7 @@ export const catalogHandlers = [
       position: lessonsOf(moduleId).length,
       ...body,
       durationSeconds: null,
+      videoSizeBytes: null,
       createdAt: now,
       updatedAt: now,
       version: 0,
@@ -270,6 +337,7 @@ export function addCatalogLesson(moduleId: string, overrides: Partial<LessonResp
     title: `Lesson ${String(catalog().lessons.length + 1)}`,
     description: '',
     durationSeconds: null,
+    videoSizeBytes: null,
     createdAt: STAMP,
     updatedAt: STAMP,
     version: 0,

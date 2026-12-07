@@ -94,5 +94,18 @@
     "created": "Criação concluída.",
     "updated": "Alterações guardadas.",
     "deleted": "Eliminação concluída."
+  },
+  "video": {
+    "none": "Ainda sem vídeo",
+    "summary": "{{duration}} · {{size}}",
+    "upload": "Carregar vídeo",
+    "replace": "Substituir vídeo",
+    "remove": "Remover vídeo",
+    "uploadFor": "Carregar vídeo para {{name}}",
+    "replaceFor": "Substituir o vídeo de {{name}}",
+    "removeFor": "Remover o vídeo de {{name}}",
+    "uploading": "A carregar o vídeo de {{name}}",
+    "uploaded": "Vídeo carregado.",
+    "removed": "Vídeo removido."
   }
 }
