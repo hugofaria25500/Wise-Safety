@@ -27,6 +27,12 @@ class Lesson extends BaseEntity {
   @Column(name = "duration_seconds")
   private @Nullable Integer durationSeconds;
 
+  @Column(name = "video_key", length = 200)
+  private @Nullable String videoKey;
+
+  @Column(name = "video_size_bytes")
+  private @Nullable Long videoSizeBytes;
+
   protected Lesson() {
     // for JPA
   }
@@ -40,6 +46,19 @@ class Lesson extends BaseEntity {
   final void update(String title, String description) {
     this.title = title;
     this.description = description;
+  }
+
+  /** Points the lesson at an uploaded video. */
+  void attachVideo(String key, long sizeBytes, int durationSeconds) {
+    this.videoKey = key;
+    this.videoSizeBytes = sizeBytes;
+    this.durationSeconds = durationSeconds;
+  }
+
+  void removeVideo() {
+    this.videoKey = null;
+    this.videoSizeBytes = null;
+    this.durationSeconds = null;
   }
 
   void moveTo(int newPosition) {
@@ -60,6 +79,14 @@ class Lesson extends BaseEntity {
 
   String getDescription() {
     return description;
+  }
+
+  @Nullable String getVideoKey() {
+    return videoKey;
+  }
+
+  @Nullable Long getVideoSizeBytes() {
+    return videoSizeBytes;
   }
 
   @Nullable Integer getDurationSeconds() {

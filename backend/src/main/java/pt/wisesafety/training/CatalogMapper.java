@@ -32,6 +32,7 @@ final class CatalogMapper {
         lesson.getTitle(),
         lesson.getDescription(),
         lesson.getDurationSeconds(),
+        lesson.getVideoSizeBytes(),
         lesson.getCreatedAt(),
         lesson.getUpdatedAt(),
         lesson.getVersion());

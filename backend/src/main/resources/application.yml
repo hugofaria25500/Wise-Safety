@@ -91,6 +91,10 @@ app:
     from: ${MAIL_FROM:WiseSafety <no-reply@wisesafety.local>}
     daily-limit: ${MAIL_DAILY_LIMIT:280}
     batch-size: 20
+  training:
+    video:
+      max-size: ${TRAINING_VIDEO_MAX_SIZE:2GB}
+      upload-ttl: 2h # how long the browser has to start sending the file
   storage: # S3 API: Cloudflare R2 in prod, RustFS in dev/tests (ADR 0006, 0012)
     endpoint: ${STORAGE_ENDPOINT:}
     public-endpoint: ${STORAGE_PUBLIC_ENDPOINT:}

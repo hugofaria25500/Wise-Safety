@@ -28,11 +28,14 @@ class ModuleService {
   private final TrainingModuleRepository repository;
   private final LessonRepository lessons;
   private final CategoryRepository categories;
+  private final VideoStorage storage;
 
   ModuleService(
       TrainingModuleRepository repository,
       LessonRepository lessons,
-      CategoryRepository categories) {
+      CategoryRepository categories,
+      VideoStorage storage) {
+    this.storage = storage;
     this.repository = repository;
     this.lessons = lessons;
     this.categories = categories;
@@ -86,9 +89,12 @@ class ModuleService {
     if (categories.existsByModuleId(id)) {
       throw new ModuleInUseException();
     }
+    List<String> videoKeys =
+        LessonService.videoKeys(lessons.findByModuleIdOrderByPositionAscCreatedAtAsc(id));
     try {
       repository.delete(module);
       repository.flush();
+      storage.deleteAfterCommit(videoKeys);
     } catch (DataIntegrityViolationException e) {
       // A category added the module between the check above and the delete: the foreign key
       // refused.

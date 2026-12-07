@@ -31,7 +31,21 @@ class DevStorageInitializer implements ApplicationRunner {
   @Override
   public void run(ApplicationArguments args) {
     createIfMissing(properties.buckets().videos());
+    allowBrowserUploads(properties.buckets().videos());
     createIfMissing(properties.buckets().media());
+  }
+
+  /** The admin site uploads videos straight to the store, so the store must allow its origin. */
+  private void allowBrowserUploads(String bucket) {
+    s3.putBucketCors(request ->
+        request
+            .bucket(bucket)
+            .corsConfiguration(cors ->
+                cors.corsRules(rule ->
+                    rule.allowedOrigins("http://localhost:3000", "http://localhost:5173")
+                        .allowedMethods("PUT", "GET", "HEAD")
+                        .allowedHeaders("*")
+                        .maxAgeSeconds(3600))));
   }
 
   private void createIfMissing(String bucket) {
