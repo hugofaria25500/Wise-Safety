@@ -17,4 +17,6 @@ export interface LessonResponse {
   title: string;
   updatedAt: string;
   version: number;
+  /** @nullable */
+  videoSizeBytes?: number | null;
 }

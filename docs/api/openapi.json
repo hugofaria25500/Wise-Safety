@@ -365,6 +365,180 @@
         "tags" : [ "Training modules and lessons (admin)" ]
       }
     },
+    "/api/v1/admin/lessons/{lessonId}/video" : {
+      "delete" : {
+        "operationId" : "removeVideo",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "lessonId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LessonResponse"
+                }
+              }
+            },
+            "description" : "The lesson without a video"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LessonResponse"
+                }
+              }
+            },
+            "description" : "Lesson not found"
+          }
+        },
+        "summary" : "Remove the lesson's video",
+        "tags" : [ "Lesson videos (admin)" ]
+      }
+    },
+    "/api/v1/admin/lessons/{lessonId}/video-upload" : {
+      "post" : {
+        "operationId" : "startVideoUpload",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "lessonId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/StartVideoUploadRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/VideoUploadResponse"
+                }
+              }
+            },
+            "description" : "Where and how to send the file"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/VideoUploadResponse"
+                }
+              }
+            },
+            "description" : "Invalid input"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/VideoUploadResponse"
+                }
+              }
+            },
+            "description" : "Lesson not found"
+          },
+          "422" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/VideoUploadResponse"
+                }
+              }
+            },
+            "description" : "Not an MP4, or too large"
+          }
+        },
+        "summary" : "Get a URL to upload the lesson's MP4 video to",
+        "tags" : [ "Lesson videos (admin)" ]
+      }
+    },
+    "/api/v1/admin/lessons/{lessonId}/video-upload/complete" : {
+      "post" : {
+        "operationId" : "completeVideoUpload",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "lessonId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CompleteVideoUploadRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LessonResponse"
+                }
+              }
+            },
+            "description" : "The lesson with its video"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LessonResponse"
+                }
+              }
+            },
+            "description" : "Invalid input"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LessonResponse"
+                }
+              }
+            },
+            "description" : "Lesson not found"
+          },
+          "422" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LessonResponse"
+                }
+              }
+            },
+            "description" : "The file was not uploaded"
+          }
+        },
+        "summary" : "Attach the uploaded video to the lesson",
+        "tags" : [ "Lesson videos (admin)" ]
+      }
+    },
     "/api/v1/admin/modules" : {
       "get" : {
         "operationId" : "listModules",
@@ -1633,6 +1807,22 @@
         },
         "required" : [ "createdAt", "description", "icon", "id", "moduleIds", "status", "title", "updatedAt", "version" ]
       },
+      "CompleteVideoUploadRequest" : {
+        "type" : "object",
+        "properties" : {
+          "durationSeconds" : {
+            "type" : "integer",
+            "format" : "int32",
+            "exclusiveMinimum" : 0,
+            "maximum" : 86400
+          },
+          "key" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "durationSeconds", "key" ]
+      },
       "CreateCategoryRequest" : {
         "type" : "object",
         "properties" : {
@@ -1789,6 +1979,10 @@
           },
           "version" : {
             "type" : "integer",
+            "format" : "int64"
+          },
+          "videoSizeBytes" : {
+            "type" : [ "integer", "null" ],
             "format" : "int64"
           }
         },
@@ -2014,6 +2208,21 @@
         },
         "required" : [ "displayName", "email", "password" ]
       },
+      "StartVideoUploadRequest" : {
+        "type" : "object",
+        "properties" : {
+          "contentType" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "sizeBytes" : {
+            "type" : "integer",
+            "format" : "int64",
+            "exclusiveMinimum" : 0
+          }
+        },
+        "required" : [ "contentType", "sizeBytes" ]
+      },
       "UpdateCategoryRequest" : {
         "type" : "object",
         "properties" : {
@@ -2131,6 +2340,22 @@
           }
         },
         "required" : [ "createdAt", "displayName", "email", "id", "role" ]
+      },
+      "VideoUploadResponse" : {
+        "type" : "object",
+        "properties" : {
+          "expiresAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "key" : {
+            "type" : "string"
+          },
+          "uploadUrl" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "expiresAt", "key", "uploadUrl" ]
       }
     },
     "securitySchemes" : {

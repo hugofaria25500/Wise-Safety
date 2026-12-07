@@ -94,5 +94,20 @@
     "created": "Created.",
     "updated": "Saved.",
     "deleted": "Deleted."
+  },
+  "video": {
+    "none": "No video yet",
+    "summary": "{{duration}} · {{size}}",
+    "upload": "Upload video",
+    "replace": "Replace video",
+    "remove": "Remove video",
+    "uploadFor": "Upload video for {{name}}",
+    "replaceFor": "Replace video of {{name}}",
+    "removeFor": "Remove video of {{name}}",
+    "uploading": "Uploading video of {{name}}",
+    "uploaded": "Video uploaded.",
+    "removeTitle": "Remove the video of {{name}}?",
+    "removeDescription": "The file is deleted for good. Trainees will no longer see this video.",
+    "removed": "Video removed."
   }
 }

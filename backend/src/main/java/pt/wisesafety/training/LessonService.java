@@ -3,6 +3,7 @@ package pt.wisesafety.training;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -22,10 +23,13 @@ class LessonService {
 
   private final LessonRepository repository;
   private final TrainingModuleRepository modules;
+  private final VideoStorage storage;
 
-  LessonService(LessonRepository repository, TrainingModuleRepository modules) {
+  LessonService(
+      LessonRepository repository, TrainingModuleRepository modules, VideoStorage storage) {
     this.repository = repository;
     this.modules = modules;
+    this.storage = storage;
   }
 
   @Transactional
@@ -53,6 +57,7 @@ class LessonService {
     Lesson lesson = find(id);
     repository.delete(lesson);
     repository.flush();
+    storage.deleteAfterCommit(videoKeys(List.of(lesson)));
     renumber(repository.findByModuleIdOrderByPositionAscCreatedAtAsc(lesson.getModuleId()));
   }
 
@@ -79,6 +84,10 @@ class LessonService {
     return repository.findByModuleIdOrderByPositionAscCreatedAtAsc(moduleId).stream()
         .map(CatalogMapper::toResponse)
         .toList();
+  }
+
+  static List<String> videoKeys(List<Lesson> lessons) {
+    return lessons.stream().map(Lesson::getVideoKey).filter(Objects::nonNull).toList();
   }
 
   private void renumber(List<Lesson> inOrder) {

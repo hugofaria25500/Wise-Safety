@@ -6,6 +6,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * @param durationSeconds {@code null} until a video is attached
+ * @param videoSizeBytes size of the attached video; {@code null} when the lesson has none
  */
 public record LessonResponse(
     UUID id,
@@ -14,6 +15,7 @@ public record LessonResponse(
     String title,
     String description,
     @Nullable Integer durationSeconds,
+    @Nullable Long videoSizeBytes,
     Instant createdAt,
     Instant updatedAt,
     long version) {}

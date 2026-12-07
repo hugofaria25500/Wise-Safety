@@ -35,7 +35,13 @@ type State = {
   /** Whether the browser has a valid refresh cookie (controls /auth/refresh). */
   hasRefreshCookie: boolean;
   organizations: OrganizationResponse[];
-  catalog: { categories: CategoryResponse[]; modules: CatalogModule[]; lessons: LessonResponse[] };
+  catalog: {
+    categories: CategoryResponse[];
+    modules: CatalogModule[];
+    lessons: LessonResponse[];
+    /** Upload keys whose file reached the fake storage. */
+    uploads: Map<string, number>; // key → size in bytes
+  };
   /** Ids of organizations that still have users (delete is refused). */
   organizationsWithUsers: Set<string>;
   /** Accounts as the admin list shows them. */
@@ -48,7 +54,7 @@ const state: State = {
   users: [],
   hasRefreshCookie: false,
   organizations: [],
-  catalog: { categories: [], modules: [], lessons: [] },
+  catalog: { categories: [], modules: [], lessons: [], uploads: new Map() },
   organizationsWithUsers: new Set(),
   adminUsers: [],
   invitationTokens: new Map(),
@@ -72,7 +78,7 @@ export const db = {
     ];
     state.hasRefreshCookie = false;
     state.organizations = [];
-    state.catalog = { categories: [], modules: [], lessons: [] };
+    state.catalog = { categories: [], modules: [], lessons: [], uploads: new Map() };
     state.organizationsWithUsers = new Set();
     state.adminUsers = [];
     state.invitationTokens = new Map();

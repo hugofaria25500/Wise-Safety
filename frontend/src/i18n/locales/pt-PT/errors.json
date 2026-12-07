@@ -118,6 +118,26 @@
     "description": {
       "required": "Indica uma descrição.",
       "tooLong": "A descrição é demasiado longa (máximo 2000 caracteres)."
+    },
+    "video": {
+      "notMp4": "Só é possível carregar vídeos MP4.",
+      "tooLarge": "Este vídeo é demasiado grande.",
+      "notUploaded": "O vídeo não chegou ao servidor. Tenta carregá-lo de novo.",
+      "uploadFailed": "O carregamento falhou. Verifica a ligação e tenta de novo.",
+      "unreadable": "Não foi possível ler este ficheiro como vídeo.",
+      "duration": {
+        "required": "Não foi possível ler a duração do vídeo.",
+        "tooLong": "O vídeo é demasiado longo."
+      },
+      "size": {
+        "required": "O ficheiro está vazio."
+      },
+      "contentType": {
+        "required": "Falta o tipo do ficheiro."
+      },
+      "key": {
+        "required": "Falta o carregamento."
+      }
     }
   }
 }

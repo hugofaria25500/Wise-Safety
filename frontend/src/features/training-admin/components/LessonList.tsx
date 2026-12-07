@@ -2,6 +2,7 @@ import { ArrowDownIcon, ArrowUpIcon, PencilIcon, Trash2Icon } from 'lucide-react
 import { useTranslation } from 'react-i18next';
 import type { LessonResponse } from '@/api/generated/model';
 import { Button } from '@/components/ui/button';
+import { LessonVideo } from './LessonVideo';
 
 type LessonListProps = {
   lessons: LessonResponse[];
@@ -21,11 +22,12 @@ export function LessonList({ lessons, isBusy, onMove, onEdit, onDelete }: Lesson
       {lessons.map((lesson, index) => (
         <li key={lesson.id} className="flex items-center gap-2 py-2 pr-2 pl-4">
           <span className="w-6 text-sm text-muted-foreground tabular-nums">{index + 1}</span>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 space-y-1">
             <p className="truncate text-sm font-medium">{lesson.title}</p>
             {lesson.description && (
               <p className="truncate text-sm text-muted-foreground">{lesson.description}</p>
             )}
+            <LessonVideo lesson={lesson} />
           </div>
           <Button
             variant="ghost"
