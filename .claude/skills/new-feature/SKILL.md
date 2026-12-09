@@ -44,4 +44,4 @@ Present an ordered plan of files to create/change:
 - Fix blockers. Set spec status to `Implemented`.
 
 ## 7. Hand over
-Summarize: what was built, files changed, test results (real), anything left open. Suggest the PR title.
+Summarize: what was built, files changed, test results (real), anything left open. Suggest the PR title. Add the entry to `docs/sessions.md` (`/log-session`).

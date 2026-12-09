@@ -15,6 +15,7 @@ Keep it consistent: copy existing patterns, never invent new ones silently. What
 | `docs/adr/` | Architecture Decision Records — **why** things are the way they are |
 | `docs/features/` | One spec per feature (written before coding) |
 | `docs/guides/` | How-to guides for humans |
+| `docs/sessions.md` | **Session log**: what each session did, decided and left open. Read it first; add an entry when you finish (`/log-session`) |
 | `.claude/rules/` | Coding rules (loaded automatically; some only for matching paths) |
 | `.claude/agents/` | Specialized subagents |
 | `.claude/skills/` | Step-by-step recipes (`/new-feature`, `/fix-bug`, ...) |
@@ -41,6 +42,7 @@ Read [docs/adr/0001-baseline-stack-and-conventions.md](docs/adr/0001-baseline-st
 2. **Bug:** reproduce with a failing test → fix → test passes → PR. Use `/fix-bug`.
 3. **New technical decision** (library, pattern, architecture change): write an ADR first. Use `/new-adr`.
 4. **Before saying "done":** run the tests and linters of the area you changed and report the real result.
+5. **End of a session:** add an entry to [docs/sessions.md](docs/sessions.md) (`/log-session`).
 
 ## Non-negotiables
 

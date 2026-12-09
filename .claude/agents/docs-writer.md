@@ -16,3 +16,4 @@ Follow `.claude/rules/documentation.md`.
 - Short sentences, active voice, tables and lists over paragraphs, copy-pasteable commands.
 - Verify every command, path and file name you mention actually exists in the repo.
 - Keep the docs index (`docs/README.md`) up to date when adding a document.
+- When asked to log a session, add an entry to `docs/sessions.md` (newest first) as described at its top.

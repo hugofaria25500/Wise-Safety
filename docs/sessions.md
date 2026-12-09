@@ -1,0 +1,58 @@
+# Session log
+
+A short history of the work, newest first. **Read it at the start of a session** to know what exists,
+what was decided and what is still open. **Add an entry at the end of every session** (use `/log-session`).
+
+## How to write an entry
+- One entry per working session, headed `## YYYY-MM-DD — short title`. Same day, same topic: extend the entry.
+- Keep it to about 10 lines. Link PRs (`#30`), specs and ADRs instead of repeating them.
+- Sections: **Done**, **Decisions** (and why), **Open** (what is left, known gaps).
+- Facts only. Never put secrets, passwords or personal data here.
+
+---
+
+## 2026-12-07 — Video upload, trainee playback, upload fix
+**Done**
+- Admin uploads one MP4 per lesson straight to the storage with a presigned URL (#29). MP4 only, up to 2 GB.
+- Trainees see the catalogue from the API, watch the video and their progress is saved per user (#30).
+- Fix (#31): the nginx CSP blocked `blob:` in `media-src`, so every upload failed with "could not be read as a video". Fragmented MP4s (no length in the header) are now read too. Found by running a real upload in Edge; the earlier tests had no CSP.
+- Verified: a real 49 MB MP4 uploads in the admin and the lesson shows 30:00 · 50.6 MB. Backend 113 tests, frontend 185, e2e 15.
+
+**Decisions**
+- A lesson is visible to trainees only if it has a video and its module is in a published category. Empty modules and categories are hidden.
+- Playback URLs are signed and last 4 h; the player refreshes them from `expiresAt`.
+
+**Open**
+- Playback of a real video in the trainee area was not checked by hand yet.
+- Production (Cloudflare R2): set the bucket CORS by hand and add a lifecycle rule for abandoned `lessons/` uploads ([docker guide](guides/docker.md)).
+- Public `POST /auth/register` still exists; deactivating a user does not cut a token they already hold (up to 15 min).
+- No enrolment per user or organization yet: everyone sees every published category.
+- Frontend tests are slow and can time out when Docker is busy (RTL timeout raised to 4 s).
+
+## 2026-12-06 — Trainee area, admin area, catalogue
+**Done**
+- Trainee area with categories, shared modules and lessons (#22, #23).
+- Admin layout with sidebar, overview and users list (#24); invite users by email with a 72 h link and manage accounts (#25).
+- Top navigation removed; the two areas link to each other from the sidebars (#26).
+- Admin catalogue API (#27) and the Formações screens to manage categories, modules and lessons (#28).
+
+**Decisions**
+- Modules are shared: one module can belong to several categories.
+- Clean, minimal look for the training area (no decoration).
+
+## 2026-12-04 — Project start and public site
+**Done**
+- Project created from the boilerplate (#2); specs and ADRs written first (#1).
+- Dev stack with RustFS storage and Mailpit (#4); transactional email outbox (#6, ADR 0013); organizations admin (#7, now the reference feature).
+- Router moved to React Router framework mode with a CSP nonce (#8, ADR 0014).
+- Public site: shell and home page (#9), real logo and colours (#11, #12), news, contact cards and footer (#14), animations (#15), inset rounded section panels (#21).
+- "Academy" renamed to **Formação / Training** everywhere (#13, ADR 0015).
+- Login redesigned as a centred card on a clean background (#17, #18).
+
+**Decisions**
+- Build the public site first, then the training area.
+- Free tiers only; merge to `main` yourself once CI is green (squash).
+- Brand: "WiseSafety". Gradients between sections were rejected; use inset panels.
+
+**Open**
+- Official vector logo, brand guide and real photos are still pending from the client.
