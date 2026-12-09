@@ -64,7 +64,7 @@ describe('HomePage', () => {
     );
   });
 
-  it('shows described, responsive photos and loads only the first one eagerly', async () => {
+  it('shows the described, responsive hero photo, loaded eagerly', async () => {
     renderApp('/en');
     await screen.findByRole('heading', { level: 1 });
 
@@ -78,9 +78,7 @@ describe('HomePage', () => {
       'srcset',
       expect.stringContaining('/brand/photos/hero-narrow-640.webp 640w'),
     );
-    expect(
-      screen.getByRole('img', { name: 'Trainer presenting to a group in a training room' }),
-    ).toHaveAttribute('loading', 'lazy');
+    expect(screen.getAllByRole('img')).toHaveLength(1);
   });
 
   it('presents the company, its key numbers and its commitment', async () => {
@@ -114,6 +112,18 @@ describe('HomePage', () => {
       'href',
       '/en#about',
     );
+  });
+
+  it('lets the visitor pause the decorative animation of the hero', async () => {
+    const { user } = renderApp('/en');
+    await screen.findByRole('heading', { level: 1 });
+    const hero = screen.getByRole('heading', { level: 1 }).closest('section')!;
+
+    await user.click(within(hero).getByRole('button', { name: 'Pause the decorative animation' }));
+
+    expect(
+      within(hero).getByRole('button', { name: 'Play the decorative animation' }),
+    ).toBeInTheDocument();
   });
 
   it('lists the nine services', async () => {

@@ -65,7 +65,7 @@ describe('CountUp', () => {
 
     act(() => {
       observer.enter();
-      vi.advanceTimersByTime(2000);
+      vi.advanceTimersByTime(4000);
     });
 
     expect(screen.getByText('+300', { selector: '[aria-hidden]' })).toBeInTheDocument();

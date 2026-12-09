@@ -1,5 +1,8 @@
 import { useTranslation } from 'react-i18next';
+import { cn } from '@/lib/utils';
 import { SiteEyebrow } from '../SiteEyebrow';
+
+const STAGGER = ['', 'scroll-delay-1', 'scroll-delay-2', 'scroll-delay-3'] as const;
 
 /**
  * Highlights from the news of the current wisesafety.pt. They become links to full articles with
@@ -16,9 +19,9 @@ export function HomeNews() {
           {t('home.news.title')}
         </h2>
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {t('home.news.items', { returnObjects: true }).map((item) => (
-            <li key={item.title}>
-              <article className="flex h-full flex-col rounded-lg border bg-card p-6 shadow-sm">
+          {t('home.news.items', { returnObjects: true }).map((item, index) => (
+            <li key={item.title} className={cn('scroll-pop', STAGGER[index % 4])}>
+              <article className="flex h-full flex-col rounded-lg border bg-card p-6 shadow-sm transition duration-500 ease-out hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                 <p className="font-serif text-3xl text-primary tabular-nums">{item.year}</p>
                 <h3 className="mt-6 font-serif text-xl tracking-tight">{item.title}</h3>
                 <p className="mt-2 text-sm text-pretty text-muted-foreground">{item.summary}</p>
