@@ -12,11 +12,13 @@ export function HomeCommitment() {
     <section id="commitment" className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32 lg:px-8">
       <div className="animate-reveal">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <SitePhoto
-            photo="principles"
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="aspect-4/3 w-full rounded-lg"
-          />
+          <div className="aspect-4/3 w-full overflow-hidden rounded-lg">
+            <SitePhoto
+              photo="principles"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="size-full scale-110 animate-parallax"
+            />
+          </div>
           <div>
             <SiteEyebrow>{t('home.commitment.eyebrow')}</SiteEyebrow>
             <h2 className="mt-6 font-serif text-3xl font-normal tracking-tight text-balance md:text-4xl">

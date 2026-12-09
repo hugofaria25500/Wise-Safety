@@ -1,29 +1,19 @@
-import {
-  BadgeCheckIcon,
-  ClipboardListIcon,
-  FlameIcon,
-  FolderCheckIcon,
-  MapIcon,
-  MegaphoneIcon,
-  RefreshCwIcon,
-  SearchCheckIcon,
-  UsersIcon,
-} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SiteEyebrow } from '../SiteEyebrow';
+import { ServiceIllustration, type ServiceKey } from './ServiceIllustration';
 
 /** The company's nine services, in the order of the current site. */
-const SERVICES = [
-  { key: 'internalPlans', Icon: ClipboardListIcon },
-  { key: 'selfProtection', Icon: RefreshCwIcon },
-  { key: 'fireProjects', Icon: FlameIcon },
-  { key: 'eventPlans', Icon: UsersIcon },
-  { key: 'audits', Icon: SearchCheckIcon },
-  { key: 'training', Icon: MegaphoneIcon },
-  { key: 'anpcInspection', Icon: BadgeCheckIcon },
-  { key: 'safetyRecords', Icon: FolderCheckIcon },
-  { key: 'civilProtection', Icon: MapIcon },
-] as const;
+const SERVICES: ServiceKey[] = [
+  'internalPlans',
+  'selfProtection',
+  'fireProjects',
+  'eventPlans',
+  'audits',
+  'training',
+  'anpcInspection',
+  'safetyRecords',
+  'civilProtection',
+];
 
 /** The services grid. */
 export function HomeServices() {
@@ -45,7 +35,7 @@ export function HomeServices() {
         </div>
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map(({ key, Icon }) => (
+          {SERVICES.map((key) => (
             <li
               key={key}
               className="group relative overflow-hidden rounded-lg border bg-card p-8 shadow-sm transition duration-500 ease-out hover:-translate-y-1 hover:border-highlight/40 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
@@ -55,9 +45,7 @@ export function HomeServices() {
                 className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-logo-green to-logo-blue transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
                 aria-hidden
               />
-              <span className="flex size-12 items-center justify-center rounded-lg bg-highlight/10 text-highlight transition-colors duration-500 ease-out group-hover:bg-highlight group-hover:text-background">
-                <Icon className="size-6" aria-hidden />
-              </span>
+              <ServiceIllustration service={key} />
               <h3 className="mt-6 font-serif text-xl tracking-tight">
                 {t(`home.services.${key}.title`)}
               </h3>

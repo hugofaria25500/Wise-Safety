@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from 'lucide-react';
+import { ArrowRightIcon, ChevronDownIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
@@ -17,7 +17,7 @@ export function HomeHero() {
         photo="hero"
         sizes="100vw"
         isPriority
-        className="absolute inset-0 -z-10 size-full"
+        className="absolute inset-0 -z-10 size-full animate-ken-burns"
       />
       {/* Darkens the photo most where the text sits, so it stays readable. */}
       <div
@@ -26,13 +26,13 @@ export function HomeHero() {
       />
       <div className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 md:px-6 md:pb-28 lg:px-8">
         <SiteEyebrow tone="inverse">{t('home.hero.eyebrow')}</SiteEyebrow>
-        <h1 className="mt-6 max-w-4xl font-serif text-4xl font-normal tracking-tight text-balance sm:text-5xl lg:text-6xl">
+        <h1 className="mt-6 max-w-4xl animate-hero-in font-serif text-4xl font-normal tracking-tight text-balance hero-delay-1 sm:text-5xl lg:text-6xl">
           {t('home.hero.title')}
         </h1>
-        <p className="mt-6 max-w-2xl text-lg text-pretty text-inverse-muted-foreground">
+        <p className="mt-6 max-w-2xl animate-hero-in text-lg text-pretty text-inverse-muted-foreground hero-delay-2">
           {t('home.hero.lead')}
         </p>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-10 flex animate-hero-in flex-col gap-3 hero-delay-3 sm:flex-row">
           <Button asChild size="xl" variant="inverse">
             <Link to={`/${language}#contact`}>
               {t('home.hero.primaryCta')}
@@ -44,6 +44,13 @@ export function HomeHero() {
           </Button>
         </div>
       </div>
+      <Link
+        to={`/${language}#about`}
+        aria-label={t('home.hero.scroll')}
+        className="absolute right-6 bottom-6 hidden size-11 animate-nudge items-center justify-center rounded-full border border-inverse-foreground/30 text-inverse-foreground transition-colors hover:bg-inverse-foreground/10 focus-visible:ring-2 focus-visible:ring-inverse-ring focus-visible:outline-none md:flex lg:right-8"
+      >
+        <ChevronDownIcon className="size-5" aria-hidden />
+      </Link>
     </section>
   );
 }

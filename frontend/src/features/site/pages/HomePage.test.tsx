@@ -106,6 +106,16 @@ describe('HomePage', () => {
     ).toEqual(['Development strategy', 'What drives us', 'Our technical team’s responsibility']);
   });
 
+  it('points from the opening photo to the content below it', async () => {
+    renderApp('/en');
+    await screen.findByRole('heading', { level: 1 });
+
+    expect(screen.getByRole('link', { name: 'Scroll to the content' })).toHaveAttribute(
+      'href',
+      '/en#about',
+    );
+  });
+
   it('lists the nine services', async () => {
     renderApp('/pt');
     const title = await screen.findByRole('heading', {

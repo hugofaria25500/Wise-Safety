@@ -12,11 +12,13 @@ export function HomeTraining() {
   return (
     <section className="mx-3 mt-3 rounded-panel bg-inverse text-inverse-foreground md:mx-4 md:mt-4">
       <div className="mx-auto grid max-w-7xl animate-reveal items-center gap-12 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-2 lg:gap-20 lg:px-8">
-        <SitePhoto
-          photo="training"
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="aspect-3/2 w-full rounded-lg lg:order-2"
-        />
+        <div className="aspect-3/2 w-full overflow-hidden rounded-lg lg:order-2">
+          <SitePhoto
+            photo="training"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="size-full scale-110 animate-parallax"
+          />
+        </div>
         <div>
           <SiteEyebrow tone="inverse">{t('home.training.eyebrow')}</SiteEyebrow>
           <h2 className="mt-6 font-serif text-3xl font-normal tracking-tight text-balance md:text-4xl">
