@@ -26,6 +26,8 @@ export function useCountUp<T extends HTMLElement>(target: number, durationMs = 1
       setValue(target);
       return;
     }
+    // Start from 0 again if the page was prerendered with the final number.
+    setValue(0);
     let frame = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) return;

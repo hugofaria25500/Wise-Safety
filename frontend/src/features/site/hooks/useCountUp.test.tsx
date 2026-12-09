@@ -7,17 +7,21 @@ type ObserverCallback = (entries: { isIntersecting: boolean }[]) => void;
 /** An IntersectionObserver the test can fire by hand. */
 function stubIntersectionObserver() {
   let callback: ObserverCallback = () => undefined;
+  let isObserving = false;
   vi.stubGlobal(
     'IntersectionObserver',
     class {
       constructor(cb: ObserverCallback) {
         callback = cb;
       }
-      observe = () => undefined;
+      observe = () => {
+        isObserving = true;
+      };
       disconnect = () => undefined;
     },
   );
   return {
+    observed: () => isObserving,
     enter: () => {
       callback([{ isIntersecting: true }]);
     },
@@ -38,6 +42,7 @@ describe('parseCount', () => {
 
 describe('CountUp', () => {
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
     vi.useRealTimers();
   });
@@ -47,7 +52,7 @@ describe('CountUp', () => {
 
     render(<CountUp value="+300" />);
 
-    expect(screen.getAllByText('+300').length).toBeGreaterThan(0);
+    expect(screen.getByText('+300', { selector: '[aria-hidden]' })).toBeInTheDocument();
   });
 
   it('starts at zero, counts up when scrolled into view and keeps the real value for screen readers', () => {
@@ -64,6 +69,24 @@ describe('CountUp', () => {
     });
 
     expect(screen.getByText('+300', { selector: '[aria-hidden]' })).toBeInTheDocument();
+  });
+
+  it('shows the final figure at once when the visitor prefers reduced motion', () => {
+    const observer = stubIntersectionObserver();
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query) =>
+        ({
+          matches: true,
+          media: query,
+          addEventListener: () => undefined,
+          removeEventListener: () => undefined,
+        }) as unknown as MediaQueryList,
+    );
+
+    render(<CountUp value="+300" />);
+
+    expect(screen.getByText('+300', { selector: '[aria-hidden]' })).toBeInTheDocument();
+    expect(observer.observed()).toBe(false);
   });
 
   it('shows text without a number as it is', () => {

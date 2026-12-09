@@ -13,7 +13,7 @@ export function HomeContact() {
   const [street, locality] = addressLines();
 
   return (
-    <div className="relative isolate overflow-hidden">
+    <div className="relative isolate overflow-clip">
       <DecorativeRings className="-bottom-40 -left-44" />
       <section id="contact" className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32 lg:px-8">
         <div className="animate-reveal">

@@ -10,7 +10,7 @@ export function HomeAbout() {
   const { t } = useTranslation('site');
 
   return (
-    <div className="relative isolate overflow-hidden">
+    <div className="relative isolate overflow-clip">
       <DecorativeRings className="-top-40 -right-44" />
       <section id="about" className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32 lg:px-8">
         <div className="animate-reveal">

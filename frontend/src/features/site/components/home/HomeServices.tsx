@@ -1,19 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { SiteEyebrow } from '../SiteEyebrow';
-import { ServiceIllustration, type ServiceKey } from './ServiceIllustration';
-
-/** The company's nine services, in the order of the current site. */
-const SERVICES: ServiceKey[] = [
-  'internalPlans',
-  'selfProtection',
-  'fireProjects',
-  'eventPlans',
-  'audits',
-  'training',
-  'anpcInspection',
-  'safetyRecords',
-  'civilProtection',
-];
+import { SERVICE_KEYS } from '@/features/site/services';
+import { ServiceIllustration } from './ServiceIllustration';
 
 /** The services grid. */
 export function HomeServices() {
@@ -35,7 +23,7 @@ export function HomeServices() {
         </div>
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((key) => (
+          {SERVICE_KEYS.map((key) => (
             <li
               key={key}
               className="group relative overflow-hidden rounded-lg border bg-card p-8 shadow-sm transition duration-500 ease-out hover:-translate-y-1 hover:border-highlight/40 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"

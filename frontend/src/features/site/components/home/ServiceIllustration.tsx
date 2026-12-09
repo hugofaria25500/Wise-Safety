@@ -1,15 +1,5 @@
 import type { ReactNode } from 'react';
-
-export type ServiceKey =
-  | 'internalPlans'
-  | 'selfProtection'
-  | 'fireProjects'
-  | 'eventPlans'
-  | 'audits'
-  | 'training'
-  | 'anpcInspection'
-  | 'safetyRecords'
-  | 'civilProtection';
+import type { ServiceKey } from '@/features/site/services';
 
 /** A line of a drawing: it redraws itself when the card around it (`group`) is hovered. */
 function Line({ d }: { d: string }) {

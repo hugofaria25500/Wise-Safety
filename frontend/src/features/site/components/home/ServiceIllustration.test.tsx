@@ -1,20 +1,9 @@
 import { render } from '@testing-library/react';
-import { ServiceIllustration, type ServiceKey } from './ServiceIllustration';
-
-const SERVICES: ServiceKey[] = [
-  'internalPlans',
-  'selfProtection',
-  'fireProjects',
-  'eventPlans',
-  'audits',
-  'training',
-  'anpcInspection',
-  'safetyRecords',
-  'civilProtection',
-];
+import { SERVICE_KEYS } from '@/features/site/services';
+import { ServiceIllustration } from './ServiceIllustration';
 
 describe('ServiceIllustration', () => {
-  it.each(SERVICES)('draws %s as a decorative SVG with lines that can redraw', (service) => {
+  it.each(SERVICE_KEYS)('draws %s as a decorative SVG with lines that can redraw', (service) => {
     const { container } = render(<ServiceIllustration service={service} />);
 
     const svg = container.querySelector('svg');
