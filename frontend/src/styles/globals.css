@@ -320,9 +320,9 @@
 }
 
 /*
- * Scroll-driven drawing and entrances for the home page illustrations and cards. Each effect plays
- * while its element crosses the screen, so it is tied to the visitor's scroll (no pause button
- * needed); without scroll-timeline support, or with reduced motion, everything just shows.
+ * Scroll-driven entrances for the home page cards and rules: each one plays while its element
+ * crosses the screen, so it is tied to the visitor's scroll. Without scroll-timeline support, or
+ * with reduced motion, everything just shows.
  */
 @keyframes pop {
   from {
@@ -341,47 +341,16 @@
     scale: 1 0;
   }
 }
-@keyframes ripple {
-  from {
-    opacity: 0;
-    scale: 0.5;
-  }
-  50% {
-    opacity: 0.6;
-  }
-  to {
-    opacity: 0;
-    scale: 1.3;
-  }
-}
-/* Put on the wrapper of an illustration: everything inside follows the scroll of the whole scene instead of each shape's own position. */
-@utility scroll-scene {
-  view-timeline: --scene;
-  --scroll-timeline: --scene;
-}
-/* Line drawings that draw themselves as they scroll into view (SVG paths with pathLength="1"). */
-@utility scroll-draw {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: draw linear both;
-      animation-timeline: var(--scroll-timeline, view());
-      animation-range: entry 5% entry 90%;
-    }
-  }
-}
 @utility scroll-pop {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       animation: pop ease-out both;
-      animation-timeline: var(--scroll-timeline, view());
+      animation-timeline: view();
       animation-range: entry 0% entry 60%;
-      /* So SVG shapes scale around their own centre. */
-      transform-box: fill-box;
-      transform-origin: center;
     }
   }
 }
-/* Later start for the next item in a row (combine with scroll-pop / scroll-draw). */
+/* Later start for the next item in a row (combine with scroll-pop). */
 @utility scroll-delay-1 {
   @supports (animation-timeline: view()) {
     animation-range: entry 12% entry 72%;
@@ -402,7 +371,7 @@
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       animation: grow-x linear both;
-      animation-timeline: var(--scroll-timeline, view());
+      animation-timeline: view();
       animation-range: entry 10% entry 80%;
       transform-origin: left;
     }
@@ -412,21 +381,84 @@
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       animation: grow-y linear both;
-      animation-timeline: var(--scroll-timeline, view());
+      animation-timeline: view();
       animation-range: entry 0% entry 90%;
       transform-origin: top;
     }
   }
 }
-/* A ring that spreads out and fades while the illustration crosses the screen. */
-@utility scroll-ripple {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: ripple linear both;
-      animation-timeline: var(--scroll-timeline, view());
-      animation-range: cover 10% cover 70%;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
+
+/*
+ * Looping illustrations (the home page scenes): they draw in, rest for a few seconds, wipe out and
+ * start again, whether or not the visitor scrolls. They move for more than 5 s, so each scene has a
+ * pause button (WCAG 2.2.2) and all of it stops with reduced motion.
+ */
+@keyframes loop-draw {
+  0% {
+    stroke-dashoffset: 1;
   }
+  22%,
+  86% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes loop-pop {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.85;
+    translate: 0 0.75rem;
+  }
+  16%,
+  86% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+@keyframes loop-ripple {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  30% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.3;
+  }
+}
+@utility loop-draw {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: loop-draw 10s ease-in-out infinite both;
+  }
+}
+@utility loop-pop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: loop-pop 10s ease-out infinite both;
+    /* So SVG shapes scale around their own centre. */
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+@utility loop-ripple {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: loop-ripple 3.5s ease-out infinite both;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+/* Start a little later than the previous item, so a scene builds up piece by piece. */
+@utility loop-delay-1 {
+  animation-delay: 0.5s;
+}
+@utility loop-delay-2 {
+  animation-delay: 1s;
+}
+@utility loop-delay-3 {
+  animation-delay: 1.5s;
 }

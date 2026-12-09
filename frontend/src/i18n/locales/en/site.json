@@ -226,6 +226,10 @@
       "phone": "Phone",
       "address": "Head office",
       "map": "View on map"
+    },
+    "scene": {
+      "pause": "Pause the illustration animation",
+      "play": "Play the illustration animation"
     }
   },
   "footer": {
