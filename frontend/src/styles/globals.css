@@ -220,3 +220,101 @@
 @utility motion-paused {
   animation-play-state: paused;
 }
+
+/*
+ * Public site: entrance and scroll motion. Everything here runs once or follows the scroll, so
+ * nothing moves on its own for long (WCAG 2.2.2), and it all stops with reduced motion.
+ */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+@utility animate-hero-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-in 0.9s ease-out both;
+  }
+}
+@utility hero-delay-1 {
+  animation-delay: 150ms;
+}
+@utility hero-delay-2 {
+  animation-delay: 300ms;
+}
+@utility hero-delay-3 {
+  animation-delay: 450ms;
+}
+
+/* The opening photo settles from a slight zoom. */
+@keyframes ken-burns {
+  from {
+    scale: 1.08;
+  }
+}
+@utility animate-ken-burns {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ken-burns 5s ease-out both;
+  }
+}
+
+/* A small nudge, three times, to point at the content below the hero. */
+@keyframes nudge {
+  50% {
+    translate: 0 0.5rem;
+  }
+}
+@utility animate-nudge {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: nudge 1.4s ease-in-out 3;
+  }
+}
+
+/* Parallax: the element drifts against the scroll while it crosses the screen. */
+@keyframes parallax {
+  from {
+    translate: 0 -1.5rem;
+  }
+  to {
+    translate: 0 1.5rem;
+  }
+}
+@keyframes parallax-slow {
+  from {
+    translate: 0 3rem;
+  }
+  to {
+    translate: 0 -3rem;
+  }
+}
+@utility animate-parallax {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@utility animate-parallax-slow {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: parallax-slow linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+/* Line drawings (SVG paths with pathLength="1") that redraw themselves on hover. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@utility draw-path {
+  stroke-dasharray: 1;
+}
+@utility animate-draw {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: draw 0.9s ease-out both;
+  }
+}

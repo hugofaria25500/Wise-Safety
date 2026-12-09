@@ -11,6 +11,19 @@ what was decided and what is still open. **Add an entry at the end of every sess
 
 ---
 
+## 2026-12-09 — Landing page motion
+**Done**
+- Home page made lighter and livelier, texts unchanged: hero photo settles with a slow zoom and the title, lead and buttons enter in sequence; a scroll hint points to the content; the three key numbers count up when seen; the nine services have our own line-drawing SVGs that redraw on hover; the commitment and training photos drift with the scroll; two thin logo-gradient rings float behind "Quem somos" and "Contactos".
+- Everything stops with reduced motion; nothing loops, so no pause button is needed. New styles are listed in [frontend-styling.md](../.claude/rules/frontend-styling.md) (Motion).
+- Also: session log and `/log-session` skill added (#32).
+
+**Decisions**
+- Illustrations are our own SVG, not stock images; texts kept as they are (user's choice).
+- Only motion that runs once or follows the scroll, to avoid the WCAG 2.2.2 pause rule.
+
+**Open**
+- Real photos from WiseSafety still replace the stock ones; spacing between sections was left as it was.
+
 ## 2026-12-07 — Video upload, trainee playback, upload fix
 **Done**
 - Admin uploads one MP4 per lesson straight to the storage with a presigned URL (#29). MP4 only, up to 2 GB.
