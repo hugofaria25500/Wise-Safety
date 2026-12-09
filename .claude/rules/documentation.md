@@ -11,6 +11,7 @@ Docs are part of the change, not an afterthought. Keep them **short, simple and 
 | New rule or convention | Update the rule | `.claude/rules/*.md` |
 | Public API changed | OpenAPI annotations | Controller code (spec is generated) |
 | Non-obvious code | A "why" comment | In the code |
+| End of a work session | Session log entry (done, decisions, open) | `docs/sessions.md` (`/log-session`) |
 
 ## ADRs
 - Numbered sequentially (`0002-...`), never renumbered or deleted.

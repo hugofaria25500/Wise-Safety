@@ -68,6 +68,7 @@ Recipes for recurring tasks. Type `/name` followed by the details.
 | `/new-component` | `/new-component StatusBadge projects` | Component with tokens, i18n, a11y and a test |
 | `/sync-api` | `/sync-api` | Regenerates the frontend API client from the backend |
 | `/new-adr` | `/new-adr use Redis for caching` | Writes an ADR |
+| `/log-session` | `/log-session` | Adds this session to [docs/sessions.md](../sessions.md), the history every session reads first |
 
 Claude may also use a skill on its own when your request matches it.
 
