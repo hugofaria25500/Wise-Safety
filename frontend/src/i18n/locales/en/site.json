@@ -228,8 +228,8 @@
       "map": "View on map"
     },
     "scene": {
-      "pause": "Pause the illustration animation",
-      "play": "Play the illustration animation"
+      "pause": "Pause the decorative animation",
+      "play": "Play the decorative animation"
     }
   },
   "footer": {

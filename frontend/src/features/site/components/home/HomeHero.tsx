@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { useSiteLanguage } from '@/features/site/hooks/useSiteLanguage';
 import { SiteEyebrow } from '../SiteEyebrow';
+import { HeroGlaze } from './HeroGlaze';
 import { SitePhoto } from '../SitePhoto';
 
 /** Full-screen opening photo with the page's h1 and the two main actions. */
@@ -24,6 +25,7 @@ export function HomeHero() {
         className="absolute inset-0 -z-10 bg-linear-to-t from-inverse via-inverse/75 to-inverse/60"
         aria-hidden
       />
+      <HeroGlaze />
       <div className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 md:px-6 md:pb-28 lg:px-8">
         <SiteEyebrow tone="inverse">{t('home.hero.eyebrow')}</SiteEyebrow>
         <h1 className="mt-6 max-w-4xl animate-hero-in font-serif text-4xl font-normal tracking-tight text-balance hero-delay-1 sm:text-5xl lg:text-6xl">

@@ -114,6 +114,18 @@ describe('HomePage', () => {
     );
   });
 
+  it('lets the visitor pause the decorative animation of the hero', async () => {
+    const { user } = renderApp('/en');
+    await screen.findByRole('heading', { level: 1 });
+    const hero = screen.getByRole('heading', { level: 1 }).closest('section')!;
+
+    await user.click(within(hero).getByRole('button', { name: 'Pause the decorative animation' }));
+
+    expect(
+      within(hero).getByRole('button', { name: 'Play the decorative animation' }),
+    ).toBeInTheDocument();
+  });
+
   it('lists the nine services', async () => {
     renderApp('/pt');
     const title = await screen.findByRole('heading', {

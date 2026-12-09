@@ -462,3 +462,52 @@
 @utility loop-delay-3 {
   animation-delay: 1.5s;
 }
+
+/* Hero glaze: soft coloured light drifting over the photo, and a slow sheen that sweeps across it. */
+@keyframes glaze-drift-a {
+  to {
+    translate: 12rem 6rem;
+    scale: 1.25;
+  }
+}
+@keyframes glaze-drift-b {
+  to {
+    translate: -14rem -4rem;
+    scale: 0.85;
+  }
+}
+@keyframes glaze-drift-c {
+  to {
+    translate: 6rem -8rem;
+    scale: 1.2;
+  }
+}
+@keyframes glaze-sheen {
+  0% {
+    translate: -120% 0;
+  }
+  45%,
+  100% {
+    translate: 120% 0;
+  }
+}
+@utility animate-glaze-a {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: glaze-drift-a 22s ease-in-out infinite alternate;
+  }
+}
+@utility animate-glaze-b {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: glaze-drift-b 28s ease-in-out infinite alternate;
+  }
+}
+@utility animate-glaze-c {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: glaze-drift-c 34s ease-in-out infinite alternate;
+  }
+}
+@utility animate-glaze-sheen {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: glaze-sheen 16s ease-in-out infinite;
+  }
+}
