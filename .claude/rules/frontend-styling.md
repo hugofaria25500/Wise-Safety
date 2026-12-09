@@ -46,7 +46,7 @@ Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructiv
 | Caption / labels | `text-xs font-medium` |
 
 - **Public site** (`features/site`) uses a larger marketing scale: hero h1 `text-4xl sm:text-5xl lg:text-6xl`, section h2 `text-3xl md:text-4xl`, leads `text-lg`. Headings use the serif (`font-serif font-normal`, Source Serif 4); body text stays Inter. Sections start with a `SiteEyebrow`. Between the hero and the footer, a coloured section (`muted` or `inverse`) is an inset panel (`mx-3 rounded-panel md:mx-4`), never a full-width band or a gradient between sections. Every public page starts with a dark `bg-inverse` hero (a photo under a steel-blue gradient) below the fixed header.
-- **Photos** (public site only): `<SitePhoto photo="key" sizes="..." />`, registered in `features/site/photos.ts`, files in `public/brand/photos/`, description in `site:photos.<key>`, credit in `public/brand/CREDITS.md`.
+- **Photos** (public site only): `<SitePhoto photo="key" sizes="..." />`, registered in `features/site/photos.ts`, files in `public/brand/photos/`, description in `site:photos.<key>`, credit in `public/brand/CREDITS.md`. Today only the home hero uses a photo; the other home sections use our own SVG illustrations (see Motion).
 - Weights: 400 (normal), 500 (medium), 600 (semibold). Avoid 700+ in UI.
 - One `h1` per page. Heading levels never skip (h1 → h2 → h3).
 - Numbers in tables: `tabular-nums`.
@@ -73,7 +73,8 @@ Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructiv
 - Respect `prefers-reduced-motion` (`motion-safe:` / `motion-reduce:`).
 - **Public site exception** (marketing pages only): `animate-reveal` (scroll-driven fade-up of each home section below the hero, CSS only), slower `duration-500`–`1000` `ease-out` transitions, `animate-marquee` (client names) and the testimonials carousel (`useCarousel`). Each one stops with reduced motion, and anything that moves for more than 5 s has a pause button (WCAG 2.2.2).
   - Home page entrance and scroll motion (all CSS in `globals.css` except the counter): `animate-hero-in` + `hero-delay-*` (staggered fade-up, once), `animate-ken-burns` (the hero photo settles, 5 s once), `animate-nudge` (scroll hint, 3 times), `animate-parallax` / `animate-parallax-slow` (photos and `DecorativeRings` drift with the scroll), `draw-path` + `animate-draw` (service line drawings redraw on hover) and `CountUp` (figures count up once in view). They run once or follow the scroll, so they need no pause button; each stops with reduced motion.
-  - Illustrations are our own SVG (`ServiceIllustration`): `stroke-current`, `aria-hidden`, tinted with the `highlight` token. No stock illustrations.
+  - Illustrations are our own SVG (`ServiceIllustration`, `CommitmentIllustration`, `TrainingIllustration`): theme tokens for strokes and fills (`stroke-primary`, `fill-highlight`, `stroke-inverse-primary`...), `aria-hidden`. No stock illustrations.
+  - Scroll-driven effects (CSS in `globals.css`, they play while the element crosses the screen, so they need no pause button): `scroll-draw` (+ `draw-path`, for SVG paths with `pathLength="1"`), `scroll-pop`, `scroll-grow-x` / `scroll-grow-y`, `scroll-ripple`, and `scroll-delay-1..3` to stagger a row. Without scroll-timeline support everything just shows. Wrappers around them use `overflow-clip`, never `overflow-hidden` (it would freeze the timeline).
 
 ## Dark mode
 - Class strategy (`.dark` on `<html>`), stored in the Zustand theme store, default follows the system.

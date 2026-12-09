@@ -33,10 +33,13 @@ export function HomeHero() {
           {t('home.hero.lead')}
         </p>
         <div className="mt-10 flex animate-hero-in flex-col gap-3 hero-delay-3 sm:flex-row">
-          <Button asChild size="xl" variant="inverse">
+          <Button asChild size="xl" variant="inverse" className="group">
             <Link to={`/${language}#contact`}>
               {t('home.hero.primaryCta')}
-              <ArrowRightIcon aria-hidden />
+              <ArrowRightIcon
+                className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                aria-hidden
+              />
             </Link>
           </Button>
           <Button asChild size="xl" variant="inverse-outline">

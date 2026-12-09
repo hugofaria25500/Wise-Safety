@@ -64,7 +64,7 @@ describe('HomePage', () => {
     );
   });
 
-  it('shows described, responsive photos and loads only the first one eagerly', async () => {
+  it('shows the described, responsive hero photo, loaded eagerly', async () => {
     renderApp('/en');
     await screen.findByRole('heading', { level: 1 });
 
@@ -78,9 +78,7 @@ describe('HomePage', () => {
       'srcset',
       expect.stringContaining('/brand/photos/hero-narrow-640.webp 640w'),
     );
-    expect(
-      screen.getByRole('img', { name: 'Trainer presenting to a group in a training room' }),
-    ).toHaveAttribute('loading', 'lazy');
+    expect(screen.getAllByRole('img')).toHaveLength(1);
   });
 
   it('presents the company, its key numbers and its commitment', async () => {

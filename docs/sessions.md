@@ -13,6 +13,7 @@ what was decided and what is still open. **Add an entry at the end of every sess
 
 ## 2026-12-09 — Landing page motion
 **Done**
+- Follow-up: the commitment and training photos were replaced by our own animated SVG scenes (a shield with its three pillars; a video lesson with a progress bar and completed badge) that draw themselves as they scroll into view. More scroll-driven motion on the eyebrow rules, pillar lines, value chips, service and news cards, plus arrow nudges on the main buttons. Only the hero keeps a photo; the two unused photo sets and their credits and i18n keys were removed.
 - Home page made lighter and livelier, texts unchanged: hero photo settles with a slow zoom and the title, lead and buttons enter in sequence; a scroll hint points to the content; the three key numbers count up when seen; the nine services have our own line-drawing SVGs that redraw on hover; the commitment and training photos drift with the scroll; two thin logo-gradient rings float behind "Quem somos" and "Contactos".
 - Everything stops with reduced motion; nothing loops, so no pause button is needed. New styles are listed in [frontend-styling.md](../.claude/rules/frontend-styling.md) (Motion).
 - Also: session log and `/log-session` skill added (#32).

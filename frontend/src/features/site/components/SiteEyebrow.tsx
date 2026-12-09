@@ -16,7 +16,7 @@ export function SiteEyebrow({ children, tone = 'default' }: SiteEyebrowProps) {
         tone === 'inverse' ? 'text-inverse-primary' : 'text-highlight',
       )}
     >
-      <span className="h-px w-10 bg-current" aria-hidden />
+      <span className="h-px w-10 scroll-grow-x bg-current" aria-hidden />
       {children}
     </p>
   );

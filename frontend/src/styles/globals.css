@@ -318,3 +318,115 @@
     animation: draw 0.9s ease-out both;
   }
 }
+
+/*
+ * Scroll-driven drawing and entrances for the home page illustrations and cards. Each effect plays
+ * while its element crosses the screen, so it is tied to the visitor's scroll (no pause button
+ * needed); without scroll-timeline support, or with reduced motion, everything just shows.
+ */
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.85;
+    translate: 0 1rem;
+  }
+}
+@keyframes grow-x {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes grow-y {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes ripple {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 0;
+    scale: 1.3;
+  }
+}
+/* Put on the wrapper of an illustration: everything inside follows the scroll of the whole scene instead of each shape's own position. */
+@utility scroll-scene {
+  view-timeline: --scene;
+  --scroll-timeline: --scene;
+}
+/* Line drawings that draw themselves as they scroll into view (SVG paths with pathLength="1"). */
+@utility scroll-draw {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: draw linear both;
+      animation-timeline: var(--scroll-timeline, view());
+      animation-range: entry 5% entry 90%;
+    }
+  }
+}
+@utility scroll-pop {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: pop ease-out both;
+      animation-timeline: var(--scroll-timeline, view());
+      animation-range: entry 0% entry 60%;
+      /* So SVG shapes scale around their own centre. */
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+  }
+}
+/* Later start for the next item in a row (combine with scroll-pop / scroll-draw). */
+@utility scroll-delay-1 {
+  @supports (animation-timeline: view()) {
+    animation-range: entry 12% entry 72%;
+  }
+}
+@utility scroll-delay-2 {
+  @supports (animation-timeline: view()) {
+    animation-range: entry 24% entry 84%;
+  }
+}
+@utility scroll-delay-3 {
+  @supports (animation-timeline: view()) {
+    animation-range: entry 36% entry 96%;
+  }
+}
+/* A rule that grows from its left edge (eyebrows) or a line that grows from its top (pillars). */
+@utility scroll-grow-x {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: grow-x linear both;
+      animation-timeline: var(--scroll-timeline, view());
+      animation-range: entry 10% entry 80%;
+      transform-origin: left;
+    }
+  }
+}
+@utility scroll-grow-y {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: grow-y linear both;
+      animation-timeline: var(--scroll-timeline, view());
+      animation-range: entry 0% entry 90%;
+      transform-origin: top;
+    }
+  }
+}
+/* A ring that spreads out and fades while the illustration crosses the screen. */
+@utility scroll-ripple {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: ripple linear both;
+      animation-timeline: var(--scroll-timeline, view());
+      animation-range: cover 10% cover 70%;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+  }
+}

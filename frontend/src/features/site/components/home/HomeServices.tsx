@@ -1,7 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { SiteEyebrow } from '../SiteEyebrow';
+import { cn } from '@/lib/utils';
 import { SERVICE_KEYS } from '@/features/site/services';
 import { ServiceIllustration } from './ServiceIllustration';
+
+const STAGGER = ['', 'scroll-delay-1', 'scroll-delay-2'] as const;
 
 /** The services grid. */
 export function HomeServices() {
@@ -23,10 +26,13 @@ export function HomeServices() {
         </div>
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICE_KEYS.map((key) => (
+          {SERVICE_KEYS.map((key, index) => (
             <li
               key={key}
-              className="group relative overflow-hidden rounded-lg border bg-card p-8 shadow-sm transition duration-500 ease-out hover:-translate-y-1 hover:border-highlight/40 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className={cn(
+                'group relative scroll-pop overflow-hidden rounded-lg border bg-card p-8 shadow-sm transition duration-500 ease-out hover:-translate-y-1 hover:border-highlight/40 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+                STAGGER[index % 3],
+              )}
             >
               {/* The logo gradient slides in along the top edge on hover. */}
               <span
