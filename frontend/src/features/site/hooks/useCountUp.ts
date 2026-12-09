@@ -14,7 +14,7 @@ export function parseCount(text: string) {
  * Counts from 0 to `target` the first time the element scrolls into view. Without motion (reduced
  * motion, or no IntersectionObserver) the final number is shown at once.
  */
-export function useCountUp<T extends HTMLElement>(target: number, durationMs = 1200) {
+export function useCountUp<T extends HTMLElement>(target: number, durationMs = 3500) {
   const ref = useRef<T>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const canAnimate = !prefersReducedMotion && typeof IntersectionObserver !== 'undefined';

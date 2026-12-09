@@ -493,21 +493,21 @@
 }
 @utility animate-glaze-a {
   @media (prefers-reduced-motion: no-preference) {
-    animation: glaze-drift-a 22s ease-in-out infinite alternate;
+    animation: glaze-drift-a 40s ease-in-out infinite alternate;
   }
 }
 @utility animate-glaze-b {
   @media (prefers-reduced-motion: no-preference) {
-    animation: glaze-drift-b 28s ease-in-out infinite alternate;
+    animation: glaze-drift-b 50s ease-in-out infinite alternate;
   }
 }
 @utility animate-glaze-c {
   @media (prefers-reduced-motion: no-preference) {
-    animation: glaze-drift-c 34s ease-in-out infinite alternate;
+    animation: glaze-drift-c 60s ease-in-out infinite alternate;
   }
 }
 @utility animate-glaze-sheen {
   @media (prefers-reduced-motion: no-preference) {
-    animation: glaze-sheen 16s ease-in-out infinite;
+    animation: glaze-sheen 22s ease-in-out infinite;
   }
 }
