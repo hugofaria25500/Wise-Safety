@@ -30,7 +30,14 @@
       "lead": "Acompanhamos promotores, instituições e empresas com rigor, discrição e respeito por quem mais importa: o público, as equipas e a comunidade.",
       "primaryCta": "Fale connosco",
       "secondaryCta": "Os nossos serviços",
-      "scroll": "Descer para o conteúdo"
+      "scroll": "Descer para o conteúdo",
+      "montage": {
+        "evacuation": "Evacuação",
+        "cctv": "Videovigilância",
+        "fire": "Deteção de incêndio",
+        "audit": "Auditoria",
+        "exit": "Saída de emergência"
+      }
     },
     "about": {
       "eyebrow": "Quem somos",

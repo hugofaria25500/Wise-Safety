@@ -114,6 +114,22 @@ describe('HomePage', () => {
     );
   });
 
+  it('shows a montage of animated safety scenes in the hero, skipped by screen readers', async () => {
+    renderApp('/en');
+    await screen.findByRole('heading', { level: 1 });
+
+    const captions = [
+      'Evacuation',
+      'Video surveillance',
+      'Fire detection',
+      'Audit',
+      'Emergency exit',
+    ];
+    for (const caption of captions) {
+      expect(screen.getByText(caption).closest('[aria-hidden="true"]')).toBeInTheDocument();
+    }
+  });
+
   it('lets the visitor pause the decorative animation of the hero', async () => {
     const { user } = renderApp('/en');
     await screen.findByRole('heading', { level: 1 });

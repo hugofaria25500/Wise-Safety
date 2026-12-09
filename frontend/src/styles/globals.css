@@ -528,3 +528,123 @@
     animation: glaze-sheen 22s ease-in-out infinite;
   }
 }
+
+/* Hero montage: people flowing to an exit, a camera sweeping, a flickering flame, a pulsing sign. */
+@keyframes flow-up {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  10%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 215px 29px;
+  }
+}
+@keyframes flow-mid {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  10%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 215px 0;
+  }
+}
+@keyframes flow-down {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  10%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 215px -29px;
+  }
+}
+@keyframes sweep {
+  from {
+    rotate: -24deg;
+  }
+  to {
+    rotate: 24deg;
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.08 0.94;
+  }
+  70% {
+    scale: 0.94 1.1;
+  }
+}
+@keyframes glow {
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes nudge-x {
+  50% {
+    translate: 0.5rem 0;
+  }
+}
+@utility animate-flow-up {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: flow-up 6s linear infinite both;
+  }
+}
+@utility animate-flow-mid {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: flow-mid 6s linear infinite both;
+  }
+}
+@utility animate-flow-down {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: flow-down 6s linear infinite both;
+  }
+}
+@utility animate-sweep {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sweep 5s ease-in-out infinite alternate;
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+  }
+}
+@utility animate-flicker {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: flicker 1.4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+}
+@utility animate-glow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: glow 3s ease-in-out infinite;
+  }
+}
+@utility animate-nudge-x {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: nudge-x 1.6s ease-in-out infinite;
+  }
+}
+/* Start a second or two later than the previous item (people in a row, one after the other). */
+@utility anim-delay-2 {
+  animation-delay: 2s;
+}
+@utility anim-delay-4 {
+  animation-delay: 4s;
+}
