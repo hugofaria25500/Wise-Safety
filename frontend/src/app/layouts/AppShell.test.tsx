@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { DEMO_USER } from '@/test/msw/db';
 import { renderWithProviders, signIn } from '@/test/render';
 import { AppShell } from './AppShell';
@@ -26,6 +26,14 @@ describe('AppShell', () => {
     expect(screen.getByText(DEMO_USER.email)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Log out' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('offers the language and the theme at the foot of the sidebar', () => {
+    renderShell();
+
+    const sidebar = screen.getByRole('complementary');
+    expect(within(sidebar).getByRole('group', { name: 'Language' })).toBeInTheDocument();
+    expect(within(sidebar).getByRole('group', { name: 'Theme' })).toBeInTheDocument();
   });
 
   it('opens the menu with the button and closes it when a link is chosen', async () => {

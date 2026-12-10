@@ -1,5 +1,7 @@
-import { screen, within } from '@testing-library/react';
+import { renderHook, screen, within } from '@testing-library/react';
+import { useApplyTheme } from '@/hooks/useApplyTheme';
 import i18n from '@/i18n';
+import { useThemeStore } from '@/stores/theme-store';
 import { server } from '@/test/msw/server';
 import { renderApp } from '@/test/render';
 import { meta } from './HomePage';
@@ -298,5 +300,25 @@ describe('language preference', () => {
     await user.click(within(languages).getByRole('link', { name: 'Português' }));
 
     expect(i18n.language).toBe('pt-PT');
+  });
+});
+
+describe('theme', () => {
+  afterEach(() => {
+    useThemeStore.setState({ theme: 'system', isLightForced: false });
+    document.documentElement.classList.remove('dark');
+  });
+
+  it('keeps the public site light, even for a visitor who chose dark', async () => {
+    useThemeStore.setState({ theme: 'dark' });
+    renderHook(() => {
+      useApplyTheme();
+    });
+    expect(document.documentElement).toHaveClass('dark');
+
+    renderApp('/en');
+    await screen.findByRole('heading', { level: 1 });
+
+    expect(document.documentElement).not.toHaveClass('dark');
   });
 });

@@ -18,6 +18,6 @@ Component: **$ARGUMENTS**
    - Tailwind with **semantic tokens only** (`bg-card`, `text-muted-foreground`), `cn()` for conditional classes, variants via `cva` if it has variants.
    - Text via `useTranslation()`; add keys to `pt-PT` and `en`.
    - Accessible: semantic elements, labels, `aria-*` for icon-only buttons, keyboard support, visible focus.
-   - Mobile-first (the app is light only, ADR 0020).
+   - Works in light and dark mode, mobile-first.
 4. Write `<ComponentName>.test.tsx` (Testing Library, query by role/label): renders, main interaction, edge state.
 5. Run `pnpm lint && pnpm typecheck && pnpm test`.

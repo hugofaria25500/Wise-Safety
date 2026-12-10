@@ -1,6 +1,6 @@
 # ADR 0020 — Light theme only, and no theme or language switch in the app
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR 0021](0021-theme-and-language-switches-in-the-app.md)
 - **Date:** 2026-12-10
 
 ## Context

@@ -366,7 +366,7 @@ And one translation file turns codes into text (`i18n/locales/*/errors.json`). B
 
 **Why Tailwind?** No separate CSS files to keep in sync, no naming debates, unused styles are removed from the build, and the classes are consistent across the team.
 
-**Why tokens?** Components use *meaning*, not colors: `bg-primary`, never `bg-indigo-600`. To rebrand, you change a handful of variables in one file. The app is light only (ADR 0020), so each token has one value.
+**Why tokens?** Components use *meaning*, not colors: `bg-primary`, never `bg-indigo-600`. To rebrand, you change a handful of variables in one file. Dark mode works the same way: the `.dark` class on `<html>` switches every token at once (the public site always stays light).
 
 **Why shadcn/ui instead of a component library like MUI?** The code is *ours* (copied, not installed), so we can change anything, and it's styled with the same Tailwind tokens. Radix underneath provides the hard part: keyboard navigation, focus management and screen-reader support.
 

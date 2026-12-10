@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { Link, Outlet } from 'react-router';
 import { Wordmark } from '@/components/Wordmark';
 import { toSiteLanguage } from '@/features/site';
+import { PreferencesBar } from './PreferencesBar';
 
-/** Layout for login and register: the logo and the form card, centred on the screen. */
+/** Layout for login and register: the logo and the form card, centred on the screen, with the language and theme in a corner. */
 export function AuthLayout() {
   const { t, i18n } = useTranslation();
   const siteHome = `/${toSiteLanguage(i18n.language)}`;
@@ -32,6 +33,9 @@ export function AuthLayout() {
           {t('authLayout.backToSite')}
         </Link>
       </div>
+
+      {/* In the bottom padding of the page, so it never covers the form. */}
+      <PreferencesBar className="absolute right-4 bottom-4" />
     </div>
   );
 }

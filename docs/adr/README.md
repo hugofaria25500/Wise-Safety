@@ -36,4 +36,5 @@ Use the `/new-adr` skill or copy [_template.md](_template.md).
 | [0017](0017-invitations-email-flag.md) | A flag to switch invitation emails on and off | Accepted |
 | [0018](0018-mp4-videos-without-transcoding.md) | MP4 lesson videos without transcoding | Accepted |
 | [0019](0019-no-pause-button-for-decorative-motion.md) | No pause button for decorative motion | Accepted |
-| [0020](0020-light-theme-and-no-switches-in-the-app.md) | Light theme only, and no theme or language switch in the app | Accepted |
+| [0020](0020-light-theme-and-no-switches-in-the-app.md) | Light theme only, and no theme or language switch in the app | Superseded by 0021 |
+| [0021](0021-theme-and-language-switches-in-the-app.md) | Theme and language switches in the app, kept discreet | Accepted |

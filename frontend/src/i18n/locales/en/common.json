@@ -15,6 +15,12 @@
   "userMenu": {
     "logout": "Log out"
   },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
   "language": {
     "label": "Language",
     "pt-PT": "Português",

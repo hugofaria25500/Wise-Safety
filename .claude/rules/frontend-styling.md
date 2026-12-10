@@ -31,7 +31,7 @@ Use the **semantic** name, never the raw palette (`bg-primary`, not `bg-indigo-6
 | `inverse` / `inverse-foreground` / `inverse-muted-foreground` / `inverse-primary` / `inverse-ring` | Dark areas of the public site (hero, training panel, footer)                                                                        |
 | `logo-green` / `logo-blue` / `logo-lime` / `logo-ink` / `logo-paper`                               | Exact logo colours: only for `BrandMark` and decorative brand details (the footer's gradient line, the login glows), never for text |
 
-Base palette: soft **blue-grey** neutrals (a calm page, near-white cards) + the two logo colours (blue `primary`, green `highlight`). One light value per token: there is no dark theme (see Theme).
+Base palette: soft **blue-grey** neutrals (a calm page, near-white cards) + the two logo colours (blue `primary`, green `highlight`). Every token has a light and a dark value (`.dark` class on `<html>`, see Theme).
 Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructive">`.
 
 ## Typography
@@ -87,13 +87,15 @@ Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructiv
 
 ## Theme and language
 
-- **Light only** ([ADR 0020](../../docs/adr/0020-light-theme-and-no-switches-in-the-app.md)): the public site, the login pages and the signed-in app share one light palette. There is no theme switch. The public site's dark bands (hero, Formação, footer) use the `inverse` tokens.
-- Don't write `dark:` classes. The `dark` variant stays on the class strategy only so that the ones shadcn/ui ships never apply.
-- The signed-in app has **no language switch**: it follows the language chosen on the public site (its PT/EN links), or else the browser's.
+- **Light and dark** ([ADR 0021](../../docs/adr/0021-theme-and-language-switches-in-the-app.md)): the login pages and the signed-in app follow the theme chosen (light, dark or the system's), stored in the Zustand theme store and applied as the `.dark` class on `<html>`. Every screen must work in both.
+- **The public site (`/pt`, `/en`) is always light**, whatever the theme chosen (`useForceLightTheme` in its layout); its dark bands (hero, Formação, footer) use the `inverse` tokens.
+- Never use `dark:` with raw colours: semantic tokens already switch. `dark:` only for rare exceptions.
+- **Language:** PT / EN, remembered by i18next. The public site's PT / EN links and the app's switch change the same preference.
+- Both switches are **discreet**: small buttons (`ThemeSwitcher`, `LanguageSwitcher`, in `PreferencesBar`) at the foot of the sidebar and in the bottom corner of the login pages. Never in a header or a prominent place.
 
 ## App shell (signed-in pages)
 
-- `AppShell` (`app/layouts/`): a sidebar from the top to the bottom of the screen (`bg-card`, `border-r`, a thin logo-colour line on top) with the logo, the area's navigation and the signed-in person with the sign-out button; the page sits beside it in the page container. On small screens the sidebar folds into a menu under a top bar.
+- `AppShell` (`app/layouts/`): a sidebar from the top to the bottom of the screen (`bg-card`, `border-r`, a thin logo-colour line on top) with the logo, the area's navigation, the signed-in person with the sign-out button and, under it, the language and theme switches; the page sits beside it in the page container. On small screens the sidebar folds into a menu under a top bar.
 - Each role has its own area and its own sidebar: trainees `/formacao` (`TrainingSidebar`), staff `/admin` (`AdminLayout`). Neither links to the other.
 - Sidebar entries use `sidebarLinkClass` (the brand's blue wash on the current page). Plain list, never boxed in a card.
 
