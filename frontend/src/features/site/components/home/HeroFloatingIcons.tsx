@@ -14,7 +14,6 @@ import {
   UsersIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useMotionStore } from '@/stores/motion-store';
 
 /** Where each icon rises from (a fraction of the width), how big it is and how fast it climbs. */
 const ICONS: { Icon: LucideIcon; position: string; size: string; pace: string; delay: string }[] = [
@@ -106,18 +105,13 @@ const ICONS: { Icon: LucideIcon; position: string; size: string; pace: string; d
 
 /**
  * Outline icons about safety (shield, extinguisher, camera, helmet, siren, lock, exit...) that rise
- * slowly from the bottom of the hero to the top. They loop for as long as the page is open, so the
- * hero's pause button stops them, and they are hidden with reduced motion. Decorative.
+ * slowly from the bottom of the hero to the top. They loop for as long as the page is open, and they are
+ * hidden with reduced motion. Decorative.
  */
 export function HeroFloatingIcons() {
-  const isPaused = useMotionStore((state) => state.isPaused);
-
   return (
     <div
-      className={cn(
-        'pointer-events-none absolute inset-0 -z-10 overflow-hidden motion-reduce:hidden',
-        isPaused && '**:motion-paused',
-      )}
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden motion-reduce:hidden"
       aria-hidden
     >
       {ICONS.map(({ Icon, position, size, pace, delay }, index) => (

@@ -35,3 +35,4 @@ Use the `/new-adr` skill or copy [_template.md](_template.md).
 | [0016](0016-training-structure-categories-modules-lessons.md) | Training structure: categories, modules and lessons | Accepted |
 | [0017](0017-invitations-email-flag.md) | A flag to switch invitation emails on and off | Accepted |
 | [0018](0018-mp4-videos-without-transcoding.md) | MP4 lesson videos without transcoding | Accepted |
+| [0019](0019-no-pause-button-for-decorative-motion.md) | No pause button for decorative motion | Accepted |

@@ -1,15 +1,10 @@
 import { screen, within } from '@testing-library/react';
 import i18n from '@/i18n';
 import { server } from '@/test/msw/server';
-import { useMotionStore } from '@/stores/motion-store';
 import { renderApp } from '@/test/render';
 import { meta } from './HomePage';
 
 describe('HomePage', () => {
-  afterEach(() => {
-    useMotionStore.setState({ isPaused: false });
-  });
-
   it('is in Portuguese under /pt', async () => {
     renderApp('/pt');
 
@@ -120,18 +115,6 @@ describe('HomePage', () => {
       'href',
       '/en#about',
     );
-  });
-
-  it('lets the visitor pause the decorative animation of the hero', async () => {
-    const { user } = renderApp('/en');
-    await screen.findByRole('heading', { level: 1 });
-    const hero = screen.getByRole('heading', { level: 1 }).closest('section')!;
-
-    await user.click(within(hero).getByRole('button', { name: 'Pause the decorative animation' }));
-
-    expect(
-      within(hero).getByRole('button', { name: 'Play the decorative animation' }),
-    ).toBeInTheDocument();
   });
 
   it('lists the nine services', async () => {
