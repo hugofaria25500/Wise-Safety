@@ -18,3 +18,18 @@ describe('theme store', () => {
     expect(localStorage.getItem('theme')).toContain('"dark"');
   });
 });
+
+describe('forced light', () => {
+  afterEach(() => {
+    useThemeStore.setState({ theme: 'system', isLightForced: false });
+    localStorage.clear();
+  });
+
+  it('is not saved with the theme choice', () => {
+    useThemeStore.getState().setTheme('dark');
+    useThemeStore.getState().setLightForced(true);
+
+    const saved = JSON.parse(localStorage.getItem('theme') ?? '{}') as { state: object };
+    expect(saved.state).toEqual({ theme: 'dark' });
+  });
+});

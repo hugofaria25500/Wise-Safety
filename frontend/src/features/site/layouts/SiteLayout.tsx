@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 import { Outlet, useParams } from 'react-router';
 import { NotFoundPage } from '@/components/NotFoundPage';
+import { useForceLightTheme } from '@/hooks/useForceLightTheme';
 import i18n from '@/i18n';
 import { SiteFooter } from '../components/SiteFooter';
 import { SiteHeader } from '../components/SiteHeader';
@@ -32,6 +33,8 @@ function SiteShell({ language }: { language: SiteLanguage }) {
 
 function SitePage() {
   const { t } = useTranslation();
+  // The public site is designed in light; its dark bands (hero, training, footer) stay dark in both themes.
+  useForceLightTheme();
   return (
     <div className="flex min-h-svh flex-col bg-background">
       <a
