@@ -13,9 +13,9 @@
     "bearerAuth" : [ ]
   } ],
   "paths" : {
-    "/api/v1/admin/categories" : {
+    "/api/v1/admin/courses" : {
       "get" : {
-        "operationId" : "listCategories",
+        "operationId" : "listCourses",
         "parameters" : [ {
           "description" : "Filter by status",
           "in" : "query",
@@ -71,33 +71,33 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/PageResponseCategoryResponse"
+                  "$ref" : "#/components/schemas/PageResponseCourseSummary"
                 }
               }
             },
-            "description" : "A page of categories"
+            "description" : "A page of courses"
           },
           "403" : {
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/PageResponseCategoryResponse"
+                  "$ref" : "#/components/schemas/PageResponseCourseSummary"
                 }
               }
             },
             "description" : "Not an admin"
           }
         },
-        "summary" : "List training categories",
-        "tags" : [ "Training categories (admin)" ]
+        "summary" : "List training courses with their size",
+        "tags" : [ "Training courses (admin)" ]
       },
       "post" : {
-        "operationId" : "createCategory",
+        "operationId" : "createCourse",
         "requestBody" : {
           "content" : {
             "application/json" : {
               "schema" : {
-                "$ref" : "#/components/schemas/CreateCategoryRequest"
+                "$ref" : "#/components/schemas/CreateCourseRequest"
               }
             }
           },
@@ -108,7 +108,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/CategoryResponse"
+                  "$ref" : "#/components/schemas/CourseResponse"
                 }
               }
             },
@@ -118,30 +118,171 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/CategoryResponse"
+                  "$ref" : "#/components/schemas/CourseResponse"
+                }
+              }
+            },
+            "description" : "Invalid input"
+          }
+        },
+        "summary" : "Create a course",
+        "tags" : [ "Training courses (admin)" ]
+      }
+    },
+    "/api/v1/admin/courses/{courseId}/module-order" : {
+      "put" : {
+        "operationId" : "reorderModules",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "courseId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ModuleOrderRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ModuleResponse"
+                  }
+                }
+              }
+            },
+            "description" : "The modules in their new order"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ModuleResponse"
+                  }
                 }
               }
             },
             "description" : "Invalid input"
           },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ModuleResponse"
+                  }
+                }
+              }
+            },
+            "description" : "Course not found"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ModuleResponse"
+                  }
+                }
+              }
+            },
+            "description" : "Stale version"
+          },
           "422" : {
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/CategoryResponse"
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ModuleResponse"
+                  }
                 }
               }
             },
-            "description" : "Unknown or repeated module"
+            "description" : "The list is not exactly the course's modules"
           }
         },
-        "summary" : "Create a category",
-        "tags" : [ "Training categories (admin)" ]
+        "summary" : "Set the order of a course's modules",
+        "tags" : [ "Training modules and lessons (admin)" ]
       }
     },
-    "/api/v1/admin/categories/{id}" : {
+    "/api/v1/admin/courses/{courseId}/modules" : {
+      "post" : {
+        "operationId" : "createModule",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "courseId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateModuleRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ModuleResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ModuleResponse"
+                }
+              }
+            },
+            "description" : "Invalid input"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ModuleResponse"
+                }
+              }
+            },
+            "description" : "Course not found"
+          }
+        },
+        "summary" : "Add a module at the end of a course",
+        "tags" : [ "Training modules and lessons (admin)" ]
+      }
+    },
+    "/api/v1/admin/courses/{id}" : {
       "delete" : {
-        "operationId" : "deleteCategory",
+        "operationId" : "deleteCourse",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -159,11 +300,11 @@
             "description" : "Not found"
           }
         },
-        "summary" : "Delete a category (its modules stay)",
-        "tags" : [ "Training categories (admin)" ]
+        "summary" : "Delete a course with its modules, lessons and videos",
+        "tags" : [ "Training courses (admin)" ]
       },
       "get" : {
-        "operationId" : "getCategory",
+        "operationId" : "getCourse",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -178,28 +319,28 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/CategoryResponse"
+                  "$ref" : "#/components/schemas/CourseResponse"
                 }
               }
             },
-            "description" : "The category"
+            "description" : "The course"
           },
           "404" : {
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/CategoryResponse"
+                  "$ref" : "#/components/schemas/CourseResponse"
                 }
               }
             },
             "description" : "Not found"
           }
         },
-        "summary" : "Get one category",
-        "tags" : [ "Training categories (admin)" ]
+        "summary" : "Get one course with its modules and lessons, in order",
+        "tags" : [ "Training courses (admin)" ]
       },
       "put" : {
-        "operationId" : "updateCategory",
+        "operationId" : "updateCourse",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -213,7 +354,7 @@
           "content" : {
             "application/json" : {
               "schema" : {
-                "$ref" : "#/components/schemas/UpdateCategoryRequest"
+                "$ref" : "#/components/schemas/UpdateCourseRequest"
               }
             }
           },
@@ -224,7 +365,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/CategoryResponse"
+                  "$ref" : "#/components/schemas/CourseResponse"
                 }
               }
             },
@@ -234,7 +375,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/CategoryResponse"
+                  "$ref" : "#/components/schemas/CourseResponse"
                 }
               }
             },
@@ -244,7 +385,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/CategoryResponse"
+                  "$ref" : "#/components/schemas/CourseResponse"
                 }
               }
             },
@@ -254,25 +395,15 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/CategoryResponse"
+                  "$ref" : "#/components/schemas/CourseResponse"
                 }
               }
             },
             "description" : "Stale version"
-          },
-          "422" : {
-            "content" : {
-              "application/json" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/CategoryResponse"
-                }
-              }
-            },
-            "description" : "Unknown or repeated module"
           }
         },
-        "summary" : "Update a category and its module order",
-        "tags" : [ "Training categories (admin)" ]
+        "summary" : "Update a course (not its modules)",
+        "tags" : [ "Training courses (admin)" ]
       }
     },
     "/api/v1/admin/lessons/{id}" : {
@@ -539,113 +670,6 @@
         "tags" : [ "Lesson videos (admin)" ]
       }
     },
-    "/api/v1/admin/modules" : {
-      "get" : {
-        "operationId" : "listModules",
-        "parameters" : [ {
-          "description" : "Search text in the title",
-          "in" : "query",
-          "name" : "q",
-          "required" : false,
-          "schema" : {
-            "type" : [ "string", "null" ]
-          }
-        }, {
-          "description" : "Zero-based page index (0..N)",
-          "in" : "query",
-          "name" : "page",
-          "required" : false,
-          "schema" : {
-            "type" : "integer",
-            "default" : 0,
-            "minimum" : 0
-          }
-        }, {
-          "description" : "The size of the page to be returned",
-          "in" : "query",
-          "name" : "size",
-          "required" : false,
-          "schema" : {
-            "type" : "integer",
-            "default" : 20,
-            "minimum" : 1
-          }
-        }, {
-          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
-          "in" : "query",
-          "name" : "sort",
-          "required" : false,
-          "schema" : {
-            "type" : "array",
-            "default" : [ "title,ASC" ],
-            "items" : {
-              "type" : "string"
-            }
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "content" : {
-              "application/json" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/PageResponseModuleResponse"
-                }
-              }
-            },
-            "description" : "A page of modules"
-          },
-          "403" : {
-            "content" : {
-              "application/json" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/PageResponseModuleResponse"
-                }
-              }
-            },
-            "description" : "Not an admin"
-          }
-        },
-        "summary" : "List training modules with their lessons",
-        "tags" : [ "Training modules and lessons (admin)" ]
-      },
-      "post" : {
-        "operationId" : "createModule",
-        "requestBody" : {
-          "content" : {
-            "application/json" : {
-              "schema" : {
-                "$ref" : "#/components/schemas/CreateModuleRequest"
-              }
-            }
-          },
-          "required" : true
-        },
-        "responses" : {
-          "201" : {
-            "content" : {
-              "application/json" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/ModuleResponse"
-                }
-              }
-            },
-            "description" : "Created"
-          },
-          "400" : {
-            "content" : {
-              "application/json" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/ModuleResponse"
-                }
-              }
-            },
-            "description" : "Invalid input"
-          }
-        },
-        "summary" : "Create a module",
-        "tags" : [ "Training modules and lessons (admin)" ]
-      }
-    },
     "/api/v1/admin/modules/{id}" : {
       "delete" : {
         "operationId" : "deleteModule",
@@ -664,48 +688,9 @@
           },
           "404" : {
             "description" : "Not found"
-          },
-          "422" : {
-            "description" : "A category still includes the module"
           }
         },
-        "summary" : "Delete a module and its lessons",
-        "tags" : [ "Training modules and lessons (admin)" ]
-      },
-      "get" : {
-        "operationId" : "getModule",
-        "parameters" : [ {
-          "in" : "path",
-          "name" : "id",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "content" : {
-              "application/json" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/ModuleResponse"
-                }
-              }
-            },
-            "description" : "The module"
-          },
-          "404" : {
-            "content" : {
-              "application/json" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/ModuleResponse"
-                }
-              }
-            },
-            "description" : "Not found"
-          }
-        },
-        "summary" : "Get one module with its lessons",
+        "summary" : "Delete a module with its lessons and videos",
         "tags" : [ "Training modules and lessons (admin)" ]
       },
       "put" : {
@@ -1673,7 +1658,7 @@
                 }
               }
             },
-            "description" : "Categories, modules, lessons and finished lessons"
+            "description" : "Courses, modules, lessons and finished lessons"
           }
         },
         "summary" : "The published training with the signed-in user's progress",
@@ -1845,7 +1830,23 @@
         },
         "required" : [ "accessToken", "expiresIn", "tokenType", "user" ]
       },
-      "CategoryResponse" : {
+      "CompleteVideoUploadRequest" : {
+        "type" : "object",
+        "properties" : {
+          "durationSeconds" : {
+            "type" : "integer",
+            "format" : "int32",
+            "exclusiveMinimum" : 0,
+            "maximum" : 86400
+          },
+          "key" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "durationSeconds", "key" ]
+      },
+      "CourseResponse" : {
         "type" : "object",
         "properties" : {
           "createdAt" : {
@@ -1863,11 +1864,10 @@
             "type" : "string",
             "format" : "uuid"
           },
-          "moduleIds" : {
+          "modules" : {
             "type" : "array",
             "items" : {
-              "type" : "string",
-              "format" : "uuid"
+              "$ref" : "#/components/schemas/ModuleResponse"
             }
           },
           "status" : {
@@ -1886,25 +1886,53 @@
             "format" : "int64"
           }
         },
-        "required" : [ "createdAt", "description", "icon", "id", "moduleIds", "status", "title", "updatedAt", "version" ]
+        "required" : [ "createdAt", "description", "icon", "id", "modules", "status", "title", "updatedAt", "version" ]
       },
-      "CompleteVideoUploadRequest" : {
+      "CourseSummary" : {
         "type" : "object",
         "properties" : {
-          "durationSeconds" : {
-            "type" : "integer",
-            "format" : "int32",
-            "exclusiveMinimum" : 0,
-            "maximum" : 86400
-          },
-          "key" : {
+          "createdAt" : {
             "type" : "string",
-            "minLength" : 1
+            "format" : "date-time"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "icon" : {
+            "type" : "string",
+            "enum" : [ "FIRE", "EVENTS", "FIRST_AID", "BUILDINGS" ]
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "lessonCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "lessonsWithoutVideo" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "moduleCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "PUBLISHED" ]
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
           }
         },
-        "required" : [ "durationSeconds", "key" ]
+        "required" : [ "createdAt", "description", "icon", "id", "lessonCount", "lessonsWithoutVideo", "moduleCount", "status", "title", "updatedAt" ]
       },
-      "CreateCategoryRequest" : {
+      "CreateCourseRequest" : {
         "type" : "object",
         "properties" : {
           "description" : {
@@ -1916,13 +1944,6 @@
             "type" : "string",
             "enum" : [ "FIRE", "EVENTS", "FIRST_AID", "BUILDINGS" ]
           },
-          "moduleIds" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string",
-              "format" : "uuid"
-            }
-          },
           "status" : {
             "type" : "string",
             "enum" : [ "DRAFT", "PUBLISHED" ]
@@ -1933,7 +1954,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "description", "icon", "moduleIds", "status", "title" ]
+        "required" : [ "description", "icon", "status", "title" ]
       },
       "CreateLessonRequest" : {
         "type" : "object",
@@ -2085,15 +2106,29 @@
         },
         "required" : [ "email", "password" ]
       },
-      "ModuleResponse" : {
+      "ModuleOrderRequest" : {
         "type" : "object",
         "properties" : {
-          "categoryIds" : {
+          "moduleIds" : {
             "type" : "array",
             "items" : {
               "type" : "string",
               "format" : "uuid"
             }
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "moduleIds", "version" ]
+      },
+      "ModuleResponse" : {
+        "type" : "object",
+        "properties" : {
+          "courseId" : {
+            "type" : "string",
+            "format" : "uuid"
           },
           "createdAt" : {
             "type" : "string",
@@ -2112,6 +2147,10 @@
               "$ref" : "#/components/schemas/LessonResponse"
             }
           },
+          "position" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
           "title" : {
             "type" : "string"
           },
@@ -2124,7 +2163,7 @@
             "format" : "int64"
           }
         },
-        "required" : [ "categoryIds", "createdAt", "description", "id", "lessons", "title", "updatedAt", "version" ]
+        "required" : [ "courseId", "createdAt", "description", "id", "lessons", "position", "title", "updatedAt", "version" ]
       },
       "OrganizationResponse" : {
         "type" : "object",
@@ -2183,41 +2222,13 @@
         },
         "required" : [ "content", "page", "size", "totalElements", "totalPages" ]
       },
-      "PageResponseCategoryResponse" : {
+      "PageResponseCourseSummary" : {
         "type" : "object",
         "properties" : {
           "content" : {
             "type" : "array",
             "items" : {
-              "$ref" : "#/components/schemas/CategoryResponse"
-            }
-          },
-          "page" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "size" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "totalElements" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "totalPages" : {
-            "type" : "integer",
-            "format" : "int32"
-          }
-        },
-        "required" : [ "content", "page", "size", "totalElements", "totalPages" ]
-      },
-      "PageResponseModuleResponse" : {
-        "type" : "object",
-        "properties" : {
-          "content" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/ModuleResponse"
+              "$ref" : "#/components/schemas/CourseSummary"
             }
           },
           "page" : {
@@ -2320,17 +2331,17 @@
       "TraineeCatalogResponse" : {
         "type" : "object",
         "properties" : {
-          "categories" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/TraineeCategory"
-            }
-          },
           "completedLessonIds" : {
             "type" : "array",
             "items" : {
               "type" : "string",
               "format" : "uuid"
+            }
+          },
+          "courses" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraineeCourse"
             }
           },
           "lessons" : {
@@ -2346,9 +2357,9 @@
             }
           }
         },
-        "required" : [ "categories", "completedLessonIds", "lessons", "modules" ]
+        "required" : [ "completedLessonIds", "courses", "lessons", "modules" ]
       },
-      "TraineeCategory" : {
+      "TraineeCourse" : {
         "type" : "object",
         "properties" : {
           "description" : {
@@ -2402,6 +2413,10 @@
       "TraineeModule" : {
         "type" : "object",
         "properties" : {
+          "courseId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
           "description" : {
             "type" : "string"
           },
@@ -2420,9 +2435,9 @@
             "type" : "string"
           }
         },
-        "required" : [ "description", "id", "lessonIds", "title" ]
+        "required" : [ "courseId", "description", "id", "lessonIds", "title" ]
       },
-      "UpdateCategoryRequest" : {
+      "UpdateCourseRequest" : {
         "type" : "object",
         "properties" : {
           "description" : {
@@ -2433,13 +2448,6 @@
           "icon" : {
             "type" : "string",
             "enum" : [ "FIRE", "EVENTS", "FIRST_AID", "BUILDINGS" ]
-          },
-          "moduleIds" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string",
-              "format" : "uuid"
-            }
           },
           "status" : {
             "type" : "string",
@@ -2455,7 +2463,7 @@
             "format" : "int64"
           }
         },
-        "required" : [ "description", "icon", "moduleIds", "status", "title", "version" ]
+        "required" : [ "description", "icon", "status", "title", "version" ]
       },
       "UpdateLessonRequest" : {
         "type" : "object",

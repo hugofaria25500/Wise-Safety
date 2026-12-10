@@ -8,7 +8,7 @@ final class CatalogSpecifications {
 
   private CatalogSpecifications() {}
 
-  static Specification<Category> hasStatus(CategoryStatus status) {
+  static Specification<Course> hasStatus(CourseStatus status) {
     return (root, query, cb) -> cb.equal(root.get("status"), status);
   }
 

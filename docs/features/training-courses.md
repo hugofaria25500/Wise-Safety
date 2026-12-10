@@ -56,10 +56,10 @@ Each module will end with a quiz and each course with a final exam: that comes n
 | GET | /courses/{id} | The course with its modules and their lessons, in order |
 | PUT, DELETE | /courses/{id} | Edit (with `version`); delete with everything in it |
 | POST | /courses/{courseId}/modules | Add a module at the end |
-| PUT | /courses/{courseId}/module-order | Body `moduleIds` and the course `version`. Returns the course |
+| PUT | /courses/{courseId}/module-order | Body `moduleIds` and the course `version`. Returns the modules in their new order |
 | PUT, DELETE | /modules/{id} | Edit, delete |
 | POST | /modules/{moduleId}/lessons | Add a lesson at the end |
-| PUT | /modules/{moduleId}/lesson-order | Body `lessonIds` and the module `version` |
+| PUT | /modules/{moduleId}/lesson-order | Body `lessonIds` and the module `version`. Returns the lessons in their new order |
 | PUT, DELETE | /lessons/{id} | Edit, delete |
 | POST | /lessons/{id}/video-upload | Body `contentType` (`video/mp4`) and `sizeBytes`. Returns `uploadUrl`, `key`, `expiresAt` |
 | POST | /lessons/{id}/video-upload/complete | Body `key` and `durationSeconds`. Attaches the file |

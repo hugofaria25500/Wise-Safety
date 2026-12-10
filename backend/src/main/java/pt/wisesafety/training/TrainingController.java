@@ -30,9 +30,7 @@ class TrainingController {
   @Operation(
       operationId = "getTrainingCatalog",
       summary = "The published training with the signed-in user's progress")
-  @ApiResponse(
-      responseCode = "200",
-      description = "Categories, modules, lessons and finished lessons")
+  @ApiResponse(responseCode = "200", description = "Courses, modules, lessons and finished lessons")
   @GetMapping("/catalog")
   TraineeCatalogResponse catalog(@CurrentUserId UUID userId) {
     return service.catalog(userId);
