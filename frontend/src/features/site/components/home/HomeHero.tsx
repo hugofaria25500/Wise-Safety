@@ -1,9 +1,8 @@
-import { ArrowRightIcon, ChevronDownIcon, PauseIcon, PlayIcon } from 'lucide-react';
+import { ArrowRightIcon, ChevronDownIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { useSiteLanguage } from '@/features/site/hooks/useSiteLanguage';
-import { useMotionStore } from '@/stores/motion-store';
 import { SiteEyebrow } from '../SiteEyebrow';
 import { SitePhoto } from '../SitePhoto';
 import { HeroFloatingIcons } from './HeroFloatingIcons';
@@ -12,8 +11,6 @@ import { HeroFloatingIcons } from './HeroFloatingIcons';
 export function HomeHero() {
   const { t } = useTranslation('site');
   const language = useSiteLanguage();
-  const isPaused = useMotionStore((state) => state.isPaused);
-  const toggleMotion = useMotionStore((state) => state.toggle);
 
   return (
     <section className="relative isolate flex min-h-svh items-end overflow-hidden bg-inverse text-inverse-foreground">
@@ -52,15 +49,6 @@ export function HomeHero() {
           </Button>
         </div>
       </div>
-      <Button
-        variant="inverse-outline"
-        size="icon"
-        className="absolute right-6 bottom-6 rounded-full motion-reduce:hidden md:right-22 lg:right-24"
-        aria-label={isPaused ? t('home.scene.play') : t('home.scene.pause')}
-        onClick={toggleMotion}
-      >
-        {isPaused ? <PlayIcon aria-hidden /> : <PauseIcon aria-hidden />}
-      </Button>
       <Link
         to={`/${language}#about`}
         aria-label={t('home.hero.scroll')}

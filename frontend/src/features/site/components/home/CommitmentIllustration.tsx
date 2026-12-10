@@ -1,4 +1,3 @@
-import { AnimatedScene } from './AnimatedScene';
 import { cn } from '@/lib/utils';
 
 /** A path that draws itself as it scrolls into view. */
@@ -16,7 +15,7 @@ function Draw({ d, className, delay }: { d: string; className?: string; delay?: 
 /** The three pillars as small circles around a shield: development, drive and team. Decorative. */
 export function CommitmentIllustration() {
   return (
-    <AnimatedScene className="aspect-4/3 bg-muted">
+    <div className="relative aspect-4/3 w-full overflow-clip rounded-lg border bg-muted">
       <svg
         viewBox="0 0 400 300"
         className="size-full fill-none stroke-primary stroke-2"
@@ -86,6 +85,6 @@ export function CommitmentIllustration() {
           className="loop-pop fill-highlight stroke-none loop-delay-3"
         />
       </svg>
-    </AnimatedScene>
+    </div>
   );
 }

@@ -1,12 +1,7 @@
-import { AnimatedScene } from './AnimatedScene';
-
 /** A video lesson with a progress bar that fills as it scrolls into view, and a completed badge. Decorative. */
 export function TrainingIllustration() {
   return (
-    <AnimatedScene
-      tone="inverse"
-      className="aspect-3/2 border-inverse-foreground/15 bg-inverse-foreground/5 lg:order-2"
-    >
+    <div className="relative aspect-3/2 w-full overflow-clip rounded-lg border border-inverse-foreground/15 bg-inverse-foreground/5 lg:order-2">
       <svg
         viewBox="0 0 480 320"
         className="size-full fill-none stroke-inverse-foreground stroke-2"
@@ -101,6 +96,6 @@ export function TrainingIllustration() {
           className="loop-pop fill-inverse-primary stroke-none loop-delay-2"
         />
       </svg>
-    </AnimatedScene>
+    </div>
   );
 }

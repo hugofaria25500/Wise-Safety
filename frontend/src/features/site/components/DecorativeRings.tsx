@@ -1,17 +1,15 @@
 import { useId } from 'react';
-import { useMotionStore } from '@/stores/motion-store';
 import { cn } from '@/lib/utils';
 
 type DecorativeRingsProps = { className?: string };
 
 /**
  * Concentric rings in the logo's green-to-blue gradient: a dotted ring and a pair of arcs turn
- * slowly in opposite directions, each carrying a small dot. Purely decorative; the pause buttons of
- * the public site stop it, and it stands still with reduced motion.
+ * slowly in opposite directions, each carrying a small dot. Purely decorative; it stands still with
+ * reduced motion.
  */
 export function DecorativeRings({ className }: DecorativeRingsProps) {
   const gradient = useId();
-  const isPaused = useMotionStore((state) => state.isPaused);
   const stroke = `url(#${gradient})`;
 
   return (
@@ -20,7 +18,6 @@ export function DecorativeRings({ className }: DecorativeRingsProps) {
       className={cn(
         'pointer-events-none absolute -z-10 size-64 fill-none stroke-2 opacity-50 md:size-96',
         'animate-parallax-slow',
-        isPaused && '**:motion-paused',
         className,
       )}
       aria-hidden

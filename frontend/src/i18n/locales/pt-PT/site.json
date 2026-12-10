@@ -226,10 +226,6 @@
       "phone": "Telefone",
       "address": "Sede",
       "map": "Ver no mapa"
-    },
-    "scene": {
-      "pause": "Pausar a animação decorativa",
-      "play": "Retomar a animação decorativa"
     }
   },
   "footer": {
