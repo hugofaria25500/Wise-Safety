@@ -19,8 +19,8 @@ describe('training area', () => {
     signIn();
     renderApp('/formacao');
 
-    expect(await screen.findByRole('heading', { name: 'Courses', level: 1 })).toBeInTheDocument();
-    expect(await screen.findByText('No training available yet')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Overview', level: 1 })).toBeInTheDocument();
+    expect(await screen.findByText('No courses available yet')).toBeInTheDocument();
     expect(screen.queryByText('You have finished everything')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Continue/ })).not.toBeInTheDocument();
   });
@@ -34,8 +34,8 @@ describe('training area', () => {
   it('shows the overview with every category and where to continue', async () => {
     await open('/formacao');
 
-    expect(screen.getByRole('heading', { name: 'Courses', level: 1 })).toBeInTheDocument();
-    const categories = await screen.findByRole('region', { name: 'Categories' });
+    expect(screen.getByRole('heading', { name: 'Overview', level: 1 })).toBeInTheDocument();
+    const categories = await screen.findByRole('region', { name: 'Courses' });
     expect(within(categories).getAllByRole('listitem')).toHaveLength(4);
     expect(await screen.findByText('O triângulo do fogo')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Continue/ })).toHaveAttribute(
@@ -50,7 +50,7 @@ describe('training area', () => {
     const sidebar = screen.getByRole('navigation', { name: 'Training' });
     expect(
       await within(sidebar).findByRole('link', { name: /^Primeiros socorros/ }),
-    ).toHaveAttribute('href', '/formacao/categorias/first-aid');
+    ).toHaveAttribute('href', '/formacao/cursos/first-aid');
     expect(within(sidebar).getByRole('link', { name: 'In progress' })).toBeInTheDocument();
   });
 
@@ -90,14 +90,8 @@ describe('training area', () => {
     );
   });
 
-  it('wears the soft tones of the public site', async () => {
-    await open('/formacao');
-
-    expect(document.querySelector('.training-tones')).toBeInTheDocument();
-  });
-
   it('shows a shared module under each category that has it', async () => {
-    const { user, router } = await open('/formacao/categorias/events');
+    const { user, router } = await open('/formacao/cursos/events');
     await user.click(await screen.findByRole('link', { name: 'Evacuação e emergência' }));
     await screen.findByRole('heading', { name: 'Evacuação e emergência', level: 1 });
 
@@ -105,7 +99,7 @@ describe('training area', () => {
     expect(screen.getAllByRole('link', { name: /^Segurança contra incêndio/ })).toHaveLength(2);
     expect(screen.getAllByRole('link', { name: /^Segurança em eventos/ })).toHaveLength(2);
 
-    await router.navigate('/formacao/categorias/fire-safety');
+    await router.navigate('/formacao/cursos/fire-safety');
     expect(await screen.findByRole('link', { name: 'Evacuação e emergência' })).toBeInTheDocument();
   });
 
@@ -154,6 +148,8 @@ describe('training area', () => {
     await markDone();
 
     await user.click(await screen.findByRole('link', { name: 'Completed' }));
+    // Wait for the new page: the lesson page's breadcrumb also links to the module.
+    await screen.findByRole('heading', { name: 'Completed', level: 1 });
     expect(await screen.findByRole('link', { name: 'Controlo de acessos' })).toBeInTheDocument();
   });
 

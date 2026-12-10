@@ -63,6 +63,16 @@ class TraineeTrainingIT extends IntegrationTest {
     }
   }
 
+  @Test
+  void everyEndpointReturns403ForAdmins() throws Exception {
+    for (var request : everyEndpoint()) {
+      mockMvc
+          .perform(request.header("Authorization", admin))
+          .andExpect(status().isForbidden())
+          .andExpect(jsonPath("$.code").value("auth.forbidden"));
+    }
+  }
+
   private List<MockHttpServletRequestBuilder> everyEndpoint() {
     String lesson = "/api/v1/training/lessons/" + UUID.randomUUID();
     return List.of(

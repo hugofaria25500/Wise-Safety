@@ -4,15 +4,14 @@
     "menu": "Menu da formação",
     "home": "Visão geral",
     "inProgress": "Em curso",
-    "completed": "Concluídas",
-    "admin": "Administração",
-    "categories": "Categorias",
+    "completed": "Concluídos",
+    "courses": "Cursos",
     "breadcrumb": "Está aqui",
     "progress": "{{done}} de {{total}} aulas concluídas"
   },
   "home": {
-    "title": "Formações",
-    "description": "A tua formação na WiseSafety, por categoria.",
+    "title": "Visão geral",
+    "description": "A tua formação na WiseSafety, curso a curso.",
     "overall": "Progresso geral",
     "continue": {
       "label": "Retoma onde ficaste",
@@ -20,12 +19,12 @@
     },
     "allDone": {
       "title": "Concluíste tudo",
-      "description": "Parabéns! As novas formações vão aparecer aqui."
+      "description": "Parabéns! Os novos cursos vão aparecer aqui."
     },
-    "categories": "Categorias",
+    "courses": "Cursos",
     "nothingYet": {
-      "title": "Ainda não há formações disponíveis",
-      "description": "As novas formações aparecem aqui quando forem publicadas."
+      "title": "Ainda não há cursos disponíveis",
+      "description": "Os novos cursos aparecem aqui quando forem publicados."
     }
   },
   "category": {
@@ -64,7 +63,7 @@
     }
   },
   "completed": {
-    "title": "Concluídas",
+    "title": "Concluídos",
     "description": "Os módulos que já terminaste.",
     "empty": {
       "title": "Ainda não concluíste nenhum módulo",

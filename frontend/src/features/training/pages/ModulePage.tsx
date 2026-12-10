@@ -29,7 +29,7 @@ export function ModulePage() {
               <span className="text-sm text-muted-foreground">{t('module.partOf')}</span>
               {categoriesOfModule(catalog, module.id).map((category) => (
                 <Badge key={category.id} variant="outline" asChild>
-                  <Link to={`/formacao/categorias/${category.id}`}>{category.title}</Link>
+                  <Link to={`/formacao/cursos/${category.id}`}>{category.title}</Link>
                 </Badge>
               ))}
             </div>

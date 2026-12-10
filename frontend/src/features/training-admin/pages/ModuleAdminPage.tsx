@@ -80,7 +80,7 @@ export function ModuleAdminPage() {
   return (
     <>
       <Link
-        to="/admin/formacoes"
+        to="/admin/cursos"
         className="inline-flex items-center gap-1 rounded-sm text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeftIcon className="size-4" aria-hidden />

@@ -1,5 +1,5 @@
 import { screen } from '@testing-library/react';
-import { DEMO_PASSWORD, DEMO_USER } from '@/test/msw/db';
+import { DEMO_ADMIN, DEMO_PASSWORD, DEMO_USER } from '@/test/msw/db';
 import { renderApp } from '@/test/render';
 
 async function goToLogin(route = '/login') {
@@ -47,8 +47,21 @@ describe('LoginPage', () => {
     await user.type(screen.getByLabelText('Password'), DEMO_PASSWORD);
     await user.click(screen.getByRole('button', { name: 'Log in' }));
 
-    expect(await screen.findByRole('heading', { name: 'Courses', level: 1 })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Overview', level: 1 })).toBeInTheDocument();
     expect(router.state.location.search).toBe('?q=site');
+  });
+
+  it('takes an admin straight to the admin area', async () => {
+    const { user, router } = await goToLogin();
+
+    await user.type(screen.getByLabelText('Email'), DEMO_ADMIN.email);
+    await user.type(screen.getByLabelText('Password'), DEMO_PASSWORD);
+    await user.click(screen.getByRole('button', { name: 'Log in' }));
+
+    expect(
+      await screen.findByRole('heading', { name: 'Administration', level: 1 }),
+    ).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/admin');
   });
 
   it('ignores redirects to other sites', async () => {
@@ -58,7 +71,7 @@ describe('LoginPage', () => {
     await user.type(screen.getByLabelText('Password'), DEMO_PASSWORD);
     await user.click(screen.getByRole('button', { name: 'Log in' }));
 
-    await screen.findByRole('heading', { name: 'Courses', level: 1 });
+    await screen.findByRole('heading', { name: 'Overview', level: 1 });
     expect(router.state.location.pathname).toBe('/formacao');
   });
 });

@@ -1,11 +1,11 @@
+import { Outlet } from 'react-router';
 import { RequireAuth } from '../RequireAuth';
-import { AppLayout } from '../layouts/AppLayout';
 
-/** Layout route for everything behind login. */
+/** Layout route for everything behind login. Each area (training, admin) brings its own shell. */
 export default function AuthenticatedRoute() {
   return (
     <RequireAuth>
-      <AppLayout />
+      <Outlet />
     </RequireAuth>
   );
 }

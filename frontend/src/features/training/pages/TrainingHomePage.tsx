@@ -56,7 +56,7 @@ export function TrainingHomePage() {
               )}
               <section aria-labelledby="categories-title" className="space-y-4">
                 <h2 id="categories-title" className="text-xl font-semibold tracking-tight">
-                  {t('home.categories')}
+                  {t('home.courses')}
                 </h2>
                 <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {catalog.categories.map((category) => (

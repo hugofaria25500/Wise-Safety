@@ -1,23 +1,23 @@
 {
-  "title": "Formações",
-  "description": "Constrói o catálogo que os formandos veem: categorias, os seus módulos e as aulas de cada módulo.",
+  "title": "Cursos e módulos",
+  "description": "Constrói o que os formandos veem: os cursos, os seus módulos e as aulas de cada módulo.",
   "categories": {
-    "title": "Categorias",
-    "new": "Nova categoria",
-    "createTitle": "Nova categoria",
-    "editTitle": "Editar categoria",
+    "title": "Cursos",
+    "new": "Novo curso",
+    "createTitle": "Novo curso",
+    "editTitle": "Editar curso",
     "table": {
-      "title": "Categoria",
+      "title": "Curso",
       "status": "Estado",
       "modules": "Módulos"
     },
     "empty": {
-      "title": "Ainda não há categorias",
-      "description": "Cria uma categoria para agrupar módulos por âmbito."
+      "title": "Ainda não há cursos",
+      "description": "Cria um curso e escolhe os seus módulos."
     },
     "delete": {
       "title": "Apagar {{name}}?",
-      "description": "Os módulos mantêm-se. Os formandos deixam de ver esta categoria."
+      "description": "Os módulos mantêm-se. Os formandos deixam de ver este curso."
     }
   },
   "modules": {
@@ -28,7 +28,7 @@
     "table": {
       "title": "Módulo",
       "lessons": "Aulas",
-      "categories": "Categorias"
+      "categories": "Cursos"
     },
     "empty": {
       "title": "Ainda não há módulos",
@@ -36,11 +36,11 @@
     },
     "delete": {
       "title": "Apagar {{name}}?",
-      "description": "O módulo e todas as suas aulas são apagados. Um módulo que ainda esteja numa categoria não pode ser apagado."
+      "description": "O módulo e todas as suas aulas são apagados. Um módulo que ainda esteja num curso não pode ser apagado."
     }
   },
   "modulePage": {
-    "back": "Voltar às formações",
+    "back": "Voltar aos cursos",
     "edit": "Editar módulo"
   },
   "lessons": {
@@ -80,7 +80,7 @@
   },
   "status": {
     "DRAFT": "Rascunho",
-    "PUBLISHED": "Publicada"
+    "PUBLISHED": "Publicado"
   },
   "table": {
     "actions": "Ações",

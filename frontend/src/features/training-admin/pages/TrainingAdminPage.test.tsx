@@ -5,8 +5,8 @@ import { renderApp, signIn, signInAsAdmin } from '@/test/render';
 
 async function openCourses() {
   signInAsAdmin();
-  const view = renderApp('/admin/formacoes');
-  await screen.findByRole('heading', { name: 'Courses', level: 1 });
+  const view = renderApp('/admin/cursos');
+  await screen.findByRole('heading', { name: 'Courses and modules', level: 1 });
   return view;
 }
 
@@ -17,7 +17,7 @@ function row(name: string) {
 describe('TrainingAdminPage', () => {
   it('keeps trainees out', async () => {
     signIn();
-    const { router } = renderApp('/admin/formacoes');
+    const { router } = renderApp('/admin/cursos');
 
     await vi.waitFor(() => {
       expect(router.state.location.pathname).toBe('/formacao');
@@ -27,7 +27,7 @@ describe('TrainingAdminPage', () => {
   it('shows empty states for categories and modules', async () => {
     await openCourses();
 
-    expect(await screen.findByText('No categories yet')).toBeInTheDocument();
+    expect(await screen.findByText('No courses yet')).toBeInTheDocument();
     expect(await screen.findByText('No modules yet')).toBeInTheDocument();
   });
 
@@ -51,7 +51,7 @@ describe('TrainingAdminPage', () => {
 
     expect(await screen.findByRole('link', { name: 'Evacuation' })).toHaveAttribute(
       'href',
-      expect.stringMatching(/^\/admin\/formacoes\/modulos\//),
+      expect.stringMatching(/^\/admin\/cursos\/modulos\//),
     );
     expect(db.state.catalog.modules).toHaveLength(1);
   });
@@ -62,7 +62,7 @@ describe('TrainingAdminPage', () => {
     const { user } = await openCourses();
     await screen.findByRole('link', { name: 'Alarms' });
 
-    await user.click(screen.getByRole('button', { name: 'New category' }));
+    await user.click(screen.getByRole('button', { name: 'New course' }));
     await user.type(await screen.findByLabelText('Title'), 'Fire safety');
     for (const name of ['Evacuation', 'Alarms']) {
       await user.click(screen.getByRole('combobox', { name: /modules/i }));
@@ -80,9 +80,9 @@ describe('TrainingAdminPage', () => {
 
   it('asks for a title', async () => {
     const { user } = await openCourses();
-    await screen.findByText('No categories yet');
+    await screen.findByText('No courses yet');
 
-    await user.click(screen.getByRole('button', { name: 'New category' }));
+    await user.click(screen.getByRole('button', { name: 'New course' }));
     await user.click(await screen.findByRole('button', { name: 'Save' }));
 
     expect(await screen.findByText('Enter a title.')).toBeInTheDocument();
@@ -112,7 +112,7 @@ describe('TrainingAdminPage', () => {
     await user.click(screen.getByRole('button', { name: 'Delete Fire safety' }));
     await user.click(await screen.findByRole('button', { name: 'Delete' }));
 
-    expect(await screen.findByText('No categories yet')).toBeInTheDocument();
+    expect(await screen.findByText('No courses yet')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Evacuation' })).toBeInTheDocument();
   });
 

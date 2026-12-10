@@ -23,7 +23,7 @@ describe('AcceptInvitationPage', () => {
     await user.type(screen.getByLabelText('Confirm password'), 'BrandNewPass1!');
     await user.click(screen.getByRole('button', { name: 'Activate access' }));
 
-    expect(await screen.findByRole('heading', { name: 'Courses', level: 1 })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Overview', level: 1 })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/formacao');
     expect(db.state.adminUsers[0]?.status).toBe('ACTIVE');
   });

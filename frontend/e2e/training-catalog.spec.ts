@@ -15,12 +15,12 @@ test('an admin builds a category with a module and a lesson, then removes them',
   await page.getByLabel('Email').fill(ADMIN.email);
   await page.getByLabel('Password').fill(ADMIN.password);
   await page.getByRole('button', { name: 'Log in' }).click();
-  await page.getByRole('link', { name: 'Administration' }).click();
+  await expect(page.getByRole('heading', { name: 'Administration', level: 1 })).toBeVisible();
   await page
     .getByRole('navigation', { name: 'Administration sections' })
     .getByRole('link', { name: 'Courses' })
     .click();
-  await expect(page.getByRole('heading', { name: 'Courses', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Courses and modules', level: 1 })).toBeVisible();
 
   await page.getByRole('button', { name: 'New module' }).click();
   await page.getByRole('dialog').getByLabel('Title').fill(moduleTitle);
@@ -33,7 +33,7 @@ test('an admin builds a category with a module and a lesson, then removes them',
   await expect(page.getByText(lessonTitle)).toBeVisible();
 
   await page.getByRole('link', { name: 'Back to courses' }).click();
-  await page.getByRole('button', { name: 'New category' }).click();
+  await page.getByRole('button', { name: 'New course' }).click();
   await page.getByRole('dialog').getByLabel('Title').fill(categoryTitle);
   await page
     .getByRole('dialog')

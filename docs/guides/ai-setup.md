@@ -33,7 +33,7 @@ Each file covers one topic. Files **without** a `paths:` header are always loade
 | `backend-api.md` | `backend/**`, `frontend/src/api/**` | URLs, status codes, JSON, pagination, Problem Details, OpenAPI |
 | `database.md` | migrations + Java | Flyway naming, column standards, constraints, indexes |
 | `frontend-react.md` | `frontend/**` | Folder structure, TS, components, state, data fetching, forms |
-| `frontend-styling.md` | `frontend/**` | Design tokens, typography, spacing, dark mode, a11y, i18n |
+| `frontend-styling.md` | `frontend/**` | Design tokens, typography, spacing, app shell, a11y, i18n |
 | `docker-ci.md` | Docker / CI files | Images, compose, GitHub Actions |
 
 **To change a rule:** edit the file. If it is a real decision (not a typo), write an ADR too (`/new-adr`).

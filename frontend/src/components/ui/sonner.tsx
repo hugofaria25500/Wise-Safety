@@ -7,15 +7,12 @@ import {
 } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { Toaster as Sonner, type ToasterProps } from 'sonner';
-import { useThemeStore } from '@/stores/theme-store';
 
-// Adapted from shadcn/ui: uses the app's theme store instead of next-themes.
+// Adapted from shadcn/ui: the app is always light (ADR 0020), so no next-themes.
 const Toaster = ({ ...props }: ToasterProps) => {
-  const theme = useThemeStore((state) => state.theme);
-
   return (
     <Sonner
-      theme={theme}
+      theme="light"
       className="toaster group"
       icons={{
         success: <CircleCheckIcon className="size-4" />,

@@ -18,7 +18,7 @@ export function CategoryCard({ catalog, category }: CategoryCardProps) {
         </span>
         <CardTitle className="text-lg">
           <Link
-            to={`/formacao/categorias/${category.id}`}
+            to={`/formacao/cursos/${category.id}`}
             className="rounded-sm after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             {category.title}

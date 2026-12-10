@@ -1,23 +1,23 @@
 {
-  "title": "Courses",
-  "description": "Build the catalogue trainees see: categories, their modules and the lessons in each module.",
+  "title": "Courses and modules",
+  "description": "Build what trainees see: the courses, their modules and the lessons in each module.",
   "categories": {
-    "title": "Categories",
-    "new": "New category",
-    "createTitle": "New category",
-    "editTitle": "Edit category",
+    "title": "Courses",
+    "new": "New course",
+    "createTitle": "New course",
+    "editTitle": "Edit course",
     "table": {
-      "title": "Category",
+      "title": "Course",
       "status": "Status",
       "modules": "Modules"
     },
     "empty": {
-      "title": "No categories yet",
-      "description": "Create a category to group modules by scope."
+      "title": "No courses yet",
+      "description": "Create a course and choose its modules."
     },
     "delete": {
       "title": "Delete {{name}}?",
-      "description": "Its modules are kept. Trainees will no longer see this category."
+      "description": "Its modules are kept. Trainees will no longer see this course."
     }
   },
   "modules": {
@@ -28,7 +28,7 @@
     "table": {
       "title": "Module",
       "lessons": "Lessons",
-      "categories": "Categories"
+      "categories": "Courses"
     },
     "empty": {
       "title": "No modules yet",
@@ -36,7 +36,7 @@
     },
     "delete": {
       "title": "Delete {{name}}?",
-      "description": "The module and all its lessons are deleted. A module that a category still includes can't be deleted."
+      "description": "The module and all its lessons are deleted. A module that a course still includes can't be deleted."
     }
   },
   "modulePage": {

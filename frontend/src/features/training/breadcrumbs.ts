@@ -19,7 +19,7 @@ export function moduleTrail(
   return [
     { label: t('nav.home'), to: '/formacao' },
     ...(onlyCategory
-      ? [{ label: onlyCategory.title, to: `/formacao/categorias/${onlyCategory.id}` }]
+      ? [{ label: onlyCategory.title, to: `/formacao/cursos/${onlyCategory.id}` }]
       : []),
     { label: module.title, to: linkModule ? `/formacao/modulos/${module.id}` : undefined },
   ];
