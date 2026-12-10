@@ -1,76 +1,72 @@
 {
-  "title": "Cursos e módulos",
-  "description": "Constrói o que os formandos veem: os cursos, os seus módulos e as aulas de cada módulo.",
-  "categories": {
+  "list": {
     "title": "Cursos",
+    "description": "Constrói os cursos que os formandos fazem: módulos por ordem, com as aulas em vídeo de cada módulo.",
     "new": "Novo curso",
-    "createTitle": "Novo curso",
-    "editTitle": "Editar curso",
-    "table": {
-      "title": "Curso",
-      "status": "Estado",
-      "modules": "Módulos"
-    },
     "empty": {
       "title": "Ainda não há cursos",
-      "description": "Cria um curso e escolhe os seus módulos."
+      "description": "Cria o primeiro curso e depois adiciona-lhe módulos e aulas."
     },
-    "delete": {
-      "title": "Apagar {{name}}?",
-      "description": "Os módulos mantêm-se. Os formandos deixam de ver este curso."
-    }
+    "withoutVideo_one": "{{count}} aula sem vídeo",
+    "withoutVideo_other": "{{count}} aulas sem vídeo"
+  },
+  "course": {
+    "back": "Voltar aos cursos",
+    "edit": "Editar",
+    "publish": "Publicar",
+    "unpublish": "Passar a rascunho",
+    "delete": "Apagar",
+    "createTitle": "Novo curso",
+    "createDescription": "O curso começa como rascunho: os formandos só o veem depois de o publicares.",
+    "editTitle": "Editar curso",
+    "missingVideos_one": "{{count}} aula ainda não tem vídeo. Os formandos só veem as aulas com vídeo.",
+    "missingVideos_other": "{{count}} aulas ainda não têm vídeo. Os formandos só veem as aulas com vídeo.",
+    "deleteTitle": "Apagar {{name}}?",
+    "deleteDescription": "Os módulos, as aulas e os vídeos do curso são apagados com ele. Não é possível desfazer."
+  },
+  "summary": {
+    "modules_one": "{{count}} módulo",
+    "modules_other": "{{count}} módulos",
+    "lessons_one": "{{count}} aula",
+    "lessons_other": "{{count}} aulas",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min"
   },
   "modules": {
-    "title": "Módulos",
-    "new": "Novo módulo",
+    "label": "Módulo {{number}}",
+    "listLabel": "Módulos do curso",
+    "new": "Adicionar módulo",
     "createTitle": "Novo módulo",
     "editTitle": "Editar módulo",
-    "table": {
-      "title": "Módulo",
-      "lessons": "Aulas",
-      "categories": "Cursos"
-    },
+    "moveUp": "Subir o módulo {{name}}",
+    "moveDown": "Descer o módulo {{name}}",
+    "edit": "Editar o módulo {{name}}",
+    "delete": "Apagar o módulo {{name}}",
     "empty": {
-      "title": "Ainda não há módulos",
-      "description": "Cria um módulo e depois adiciona-lhe as aulas."
+      "title": "Este curso ainda não tem módulos",
+      "description": "Adiciona o primeiro módulo e depois as aulas dentro dele."
     },
-    "delete": {
-      "title": "Apagar {{name}}?",
-      "description": "O módulo e todas as suas aulas são apagados. Um módulo que ainda esteja num curso não pode ser apagado."
-    }
-  },
-  "modulePage": {
-    "back": "Voltar aos cursos",
-    "edit": "Editar módulo"
+    "deleteTitle": "Apagar {{name}}?",
+    "deleteDescription": "As aulas do módulo e os seus vídeos são apagados com ele. Não é possível desfazer."
   },
   "lessons": {
-    "title": "Aulas",
-    "new": "Nova aula",
+    "new": "Adicionar aula",
+    "newIn": "Adicionar aula a {{name}}",
     "createTitle": "Nova aula",
     "editTitle": "Editar aula",
-    "moveUp": "Subir {{name}}",
-    "moveDown": "Descer {{name}}",
-    "empty": {
-      "title": "Ainda não há aulas",
-      "description": "Adiciona a primeira aula deste módulo."
-    },
-    "delete": {
-      "title": "Apagar {{name}}?",
-      "description": "Esta aula é apagada de forma definitiva."
-    }
+    "moveUp": "Subir a aula {{name}}",
+    "moveDown": "Descer a aula {{name}}",
+    "edit": "Editar a aula {{name}}",
+    "delete": "Apagar a aula {{name}}",
+    "empty": "Este módulo ainda não tem aulas.",
+    "deleteTitle": "Apagar {{name}}?",
+    "deleteDescription": "A aula e o seu vídeo são apagados de forma definitiva."
   },
   "form": {
     "description": "Preenche os dados abaixo.",
     "title": "Título",
     "descriptionLabel": "Descrição",
-    "icon": "Ícone",
-    "status": "Estado",
-    "modules": "Módulos (pela ordem que os formandos veem)",
-    "noModules": "Ainda sem módulos.",
-    "addModule": "Adicionar um módulo",
-    "moveUp": "Subir {{title}}",
-    "moveDown": "Descer {{title}}",
-    "removeModule": "Remover {{title}}"
+    "icon": "Ícone"
   },
   "icon": {
     "FIRE": "Incêndio",
@@ -82,18 +78,15 @@
     "DRAFT": "Rascunho",
     "PUBLISHED": "Publicado"
   },
-  "table": {
-    "actions": "Ações",
-    "edit": "Editar {{name}}",
-    "delete": "Apagar {{name}}"
-  },
   "delete": {
     "confirm": "Apagar"
   },
   "toast": {
     "created": "Criação concluída.",
     "updated": "Alterações guardadas.",
-    "deleted": "Eliminação concluída."
+    "deleted": "Eliminação concluída.",
+    "published": "Curso publicado.",
+    "unpublished": "O curso voltou a rascunho."
   },
   "video": {
     "none": "Ainda sem vídeo",

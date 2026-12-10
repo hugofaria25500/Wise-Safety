@@ -1,12 +1,10 @@
 import type { TFunction } from 'i18next';
 import type { BreadcrumbItem } from '@/components/Breadcrumb';
-import { categoriesOfModule } from './progress';
+import { courseOfModule } from './progress';
 import type { Catalog, TrainingModule } from './types';
 
 /**
- * Overview › category › module. A module can sit in several categories, so the category step is
- * only shown when there is one (otherwise we could not know which one the trainee came from).
- * `linkModule` makes the module a link, for pages below it (a lesson).
+ * Overview › course › module. `linkModule` makes the module a link, for pages below it (a lesson).
  */
 export function moduleTrail(
   catalog: Catalog,
@@ -14,13 +12,10 @@ export function moduleTrail(
   t: TFunction<'training'>,
   linkModule = false,
 ): BreadcrumbItem[] {
-  const categories = categoriesOfModule(catalog, module.id);
-  const [onlyCategory] = categories.length === 1 ? categories : [];
+  const course = courseOfModule(catalog, module);
   return [
     { label: t('nav.home'), to: '/formacao' },
-    ...(onlyCategory
-      ? [{ label: onlyCategory.title, to: `/formacao/cursos/${onlyCategory.id}` }]
-      : []),
+    ...(course ? [{ label: course.title, to: `/formacao/cursos/${course.id}` }] : []),
     { label: module.title, to: linkModule ? `/formacao/modulos/${module.id}` : undefined },
   ];
 }

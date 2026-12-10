@@ -8,11 +8,12 @@
 import type { LessonResponse } from './lessonResponse';
 
 export interface ModuleResponse {
-  categoryIds: string[];
+  courseId: string;
   createdAt: string;
   description: string;
   id: string;
   lessons: LessonResponse[];
+  position: number;
   title: string;
   updatedAt: string;
   version: number;

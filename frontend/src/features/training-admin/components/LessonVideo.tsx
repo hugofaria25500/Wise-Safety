@@ -7,6 +7,7 @@ import { formatDuration, formatFileSize } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { ConfirmDeleteDialog } from './ConfirmDeleteDialog';
 import { useLessonVideo } from '../hooks/useLessonVideo';
+import { hasVideo } from '../lib/course-content';
 import { VIDEO_TYPE } from '../lib/video-upload';
 
 type LessonVideoProps = { lesson: LessonResponse };
@@ -16,7 +17,7 @@ export function LessonVideo({ lesson }: LessonVideoProps) {
   const { t, i18n } = useTranslation('trainingAdmin');
   const { upload, remove, percent } = useLessonVideo(lesson);
   const [isConfirmingRemoval, setIsConfirmingRemoval] = useState(false);
-  const hasVideo = lesson.videoSizeBytes != null && lesson.durationSeconds != null;
+  const isAttached = hasVideo(lesson);
 
   if (upload.isPending) {
     return (
@@ -36,7 +37,7 @@ export function LessonVideo({ lesson }: LessonVideoProps) {
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
       <span className="flex items-center gap-1.5 text-muted-foreground">
         <FilmIcon className="size-4" aria-hidden />
-        {hasVideo
+        {isAttached
           ? t('video.summary', {
               duration: formatDuration(lesson.durationSeconds ?? 0),
               size: formatFileSize(lesson.videoSizeBytes ?? 0, i18n.language),
@@ -50,12 +51,14 @@ export function LessonVideo({ lesson }: LessonVideoProps) {
         )}
       >
         <UploadIcon aria-hidden />
-        {hasVideo ? t('video.replace') : t('video.upload')}
+        {isAttached ? t('video.replace') : t('video.upload')}
         <input
           type="file"
           accept={VIDEO_TYPE}
           className="sr-only"
-          aria-label={t(hasVideo ? 'video.replaceFor' : 'video.uploadFor', { name: lesson.title })}
+          aria-label={t(isAttached ? 'video.replaceFor' : 'video.uploadFor', {
+            name: lesson.title,
+          })}
           onChange={(event) => {
             const file = event.target.files?.[0];
             event.target.value = ''; // choosing the same file again must work
@@ -63,7 +66,7 @@ export function LessonVideo({ lesson }: LessonVideoProps) {
           }}
         />
       </label>
-      {hasVideo && (
+      {isAttached && (
         <Button
           variant="ghost"
           size="sm"

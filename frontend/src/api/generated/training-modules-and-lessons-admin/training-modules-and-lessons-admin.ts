@@ -5,20 +5,12 @@
  * REST API of the WiseSafety website and training area.
  * OpenAPI spec version: v1
  */
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import type {
-  DataTag,
-  DefinedInitialDataOptions,
-  DefinedUseQueryResult,
   MutationFunction,
   QueryClient,
-  QueryFunction,
-  QueryKey,
-  UndefinedInitialDataOptions,
   UseMutationOptions,
   UseMutationResult,
-  UseQueryOptions,
-  UseQueryResult,
 } from '@tanstack/react-query';
 
 import type {
@@ -26,9 +18,8 @@ import type {
   CreateModuleRequest,
   LessonOrderRequest,
   LessonResponse,
-  ListModulesParams,
+  ModuleOrderRequest,
   ModuleResponse,
-  PageResponseModuleResponse,
   UpdateLessonRequest,
   UpdateModuleRequest,
 } from '../model';
@@ -73,21 +64,172 @@ const getHeaders = (
   >;
 };
 
-const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
-  const result = { queryKey } as T & { queryKey: K };
-  for (const key of Object.keys(query)) {
-    // The explicit queryKey always wins, matching the previous
-    // `{ ...query, queryKey }` spread where it was set last.
-    if (key === 'queryKey') continue;
-    Object.defineProperty(result, key, {
-      enumerable: true,
-      configurable: true,
-      get: () => (query as Record<string, unknown>)[key],
-    });
-  }
-  return result;
+export const getReorderModulesUrl = (courseId: string) => {
+  return `/api/v1/admin/courses/${courseId}/module-order`;
 };
 
+/**
+ * @summary Set the order of a course's modules
+ */
+export const reorderModules = async (
+  courseId: string,
+  moduleOrderRequest: ModuleOrderRequest,
+  options?: Parameters<typeof httpClient>[1],
+): Promise<ModuleResponse[]> => {
+  return httpClient<ModuleResponse[]>(getReorderModulesUrl(courseId), {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(moduleOrderRequest),
+  });
+};
+
+export const getReorderModulesMutationKey = () => ['reorderModules'] as const;
+
+export const getReorderModulesMutationOptions = <
+  TError = ErrorType<ModuleResponse[]>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof reorderModules>>,
+    TError,
+    ReorderModulesMutationVariables,
+    TContext
+  >;
+  request?: SecondParameter<typeof httpClient>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof reorderModules>>,
+  TError,
+  ReorderModulesMutationVariables,
+  TContext
+> => {
+  const mutationKey = getReorderModulesMutationKey();
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof reorderModules>>,
+    ReorderModulesMutationVariables
+  > = (props) => {
+    const { courseId, data } = props ?? {};
+
+    return reorderModules(courseId, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type ReorderModulesMutationResult = NonNullable<Awaited<ReturnType<typeof reorderModules>>>;
+export type ReorderModulesMutationBody = ModuleOrderRequest;
+export type ReorderModulesMutationError = ErrorType<ModuleResponse[]>;
+export type ReorderModulesMutationVariables = { courseId: string; data: ModuleOrderRequest };
+
+/** @summary Set the order of a course's modules */
+export const useReorderModules = <TError = ErrorType<ModuleResponse[]>, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof reorderModules>>,
+      TError,
+      ReorderModulesMutationVariables,
+      TContext
+    >;
+    request?: SecondParameter<typeof httpClient>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof reorderModules>>,
+  TError,
+  ReorderModulesMutationVariables,
+  TContext
+> => {
+  return useMutation(getReorderModulesMutationOptions(options), queryClient);
+};
+export const getCreateModuleUrl = (courseId: string) => {
+  return `/api/v1/admin/courses/${courseId}/modules`;
+};
+
+/**
+ * @summary Add a module at the end of a course
+ */
+export const createModule = async (
+  courseId: string,
+  createModuleRequest: CreateModuleRequest,
+  options?: Parameters<typeof httpClient>[1],
+): Promise<ModuleResponse> => {
+  return httpClient<ModuleResponse>(getCreateModuleUrl(courseId), {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createModuleRequest),
+  });
+};
+
+export const getCreateModuleMutationKey = () => ['createModule'] as const;
+
+export const getCreateModuleMutationOptions = <
+  TError = ErrorType<ModuleResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createModule>>,
+    TError,
+    CreateModuleMutationVariables,
+    TContext
+  >;
+  request?: SecondParameter<typeof httpClient>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof createModule>>,
+  TError,
+  CreateModuleMutationVariables,
+  TContext
+> => {
+  const mutationKey = getCreateModuleMutationKey();
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createModule>>,
+    CreateModuleMutationVariables
+  > = (props) => {
+    const { courseId, data } = props ?? {};
+
+    return createModule(courseId, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type CreateModuleMutationResult = NonNullable<Awaited<ReturnType<typeof createModule>>>;
+export type CreateModuleMutationBody = CreateModuleRequest;
+export type CreateModuleMutationError = ErrorType<ModuleResponse>;
+export type CreateModuleMutationVariables = { courseId: string; data: CreateModuleRequest };
+
+/** @summary Add a module at the end of a course */
+export const useCreateModule = <TError = ErrorType<ModuleResponse>, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof createModule>>,
+      TError,
+      CreateModuleMutationVariables,
+      TContext
+    >;
+    request?: SecondParameter<typeof httpClient>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof createModule>>,
+  TError,
+  CreateModuleMutationVariables,
+  TContext
+> => {
+  return useMutation(getCreateModuleMutationOptions(options), queryClient);
+};
 export const getDeleteLessonUrl = (id: string) => {
   return `/api/v1/admin/lessons/${id}`;
 };
@@ -251,236 +393,12 @@ export const useUpdateLesson = <TError = ErrorType<LessonResponse>, TContext = u
 > => {
   return useMutation(getUpdateLessonMutationOptions(options), queryClient);
 };
-export const getListModulesUrl = (params?: ListModulesParams) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    const explodeParameters = ['sort'];
-
-    if (Array.isArray(value) && explodeParameters.includes(key)) {
-      value.forEach((v) => {
-        normalizedParams.append(key, v === null ? 'null' : String(v));
-      });
-      return;
-    }
-
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/admin/modules?${stringifiedParams}`
-    : `/api/v1/admin/modules`;
-};
-
-/**
- * @summary List training modules with their lessons
- */
-export const listModules = async (
-  params?: ListModulesParams,
-  options?: Parameters<typeof httpClient>[1],
-): Promise<PageResponseModuleResponse> => {
-  return httpClient<PageResponseModuleResponse>(getListModulesUrl(params), {
-    ...options,
-    method: 'GET',
-  });
-};
-
-export const getListModulesQueryKey = (params?: ListModulesParams) => {
-  return [`/api/v1/admin/modules`, ...(params ? [params] : [])] as const;
-};
-
-export const getListModulesQueryOptions = <
-  TData = Awaited<ReturnType<typeof listModules>>,
-  TError = ErrorType<PageResponseModuleResponse>,
->(
-  params?: ListModulesParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listModules>>, TError, TData>>;
-    request?: SecondParameter<typeof httpClient>;
-  },
-) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
-
-  const queryKey = queryOptions?.queryKey ?? getListModulesQueryKey(params);
-
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof listModules>>> = ({ signal }) =>
-    listModules(params, { signal, ...requestOptions });
-
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof listModules>>,
-    TError,
-    TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
-};
-
-export type ListModulesQueryResult = NonNullable<Awaited<ReturnType<typeof listModules>>>;
-export type ListModulesQueryError = ErrorType<PageResponseModuleResponse>;
-
-/** @summary List training modules with their lessons */
-export function useListModules<
-  TData = Awaited<ReturnType<typeof listModules>>,
-  TError = ErrorType<PageResponseModuleResponse>,
->(
-  params: undefined | ListModulesParams,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof listModules>>, TError, TData>> &
-      Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof listModules>>,
-          TError,
-          Awaited<ReturnType<typeof listModules>>
-        >,
-        'initialData'
-      >;
-    request?: SecondParameter<typeof httpClient>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-/** @summary List training modules with their lessons */
-export function useListModules<
-  TData = Awaited<ReturnType<typeof listModules>>,
-  TError = ErrorType<PageResponseModuleResponse>,
->(
-  params?: ListModulesParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listModules>>, TError, TData>> &
-      Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof listModules>>,
-          TError,
-          Awaited<ReturnType<typeof listModules>>
-        >,
-        'initialData'
-      >;
-    request?: SecondParameter<typeof httpClient>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-/** @summary List training modules with their lessons */
-export function useListModules<
-  TData = Awaited<ReturnType<typeof listModules>>,
-  TError = ErrorType<PageResponseModuleResponse>,
->(
-  params?: ListModulesParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listModules>>, TError, TData>>;
-    request?: SecondParameter<typeof httpClient>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-/** @summary List training modules with their lessons */
-export function useListModules<
-  TData = Awaited<ReturnType<typeof listModules>>,
-  TError = ErrorType<PageResponseModuleResponse>,
->(
-  params?: ListModulesParams,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listModules>>, TError, TData>>;
-    request?: SecondParameter<typeof httpClient>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getListModulesQueryOptions(params, options);
-
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-export const getCreateModuleUrl = () => {
-  return `/api/v1/admin/modules`;
-};
-
-/**
- * @summary Create a module
- */
-export const createModule = async (
-  createModuleRequest: CreateModuleRequest,
-  options?: Parameters<typeof httpClient>[1],
-): Promise<ModuleResponse> => {
-  return httpClient<ModuleResponse>(getCreateModuleUrl(), {
-    ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(createModuleRequest),
-  });
-};
-
-export const getCreateModuleMutationKey = () => ['createModule'] as const;
-
-export const getCreateModuleMutationOptions = <
-  TError = ErrorType<ModuleResponse>,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof createModule>>,
-    TError,
-    CreateModuleMutationVariables,
-    TContext
-  >;
-  request?: SecondParameter<typeof httpClient>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof createModule>>,
-  TError,
-  CreateModuleMutationVariables,
-  TContext
-> => {
-  const mutationKey = getCreateModuleMutationKey();
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
-
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof createModule>>,
-    CreateModuleMutationVariables
-  > = (props) => {
-    const { data } = props ?? {};
-
-    return createModule(data, requestOptions);
-  };
-
-  return { mutationFn, ...mutationOptions };
-};
-
-export type CreateModuleMutationResult = NonNullable<Awaited<ReturnType<typeof createModule>>>;
-export type CreateModuleMutationBody = CreateModuleRequest;
-export type CreateModuleMutationError = ErrorType<ModuleResponse>;
-export type CreateModuleMutationVariables = { data: CreateModuleRequest };
-
-/** @summary Create a module */
-export const useCreateModule = <TError = ErrorType<ModuleResponse>, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof createModule>>,
-      TError,
-      CreateModuleMutationVariables,
-      TContext
-    >;
-    request?: SecondParameter<typeof httpClient>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof createModule>>,
-  TError,
-  CreateModuleMutationVariables,
-  TContext
-> => {
-  return useMutation(getCreateModuleMutationOptions(options), queryClient);
-};
 export const getDeleteModuleUrl = (id: string) => {
   return `/api/v1/admin/modules/${id}`;
 };
 
 /**
- * @summary Delete a module and its lessons
+ * @summary Delete a module with its lessons and videos
  */
 export const deleteModule = async (
   id: string,
@@ -535,7 +453,7 @@ export type DeleteModuleMutationResult = NonNullable<Awaited<ReturnType<typeof d
 export type DeleteModuleMutationError = ErrorType<void>;
 export type DeleteModuleMutationVariables = { id: string };
 
-/** @summary Delete a module and its lessons */
+/** @summary Delete a module with its lessons and videos */
 export const useDeleteModule = <TError = ErrorType<void>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
@@ -555,130 +473,6 @@ export const useDeleteModule = <TError = ErrorType<void>, TContext = unknown>(
 > => {
   return useMutation(getDeleteModuleMutationOptions(options), queryClient);
 };
-export const getGetModuleUrl = (id: string) => {
-  return `/api/v1/admin/modules/${id}`;
-};
-
-/**
- * @summary Get one module with its lessons
- */
-export const getModule = async (
-  id: string,
-  options?: Parameters<typeof httpClient>[1],
-): Promise<ModuleResponse> => {
-  return httpClient<ModuleResponse>(getGetModuleUrl(id), {
-    ...options,
-    method: 'GET',
-  });
-};
-
-export const getGetModuleQueryKey = (id: string) => {
-  return [`/api/v1/admin/modules/${id}`] as const;
-};
-
-export const getGetModuleQueryOptions = <
-  TData = Awaited<ReturnType<typeof getModule>>,
-  TError = ErrorType<ModuleResponse>,
->(
-  id: string,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getModule>>, TError, TData>>;
-    request?: SecondParameter<typeof httpClient>;
-  },
-) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
-
-  const queryKey = queryOptions?.queryKey ?? getGetModuleQueryKey(id);
-
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof getModule>>> = ({ signal }) =>
-    getModule(id, { signal, ...requestOptions });
-
-  return {
-    queryKey,
-    queryFn,
-    enabled: id !== null && id !== undefined,
-    ...queryOptions,
-  } as UseQueryOptions<Awaited<ReturnType<typeof getModule>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
-};
-
-export type GetModuleQueryResult = NonNullable<Awaited<ReturnType<typeof getModule>>>;
-export type GetModuleQueryError = ErrorType<ModuleResponse>;
-
-/** @summary Get one module with its lessons */
-export function useGetModule<
-  TData = Awaited<ReturnType<typeof getModule>>,
-  TError = ErrorType<ModuleResponse>,
->(
-  id: string,
-  options: {
-    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getModule>>, TError, TData>> &
-      Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getModule>>,
-          TError,
-          Awaited<ReturnType<typeof getModule>>
-        >,
-        'initialData'
-      >;
-    request?: SecondParameter<typeof httpClient>;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-/** @summary Get one module with its lessons */
-export function useGetModule<
-  TData = Awaited<ReturnType<typeof getModule>>,
-  TError = ErrorType<ModuleResponse>,
->(
-  id: string,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getModule>>, TError, TData>> &
-      Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getModule>>,
-          TError,
-          Awaited<ReturnType<typeof getModule>>
-        >,
-        'initialData'
-      >;
-    request?: SecondParameter<typeof httpClient>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-/** @summary Get one module with its lessons */
-export function useGetModule<
-  TData = Awaited<ReturnType<typeof getModule>>,
-  TError = ErrorType<ModuleResponse>,
->(
-  id: string,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getModule>>, TError, TData>>;
-    request?: SecondParameter<typeof httpClient>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-/** @summary Get one module with its lessons */
-export function useGetModule<
-  TData = Awaited<ReturnType<typeof getModule>>,
-  TError = ErrorType<ModuleResponse>,
->(
-  id: string,
-  options?: {
-    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getModule>>, TError, TData>>;
-    request?: SecondParameter<typeof httpClient>;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-  const queryOptions = getGetModuleQueryOptions(id, options);
-
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
-  };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
 export const getUpdateModuleUrl = (id: string) => {
   return `/api/v1/admin/modules/${id}`;
 };

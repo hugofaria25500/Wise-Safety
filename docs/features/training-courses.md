@@ -80,9 +80,9 @@ An upload that is never completed leaves a file in the bucket. Add a lifecycle r
 ### Admin
 - **Courses** (`/admin/cursos`): one card per course (icon, title, status, "3 módulos · 12 aulas", and how many lessons have no video). "Novo curso" asks for the title, description and icon, creates a draft and opens its page.
 - **Course page** (`/admin/cursos/:id`), the whole course on one page:
-  - Header: the way back to the courses, icon, title, status, description, totals (modules, lessons, length). Buttons: "Editar", "Publicar" (or "Passar a rascunho") and "Eliminar".
+  - Header: the way back to the courses, icon, title, status, description, totals (modules, lessons, length). Buttons: "Editar", "Publicar" (or "Passar a rascunho") and "Apagar".
   - A warning line when lessons have no video yet.
-  - The modules in order, each a panel: "Módulo 1", title, description, number of lessons and length; buttons to move it up or down, edit and delete it. Inside, its lessons in order (number, title, video length and size or "Sem vídeo"; upload, replace or remove the video; edit; move; delete), "Adicionar aula" and a drop zone for several MP4 files.
+  - The modules in order, each a panel: "Módulo 1", title, description, number of lessons and length; buttons to move it up or down, edit and delete it. Inside, its lessons in order (number, title, video length and size or "Ainda sem vídeo"; upload, replace or remove the video; edit; move; delete) and "Adicionar aula". Step 2 adds a drop zone for several MP4 files.
   - "Adicionar módulo" after the last module. An empty course invites to add the first one.
 - Deleting asks for confirmation and says what goes with it.
 
@@ -98,11 +98,11 @@ As today, with "Cursos": overview, in progress, completed, one entry per course 
 - Integration (`CourseCatalogIT`): every endpoint 401 and 403; course CRUD and filters; modules added at the end, reordered, invalid order 422, stale 409; deleting a course deletes its modules and lessons; deleting a module closes the gap; validation.
 - Integration (`LessonVideoIT`, real RustFS): upload and attach, replace, remove; deleting a lesson, a module or a course deletes its files; wrong type, size or key refused.
 - Integration (`TraineeTrainingIT`): 401, 403 for admins, published vs draft, lessons without video hidden, per-user progress, idempotent completion, playback, 404s.
-- Frontend: the course list and the course page against the fake API (`CourseListPage.test.tsx`, `CoursePage.test.tsx`, including videos and several files at once); the trainee pages (`TrainingArea.test.tsx`, `progress.test.ts`).
+- Frontend: the course list and the course page against the fake API (`CourseListPage.test.tsx`, `CourseBuilderPage.test.tsx`, including videos, and several files at once in step 2); the trainee pages (`TrainingArea.test.tsx`, `progress.test.ts`).
 - E2E: an admin builds a course with a module and a lesson, publishes it, then deletes it (`training-catalog.spec.ts`); uploads a video (`lesson-video.spec.ts`); a trainee watches a published lesson and keeps their progress (`trainee-playback.spec.ts`).
 
 ## 10. Delivery
-1. Courses own their modules: database, API, trainee wording, the course list and the course page (one video per lesson).
+1. Courses own their modules: database, API, trainee wording, the course list and the course page (one video per lesson). **Done.**
 2. Several videos at once on a module.
 
 ## 11. Out of scope

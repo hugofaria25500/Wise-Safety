@@ -19,7 +19,7 @@ import type { LessonFormValues, ModuleFormValues } from '../schemas';
 
 type Values = ModuleFormValues | LessonFormValues;
 
-type SaveCallbacks = { onSuccess: () => void; onError: (error: unknown) => void };
+export type SaveCallbacks = { onSuccess: () => void; onError: (error: unknown) => void };
 
 type ItemFormDialogProps = {
   open: boolean;

@@ -1,4 +1,4 @@
-import type { Catalog, Category, Lesson, TrainingModule } from './types';
+import type { Catalog, Course, Lesson, TrainingModule } from './types';
 
 export type Progress = { done: number; total: number };
 export type ModuleStatus = 'notStarted' | 'inProgress' | 'completed';
@@ -11,12 +11,12 @@ export function lessonsOfModule(catalog: Catalog, module: TrainingModule): Lesso
   return module.lessonIds.flatMap((id) => catalog.lessons.find((lesson) => lesson.id === id) ?? []);
 }
 
-export function modulesOfCategory(catalog: Catalog, category: Category): TrainingModule[] {
-  return category.moduleIds.flatMap((id) => catalog.modules.find((m) => m.id === id) ?? []);
+export function modulesOfCourse(catalog: Catalog, course: Course): TrainingModule[] {
+  return course.moduleIds.flatMap((id) => catalog.modules.find((m) => m.id === id) ?? []);
 }
 
-export function categoriesOfModule(catalog: Catalog, moduleId: string): Category[] {
-  return catalog.categories.filter((category) => category.moduleIds.includes(moduleId));
+export function courseOfModule(catalog: Catalog, module: TrainingModule): Course | undefined {
+  return catalog.courses.find((course) => course.id === module.courseId);
 }
 
 function progressOf(catalog: Catalog, lessons: Lesson[]): Progress {
@@ -28,11 +28,10 @@ export function moduleProgress(catalog: Catalog, module: TrainingModule): Progre
   return progressOf(catalog, lessonsOfModule(catalog, module));
 }
 
-/** A shared module's lessons count in every category that contains it. */
-export function categoryProgress(catalog: Catalog, category: Category): Progress {
+export function courseProgress(catalog: Catalog, course: Course): Progress {
   return progressOf(
     catalog,
-    modulesOfCategory(catalog, category).flatMap((module) => lessonsOfModule(catalog, module)),
+    modulesOfCourse(catalog, course).flatMap((module) => lessonsOfModule(catalog, module)),
   );
 }
 

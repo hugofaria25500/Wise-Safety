@@ -2,14 +2,20 @@ import type { Catalog } from '@/features/training/types';
 
 type Lesson = Catalog['lessons'][number];
 type TrainingModule = Catalog['modules'][number];
-type Category = Catalog['categories'][number];
+type Course = Catalog['courses'][number];
 
-// A catalogue like the real one: Portuguese content (it is data from the backend, not UI text),
-// one module shared by two categories. The fake API serves it when a test asks for it.
+// A catalogue like the real one: Portuguese content (it is data from the backend, not UI text).
+// The fake API serves it when a test asks for it.
 
 type LessonSeed = [title: string, minutes: number];
 
-function buildModule(id: string, title: string, description: string, seeds: LessonSeed[]) {
+function buildModule(
+  courseId: string,
+  id: string,
+  title: string,
+  description: string,
+  seeds: LessonSeed[],
+) {
   const lessons: Lesson[] = seeds.map(([lessonTitle, durationMinutes], index) => ({
     id: `${id}-${index + 1}`,
     moduleId: id,
@@ -19,6 +25,7 @@ function buildModule(id: string, title: string, description: string, seeds: Less
   }));
   const trainingModule: TrainingModule = {
     id,
+    courseId,
     title,
     description,
     lessonIds: lessons.map((lesson) => lesson.id),
@@ -26,13 +33,32 @@ function buildModule(id: string, title: string, description: string, seeds: Less
   return { trainingModule, lessons };
 }
 
+// In catalogue order: courses by title, then their modules in order.
 const built = [
-  buildModule('fire-basics', 'Fundamentos do fogo', 'Como o fogo nasce, se propaga e se previne.', [
-    ['O triângulo do fogo', 6],
-    ['Classes de fogo', 8],
-    ['Causas mais comuns de incêndio', 7],
-  ]),
   buildModule(
+    'first-aid',
+    'basic-life-support',
+    'Suporte básico de vida',
+    'Avaliar a vítima, chamar ajuda e iniciar manobras de reanimação.',
+    [
+      ['Avaliar a situação', 5],
+      ['Compressões torácicas', 9],
+      ['Uso do desfibrilhador', 8],
+    ],
+  ),
+  buildModule(
+    'fire-safety',
+    'fire-basics',
+    'Fundamentos do fogo',
+    'Como o fogo nasce, se propaga e se previne.',
+    [
+      ['O triângulo do fogo', 6],
+      ['Classes de fogo', 8],
+      ['Causas mais comuns de incêndio', 7],
+    ],
+  ),
+  buildModule(
+    'fire-safety',
     'first-response',
     'Meios de primeira intervenção',
     'Extintores, carretéis e quando é seguro atuar.',
@@ -44,6 +70,7 @@ const built = [
     ],
   ),
   buildModule(
+    'fire-safety',
     'evacuation',
     'Evacuação e emergência',
     'Planos de evacuação, vias de saída e comportamento em emergência.',
@@ -54,6 +81,18 @@ const built = [
     ],
   ),
   buildModule(
+    'buildings',
+    'risk-analysis',
+    'Análise de risco',
+    'Identificar perigos num edifício e priorizar medidas.',
+    [
+      ['Identificar perigos', 8],
+      ['Avaliar probabilidade e gravidade', 10],
+      ['Medidas de controlo', 7],
+    ],
+  ),
+  buildModule(
+    'events',
     'crowd-management',
     'Gestão de multidões',
     'Fluxos de pessoas, densidades e sinais de risco em grandes eventos.',
@@ -65,6 +104,7 @@ const built = [
     ],
   ),
   buildModule(
+    'events',
     'access-control',
     'Controlo de acessos',
     'Credenciação, revistas e gestão de entradas.',
@@ -75,6 +115,7 @@ const built = [
     ],
   ),
   buildModule(
+    'events',
     'emergency-comms',
     'Comunicação em emergência',
     'Falar com clareza e coordenar equipas sob pressão.',
@@ -84,64 +125,50 @@ const built = [
       ['Rádio e códigos', 8],
     ],
   ),
-  buildModule(
-    'basic-life-support',
-    'Suporte básico de vida',
-    'Avaliar a vítima, chamar ajuda e iniciar manobras de reanimação.',
-    [
-      ['Avaliar a situação', 5],
-      ['Compressões torácicas', 9],
-      ['Uso do desfibrilhador', 8],
-    ],
-  ),
-  buildModule(
-    'risk-analysis',
-    'Análise de risco',
-    'Identificar perigos num edifício e priorizar medidas.',
-    [
-      ['Identificar perigos', 8],
-      ['Avaliar probabilidade e gravidade', 10],
-      ['Medidas de controlo', 7],
-    ],
-  ),
 ];
 
 export const TRAINING_MODULES: TrainingModule[] = built.map((entry) => entry.trainingModule);
 export const TRAINING_LESSONS: Lesson[] = built.flatMap((entry) => entry.lessons);
 
-export const TRAINING_CATEGORIES: Category[] = [
-  {
-    id: 'fire-safety',
-    title: 'Segurança contra incêndio',
-    description: 'Prevenir, combater e evacuar em caso de incêndio.',
-    icon: 'FIRE',
-    moduleIds: ['fire-basics', 'first-response', 'evacuation'],
-  },
-  {
-    id: 'events',
-    title: 'Segurança em eventos',
-    description: 'Proteger pessoas em concertos, festivais e grandes encontros.',
-    icon: 'EVENTS',
-    moduleIds: ['crowd-management', 'access-control', 'evacuation', 'emergency-comms'],
-  },
+function modulesOf(courseId: string) {
+  return TRAINING_MODULES.filter((module) => module.courseId === courseId).map(
+    (module) => module.id,
+  );
+}
+
+export const TRAINING_COURSES: Course[] = [
   {
     id: 'first-aid',
     title: 'Primeiros socorros',
     description: 'Saber agir nos primeiros minutos de uma emergência médica.',
     icon: 'FIRST_AID',
-    moduleIds: ['basic-life-support', 'emergency-comms'],
+    moduleIds: modulesOf('first-aid'),
+  },
+  {
+    id: 'fire-safety',
+    title: 'Segurança contra incêndio',
+    description: 'Prevenir, combater e evacuar em caso de incêndio.',
+    icon: 'FIRE',
+    moduleIds: modulesOf('fire-safety'),
   },
   {
     id: 'buildings',
     title: 'Segurança de edifícios',
     description: 'Avaliar riscos e manter edifícios seguros.',
     icon: 'BUILDINGS',
-    moduleIds: ['risk-analysis', 'fire-basics'],
+    moduleIds: modulesOf('buildings'),
+  },
+  {
+    id: 'events',
+    title: 'Segurança em eventos',
+    description: 'Proteger pessoas em concertos, festivais e grandes encontros.',
+    icon: 'EVENTS',
+    moduleIds: modulesOf('events'),
   },
 ];
 
 export const TRAINING_CATALOG: Catalog = {
-  categories: TRAINING_CATEGORIES,
+  courses: TRAINING_COURSES,
   modules: TRAINING_MODULES,
   lessons: TRAINING_LESSONS,
   completedLessonIds: [],

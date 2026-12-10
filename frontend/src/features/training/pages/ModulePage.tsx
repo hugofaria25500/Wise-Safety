@@ -4,11 +4,10 @@ import { Link, useParams } from 'react-router';
 import { NotFoundPage } from '@/components/NotFoundPage';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { PageHeader } from '@/components/PageHeader';
-import { Badge } from '@/components/ui/badge';
 import { moduleTrail } from '../breadcrumbs';
 import { CatalogGate } from '../components/CatalogGate';
 import { ProgressBar } from '../components/ProgressBar';
-import { categoriesOfModule, lessonsOfModule, moduleProgress } from '../progress';
+import { lessonsOfModule, moduleProgress } from '../progress';
 
 /** One module and its video lessons. */
 export function ModulePage() {
@@ -25,14 +24,6 @@ export function ModulePage() {
           <>
             <Breadcrumb label={t('nav.breadcrumb')} items={moduleTrail(catalog, module, t)} />
             <PageHeader title={module.title} description={module.description} />
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm text-muted-foreground">{t('module.partOf')}</span>
-              {categoriesOfModule(catalog, module.id).map((category) => (
-                <Badge key={category.id} variant="outline" asChild>
-                  <Link to={`/formacao/cursos/${category.id}`}>{category.title}</Link>
-                </Badge>
-              ))}
-            </div>
             <div className="max-w-md">
               <ProgressBar progress={moduleProgress(catalog, module)} label={module.title} />
             </div>

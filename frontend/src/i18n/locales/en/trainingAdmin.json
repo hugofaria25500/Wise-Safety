@@ -1,76 +1,72 @@
 {
-  "title": "Courses and modules",
-  "description": "Build what trainees see: the courses, their modules and the lessons in each module.",
-  "categories": {
+  "list": {
     "title": "Courses",
+    "description": "Build the courses trainees take: modules in order, with the video lessons of each module.",
     "new": "New course",
-    "createTitle": "New course",
-    "editTitle": "Edit course",
-    "table": {
-      "title": "Course",
-      "status": "Status",
-      "modules": "Modules"
-    },
     "empty": {
       "title": "No courses yet",
-      "description": "Create a course and choose its modules."
+      "description": "Create the first course, then add its modules and lessons."
     },
-    "delete": {
-      "title": "Delete {{name}}?",
-      "description": "Its modules are kept. Trainees will no longer see this course."
-    }
+    "withoutVideo_one": "{{count}} lesson without video",
+    "withoutVideo_other": "{{count}} lessons without video"
+  },
+  "course": {
+    "back": "Back to courses",
+    "edit": "Edit",
+    "publish": "Publish",
+    "unpublish": "Move to draft",
+    "delete": "Delete",
+    "createTitle": "New course",
+    "createDescription": "The course starts as a draft: trainees only see it after you publish it.",
+    "editTitle": "Edit course",
+    "missingVideos_one": "{{count}} lesson has no video yet. Trainees only see the lessons that have one.",
+    "missingVideos_other": "{{count}} lessons have no video yet. Trainees only see the lessons that have one.",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteDescription": "Its modules, lessons and videos are deleted with it. This can't be undone."
+  },
+  "summary": {
+    "modules_one": "{{count}} module",
+    "modules_other": "{{count}} modules",
+    "lessons_one": "{{count}} lesson",
+    "lessons_other": "{{count}} lessons",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min"
   },
   "modules": {
-    "title": "Modules",
-    "new": "New module",
+    "label": "Module {{number}}",
+    "listLabel": "Modules of the course",
+    "new": "Add module",
     "createTitle": "New module",
     "editTitle": "Edit module",
-    "table": {
-      "title": "Module",
-      "lessons": "Lessons",
-      "categories": "Courses"
-    },
+    "moveUp": "Move module {{name}} up",
+    "moveDown": "Move module {{name}} down",
+    "edit": "Edit module {{name}}",
+    "delete": "Delete module {{name}}",
     "empty": {
-      "title": "No modules yet",
-      "description": "Create a module, then add its lessons."
+      "title": "This course has no modules yet",
+      "description": "Add the first module, then the lessons inside it."
     },
-    "delete": {
-      "title": "Delete {{name}}?",
-      "description": "The module and all its lessons are deleted. A module that a course still includes can't be deleted."
-    }
-  },
-  "modulePage": {
-    "back": "Back to courses",
-    "edit": "Edit module"
+    "deleteTitle": "Delete {{name}}?",
+    "deleteDescription": "Its lessons and their videos are deleted with it. This can't be undone."
   },
   "lessons": {
-    "title": "Lessons",
-    "new": "New lesson",
+    "new": "Add lesson",
+    "newIn": "Add lesson to {{name}}",
     "createTitle": "New lesson",
     "editTitle": "Edit lesson",
-    "moveUp": "Move {{name}} up",
-    "moveDown": "Move {{name}} down",
-    "empty": {
-      "title": "No lessons yet",
-      "description": "Add the first lesson of this module."
-    },
-    "delete": {
-      "title": "Delete {{name}}?",
-      "description": "This lesson is deleted for good."
-    }
+    "moveUp": "Move lesson {{name}} up",
+    "moveDown": "Move lesson {{name}} down",
+    "edit": "Edit lesson {{name}}",
+    "delete": "Delete lesson {{name}}",
+    "empty": "No lessons in this module yet.",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteDescription": "The lesson and its video are deleted for good."
   },
   "form": {
     "description": "Fill in the details below.",
     "title": "Title",
     "descriptionLabel": "Description",
-    "icon": "Icon",
-    "status": "Status",
-    "modules": "Modules (in the order trainees see them)",
-    "noModules": "No modules yet.",
-    "addModule": "Add a module",
-    "moveUp": "Move {{title}} up",
-    "moveDown": "Move {{title}} down",
-    "removeModule": "Remove {{title}}"
+    "icon": "Icon"
   },
   "icon": {
     "FIRE": "Fire",
@@ -82,18 +78,15 @@
     "DRAFT": "Draft",
     "PUBLISHED": "Published"
   },
-  "table": {
-    "actions": "Actions",
-    "edit": "Edit {{name}}",
-    "delete": "Delete {{name}}"
-  },
   "delete": {
     "confirm": "Delete"
   },
   "toast": {
     "created": "Created.",
     "updated": "Saved.",
-    "deleted": "Deleted."
+    "deleted": "Deleted.",
+    "published": "Course published.",
+    "unpublished": "The course is a draft again."
   },
   "video": {
     "none": "No video yet",
