@@ -12,6 +12,23 @@ what was decided and what is still open. **Add an entry at the end of every sess
 
 ---
 
+## 2026-12-10 — App shell and roles apart
+**Done**
+- After feedback on the first redesign PR (#40): one app shell for both signed-in areas, a sidebar from the top to the bottom of the screen (logo, navigation, the signed-in person with sign-out) instead of the card sidebar.
+- Roles apart: admins work only in `/admin`, trainees only in `/formacao`. Login and the guards send each role home; the backend answers 403 to admins on `/api/v1/training/**`.
+- Light only, with no theme or language switch in the app ([ADR 0020](adr/0020-light-theme-and-no-switches-in-the-app.md)). The soft blue-grey tones are now the base palette.
+- "Categorias" are "Cursos" in the texts and URLs (`/formacao/cursos/:id`, `/admin/cursos`).
+- Verified: frontend 202 tests, backend `verify`, e2e 16.
+
+**Decisions**
+- To see the trainee area, staff sign in with a trainee account.
+- The app follows the language chosen on the public site, or else the browser's.
+
+**Open**
+- Course structure asked by the user, plan proposed and waiting for approval: course → modules → lessons (no shared modules, would supersede ADR 0016), a quiz per module, a final exam per course, trainee grades, and admin sections for accesses, results and statistics.
+- Local branch `feat/admin-redesign` (not pushed) holds an outdated draft spec and an ADR numbered 0020 that must be renumbered.
+- Removing the email invitations in favour of temporary passwords is not confirmed yet.
+
 ## 2026-12-10 — Public site always light
 **Done**
 - Training screens redesign, phase 1 started (spec [training-redesign.md](features/training-redesign.md), approved): first PR is the visual base — the public site's soft tones in the light theme, a logo-colour line under the header, a card-style sidebar with each category's progress, and breadcrumbs on the category, module and lesson pages. Next PRs: overview, category and module, lesson. Phase 2 (admin) comes after.
