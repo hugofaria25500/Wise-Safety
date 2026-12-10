@@ -19,10 +19,12 @@ what was decided and what is still open. **Add an entry at the end of every sess
 - Light only, with no theme or language switch in the app ([ADR 0020](adr/0020-light-theme-and-no-switches-in-the-app.md)). The soft blue-grey tones are now the base palette.
 - "Categorias" are "Cursos" in the texts and URLs (`/formacao/cursos/:id`, `/admin/cursos`).
 - Verified: frontend 202 tests, backend `verify`, e2e 16.
+- Later, at the owner's request, the theme (light, dark, system) and language (PT / EN) switches came back as small buttons under the signed-in person in the sidebar and in a corner of the login pages, with a deep blue-grey dark palette ([ADR 0021](adr/0021-theme-and-language-switches-in-the-app.md), superseding 0020).
 
 **Decisions**
 - To see the trainee area, staff sign in with a trainee account.
-- The app follows the language chosen on the public site, or else the browser's.
+- The public site stays light, whatever the theme chosen, until the owner decides about it.
+- The app's language switch and the public site's PT / EN links change the same preference.
 
 **Open**
 - Course structure asked by the user, plan proposed and waiting for approval: course → modules → lessons (no shared modules, would supersede ADR 0016), a quiz per module, a final exam per course, trainee grades, and admin sections for accesses, results and statistics.

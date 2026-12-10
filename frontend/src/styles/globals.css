@@ -5,8 +5,8 @@
  *
  * Palette: soft blue-grey neutrals + the two colours of the WiseSafety logo (steel blue and lime
  * green), sampled from the logo and darkened where text needs contrast. Values are OKLCH; every
- * pair (x / x-foreground) meets WCAG AA contrast (≥ 4.5:1). Light only: there is no dark theme
- * (ADR 0020).
+ * pair (x / x-foreground) meets WCAG AA contrast (≥ 4.5:1) in the light and the dark theme. The
+ * public site is always light (ADR 0021).
  */
 @import 'tailwindcss';
 @import 'tw-animate-css';
@@ -15,11 +15,7 @@
 @import '@fontsource-variable/jetbrains-mono';
 @import '@fontsource-variable/source-serif-4';
 
-/*
- * There is no dark theme (ADR 0020) and nothing sets a `dark` class. Keeping the class strategy
- * means the `dark:` classes that shadcn/ui components ship with never apply, even when the
- * operating system prefers dark.
- */
+/* The dark theme is driven by the `dark` class on <html> (set by useApplyTheme from the theme store). */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -121,6 +117,48 @@
   --border: oklch(0.89 0.008 255);
   --input: oklch(0.89 0.008 255);
   --ring: oklch(0.545 0.079 258.3); /* logo blue */
+}
+
+/*
+ * Dark theme of the login pages and the signed-in app: deep blue-grey surfaces in the hue of the
+ * logo blue, to match the light tones. Contrast checked: text ≥ 6:1 on the page, cards and muted panels.
+ */
+.dark {
+  --background: oklch(0.16 0.012 258); /* deep blue-grey */
+  --foreground: oklch(0.97 0.004 255);
+  --card: oklch(0.2 0.014 258);
+  --card-foreground: oklch(0.97 0.004 255);
+  --popover: oklch(0.2 0.014 258);
+  --popover-foreground: oklch(0.97 0.004 255);
+
+  --primary: oklch(0.76 0.08 258); /* light steel blue */
+  --primary-foreground: oklch(0.16 0.012 258);
+  --secondary: oklch(0.27 0.016 258);
+  --secondary-foreground: oklch(0.97 0.004 255);
+  --muted: oklch(0.27 0.016 258);
+  --muted-foreground: oklch(0.72 0.02 258);
+  --accent: oklch(0.27 0.016 258);
+  --accent-foreground: oklch(0.97 0.004 255);
+  --highlight: oklch(0.8 0.13 128); /* logo lime */
+
+  --destructive: oklch(0.704 0.191 22.216); /* red-400 */
+  --destructive-foreground: oklch(0.141 0.005 285.823);
+  --success: oklch(0.792 0.209 151.711); /* green-400 */
+  --success-foreground: oklch(0.141 0.005 285.823);
+  --warning: oklch(0.828 0.189 84.429); /* amber-400 */
+  --warning-foreground: oklch(0.141 0.005 285.823);
+  --info: oklch(0.746 0.16 232.661); /* sky-400 */
+  --info-foreground: oklch(0.141 0.005 285.823);
+
+  --inverse: oklch(0.3 0.05 258); /* deep steel blue: stands out from the dark page */
+  --inverse-foreground: oklch(0.985 0 0);
+  --inverse-muted-foreground: oklch(0.84 0.02 258);
+  --inverse-primary: oklch(0.8 0.13 128);
+  --inverse-ring: oklch(0.8 0.13 128);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.76 0.08 258);
 }
 
 /* SVG gradient stops of the logo ring (Tailwind has no stop-color utilities). */

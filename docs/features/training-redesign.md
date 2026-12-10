@@ -31,7 +31,7 @@ None.
 No new endpoint. `/api/v1/training/**` becomes trainees only (see §3).
 
 ## 7. UI (phase 1: trainee)
-**Look** (decided with the product owner): the public site's look — soft blue-grey tones instead of pure white, gradients from the logo colours, rounded panels. **Light only**, with no theme or language switch in the app ([ADR 0020](../adr/0020-light-theme-and-no-switches-in-the-app.md)). Tokens only (no hardcoded values).
+**Look** (decided with the product owner): the public site's look — soft blue-grey tones instead of pure white, gradients from the logo colours, rounded panels. Light and dark themes and the language (PT / EN), chosen with small buttons at the foot of the sidebar and in a corner of the login pages; the public site stays light ([ADR 0021](../adr/0021-theme-and-language-switches-in-the-app.md)). Tokens only (no hardcoded values).
 
 **Wording** (decided): what the code calls a *category* is a **curso** (course) on screen, for trainees and admins.
 

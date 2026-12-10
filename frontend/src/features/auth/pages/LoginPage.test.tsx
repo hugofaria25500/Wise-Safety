@@ -20,6 +20,13 @@ describe('LoginPage', () => {
     expect(screen.queryByRole('link', { name: 'Create account' })).not.toBeInTheDocument();
   });
 
+  it('offers the language and the theme', async () => {
+    await goToLogin();
+
+    expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Theme' })).toBeInTheDocument();
+  });
+
   it('shows field errors when submitted empty', async () => {
     const { user } = await goToLogin();
 
