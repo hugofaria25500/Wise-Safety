@@ -1,6 +1,6 @@
 # ADR 0016 — Training structure: categories, modules, lessons
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR 0022](0022-courses-own-their-modules.md)
 - **Date:** 2026-12-06
 
 ## Context

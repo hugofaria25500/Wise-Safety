@@ -33,7 +33,7 @@ No new endpoint. `/api/v1/training/**` becomes trainees only (see §3).
 ## 7. UI (phase 1: trainee)
 **Look** (decided with the product owner): the public site's look — soft blue-grey tones instead of pure white, gradients from the logo colours, rounded panels. **Light only**, with no theme or language switch in the app ([ADR 0020](../adr/0020-light-theme-and-no-switches-in-the-app.md)). Tokens only (no hardcoded values).
 
-**Wording** (decided): what the code calls a *category* is a **curso** (course) on screen, for trainees and admins.
+**Wording** (decided): a **curso** (course) on screen, for trainees and admins; the code and the API say course too ([ADR 0022](../adr/0022-courses-own-their-modules.md)).
 
 **App shell** (decided): a sidebar from the top to the bottom of the screen — not a card — with the logo, the area's navigation and, at the bottom, the signed-in person with "Terminar sessão". Trainees see Overview, In progress, Completed, then their courses with a small progress count. Admins see Overview, Courses, Users and Organizations. On a phone the sidebar opens as a menu under a top bar. Pages also show a breadcrumb (Visão geral › Course › Module).
 
