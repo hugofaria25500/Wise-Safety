@@ -5,12 +5,13 @@
     "home": "Overview",
     "inProgress": "In progress",
     "completed": "Completed",
-    "admin": "Administration",
-    "categories": "Categories"
+    "courses": "Courses",
+    "breadcrumb": "You are here",
+    "progress": "{{done}} of {{total}} lessons completed"
   },
   "home": {
-    "title": "Courses",
-    "description": "Your WiseSafety training, by category.",
+    "title": "Overview",
+    "description": "Your WiseSafety training, course by course.",
     "overall": "Overall progress",
     "continue": {
       "label": "Pick up where you left off",
@@ -18,12 +19,12 @@
     },
     "allDone": {
       "title": "You have finished everything",
-      "description": "Well done! New training will appear here."
+      "description": "Well done! New courses will appear here."
     },
-    "categories": "Categories",
+    "courses": "Courses",
     "nothingYet": {
-      "title": "No training available yet",
-      "description": "New training will appear here when it is published."
+      "title": "No courses available yet",
+      "description": "New courses will appear here when they are published."
     }
   },
   "category": {

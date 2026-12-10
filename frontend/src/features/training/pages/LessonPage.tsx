@@ -2,8 +2,10 @@ import { ArrowRightIcon, CheckIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import { NotFoundPage } from '@/components/NotFoundPage';
+import { Breadcrumb } from '@/components/Breadcrumb';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
+import { moduleTrail } from '../breadcrumbs';
 import { CatalogGate } from '../components/CatalogGate';
 import { LessonPlayer } from '../components/LessonPlayer';
 import { useCompleteLesson } from '../hooks/useCatalog';
@@ -28,6 +30,10 @@ export function LessonPage() {
 
         return (
           <>
+            <Breadcrumb
+              label={t('nav.breadcrumb')}
+              items={[...moduleTrail(catalog, module, t, true), { label: lesson.title }]}
+            />
             <PageHeader
               title={lesson.title}
               description={t('lesson.inModule', { module: module.title })}

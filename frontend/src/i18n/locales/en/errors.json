@@ -78,9 +78,9 @@
     }
   },
   "category": {
-    "notFound": "This category no longer exists.",
+    "notFound": "This course no longer exists.",
     "unknownModule": "One of the chosen modules no longer exists.",
-    "duplicateModules": "A module can only appear once in a category.",
+    "duplicateModules": "A module can only appear once in a course.",
     "title": {
       "required": "Enter a title.",
       "tooLong": "The title is too long (160 characters at most)."
@@ -98,7 +98,7 @@
   },
   "module": {
     "notFound": "This module no longer exists.",
-    "inUse": "A category still includes this module. Remove it from the category first.",
+    "inUse": "A course still includes this module. Remove it from the course first.",
     "invalidLessonOrder": "The lessons changed meanwhile. Reload and try again.",
     "title": {
       "required": "Enter a title.",

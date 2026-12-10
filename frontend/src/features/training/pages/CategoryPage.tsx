@@ -1,5 +1,7 @@
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 import { NotFoundPage } from '@/components/NotFoundPage';
+import { Breadcrumb } from '@/components/Breadcrumb';
 import { PageHeader } from '@/components/PageHeader';
 import { CatalogGate } from '../components/CatalogGate';
 import { ModuleCard } from '../components/ModuleCard';
@@ -8,6 +10,7 @@ import { categoryProgress, moduleProgress, moduleStatus, modulesOfCategory } fro
 
 /** One category and its modules. */
 export function CategoryPage() {
+  const { t } = useTranslation('training');
   const { categoryId } = useParams();
 
   return (
@@ -17,6 +20,10 @@ export function CategoryPage() {
         if (!category) return <NotFoundPage />;
         return (
           <>
+            <Breadcrumb
+              label={t('nav.breadcrumb')}
+              items={[{ label: t('nav.home'), to: '/formacao' }, { label: category.title }]}
+            />
             <PageHeader title={category.title} description={category.description} />
             <div className="max-w-md">
               <ProgressBar progress={categoryProgress(catalog, category)} label={category.title} />

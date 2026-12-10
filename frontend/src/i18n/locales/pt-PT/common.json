@@ -13,14 +13,7 @@
     "back": "Voltar"
   },
   "userMenu": {
-    "label": "Menu da conta",
     "logout": "Terminar sessão"
-  },
-  "theme": {
-    "label": "Tema",
-    "light": "Claro",
-    "dark": "Escuro",
-    "system": "Sistema"
   },
   "language": {
     "label": "Idioma",

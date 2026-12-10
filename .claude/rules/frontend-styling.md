@@ -28,10 +28,10 @@ Use the **semantic** name, never the raw palette (`bg-primary`, not `bg-indigo-6
 | `destructive` / `destructive-foreground`                                                           | Delete, errors                                                                                                                      |
 | `success`, `warning`, `info` (+ `-foreground`)                                                     | Status messages and badges                                                                                                          |
 | `border`, `input`, `ring`                                                                          | Borders, input borders, focus ring                                                                                                  |
-| `inverse` / `inverse-foreground` / `inverse-muted-foreground` / `inverse-primary` / `inverse-ring` | Dark areas of the public site (hero, training panel, footer), dark in both themes                                                   |
+| `inverse` / `inverse-foreground` / `inverse-muted-foreground` / `inverse-primary` / `inverse-ring` | Dark areas of the public site (hero, training panel, footer)                                                                        |
 | `logo-green` / `logo-blue` / `logo-lime` / `logo-ink` / `logo-paper`                               | Exact logo colours: only for `BrandMark` and decorative brand details (the footer's gradient line, the login glows), never for text |
 
-Base palette: **zinc** neutrals + the two logo colours (blue `primary`, green `highlight`). Every token has a light and a dark value (`.dark` class on `<html>`).
+Base palette: soft **blue-grey** neutrals (a calm page, near-white cards) + the two logo colours (blue `primary`, green `highlight`). One light value per token: there is no dark theme (see Theme).
 Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructive">`.
 
 ## Typography
@@ -85,11 +85,17 @@ Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructiv
   - Looping illustrations run on their own, whether or not the visitor scrolls: `loop-draw` (+ `draw-path`, SVG paths with `pathLength="1"`), `loop-pop`, `loop-ripple`, `loop-delay-1..3` (10 s cycle: draw in, rest, wipe out). They stop with reduced motion and have no pause button (ADR 0019).
   - Hero: `animate-rise-slow|mid|fast` + `rise-delay-1..4` (`HeroFloatingIcons`: twelve outline safety icons rise from the bottom to the top of the hero, swaying; hidden with reduced motion). `DecorativeRings` turn with `animate-orbit` / `animate-orbit-reverse`.
 
-## Dark mode
+## Theme and language
 
-- Class strategy (`.dark` on `<html>`), stored in the Zustand theme store, default follows the system.
-- **The public site (`/pt`, `/en`) is always light**, whatever the visitor's theme or operating system prefers (`useForceLightTheme` in its layout); its dark bands (hero, Formação, footer) use the `inverse` tokens. Its light tones are a soft blue-grey, not pure white: the `.site-tones` class in `globals.css` (set on the site layout) overrides `background`, `card`, `muted`, `border`... for the public site only. The training and admin areas follow the theme choice.
-- Never use `dark:` with raw colors — semantic tokens already switch. `dark:` only for rare exceptions.
+- **Light only** ([ADR 0020](../../docs/adr/0020-light-theme-and-no-switches-in-the-app.md)): the public site, the login pages and the signed-in app share one light palette. There is no theme switch. The public site's dark bands (hero, Formação, footer) use the `inverse` tokens.
+- Don't write `dark:` classes. The `dark` variant stays on the class strategy only so that the ones shadcn/ui ships never apply.
+- The signed-in app has **no language switch**: it follows the language chosen on the public site (its PT/EN links), or else the browser's.
+
+## App shell (signed-in pages)
+
+- `AppShell` (`app/layouts/`): a sidebar from the top to the bottom of the screen (`bg-card`, `border-r`, a thin logo-colour line on top) with the logo, the area's navigation and the signed-in person with the sign-out button; the page sits beside it in the page container. On small screens the sidebar folds into a menu under a top bar.
+- Each role has its own area and its own sidebar: trainees `/formacao` (`TrainingSidebar`), staff `/admin` (`AdminLayout`). Neither links to the other.
+- Sidebar entries use `sidebarLinkClass` (the brand's blue wash on the current page). Plain list, never boxed in a card.
 
 ## Accessibility (WCAG 2.2 AA — mandatory)
 

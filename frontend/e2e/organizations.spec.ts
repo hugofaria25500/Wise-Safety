@@ -10,7 +10,7 @@ test('an admin creates, renames and deletes an organization', async ({ page }) =
   await page.getByLabel('Email').fill(ADMIN.email);
   await page.getByLabel('Password').fill(ADMIN.password);
   await page.getByRole('button', { name: 'Log in' }).click();
-  await page.getByRole('link', { name: 'Administration' }).click();
+  await expect(page.getByRole('heading', { name: 'Administration', level: 1 })).toBeVisible();
   await page
     .getByRole('navigation', { name: 'Administration sections' })
     .getByRole('link', { name: 'Organizations' })

@@ -39,7 +39,7 @@ export function ModuleTable({ modules, onEdit, onDelete }: ModuleTableProps) {
             <TableRow key={module.id}>
               <TableCell className="font-medium whitespace-normal">
                 <Link
-                  to={`/admin/formacoes/modulos/${module.id}`}
+                  to={`/admin/cursos/modulos/${module.id}`}
                   className="rounded-sm underline-offset-4 hover:underline"
                 >
                   {module.title}

@@ -13,14 +13,7 @@
     "back": "Back"
   },
   "userMenu": {
-    "label": "Account menu",
     "logout": "Log out"
-  },
-  "theme": {
-    "label": "Theme",
-    "light": "Light",
-    "dark": "Dark",
-    "system": "System"
   },
   "language": {
     "label": "Language",

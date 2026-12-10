@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { renderApp, signIn, signInAsAdmin } from '@/test/render';
 
 describe('RequireRole', () => {
@@ -9,10 +9,11 @@ describe('RequireRole', () => {
     await vi.waitFor(() => {
       expect(router.state.location.pathname).toBe('/formacao');
     });
+    expect(await screen.findByRole('heading', { name: 'Overview', level: 1 })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Administration' })).not.toBeInTheDocument();
   });
 
-  it('lets admins into the admin area', async () => {
+  it('lets admins into the admin area, with no link to the training area', async () => {
     signInAsAdmin();
     const { router } = renderApp('/admin');
 
@@ -20,13 +21,23 @@ describe('RequireRole', () => {
       await screen.findByRole('heading', { name: 'Administration', level: 1 }),
     ).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/admin');
-    expect(screen.getByRole('link', { name: 'Trainee area' })).toBeInTheDocument();
+    const sidebar = screen.getByRole('navigation', { name: 'Administration sections' });
+    expect(
+      within(sidebar)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual(['Overview', 'Courses', 'Users', 'Organizations']);
   });
 
-  it('gives admins a link to the admin area in the training sidebar', async () => {
+  it('sends admins away from the training area to the admin area', async () => {
     signInAsAdmin();
-    renderApp('/formacao');
+    const { router } = renderApp('/formacao/em-curso');
 
-    expect(await screen.findByRole('link', { name: 'Administration' })).toBeInTheDocument();
+    await vi.waitFor(() => {
+      expect(router.state.location.pathname).toBe('/admin');
+    });
+    expect(
+      await screen.findByRole('heading', { name: 'Administration', level: 1 }),
+    ).toBeInTheDocument();
   });
 });

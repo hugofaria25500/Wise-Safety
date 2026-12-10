@@ -153,7 +153,7 @@ describe('admin users', () => {
     signIn();
     const { router } = renderApp('/admin/utilizadores');
 
-    await screen.findByRole('heading', { name: 'Courses', level: 1 });
+    await screen.findByRole('heading', { name: 'Overview', level: 1 });
     expect(router.state.location.pathname).toBe('/formacao');
   });
 });

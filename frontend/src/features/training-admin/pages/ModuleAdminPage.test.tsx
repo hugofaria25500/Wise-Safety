@@ -8,7 +8,7 @@ import { renderApp, signInAsAdmin } from '@/test/render';
 
 async function openModule(moduleId: string, title: string) {
   signInAsAdmin();
-  const view = renderApp(`/admin/formacoes/modulos/${moduleId}`);
+  const view = renderApp(`/admin/cursos/modulos/${moduleId}`);
   await screen.findByRole('heading', { name: title, level: 1 });
   return view;
 }
@@ -103,7 +103,7 @@ describe('ModuleAdminPage', () => {
 
   it('says so when the module does not exist', async () => {
     signInAsAdmin();
-    renderApp('/admin/formacoes/modulos/unknown');
+    renderApp('/admin/cursos/modulos/unknown');
 
     expect(await screen.findByText('This module no longer exists.')).toBeInTheDocument();
   });

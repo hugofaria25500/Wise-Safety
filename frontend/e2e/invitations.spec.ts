@@ -14,7 +14,7 @@ test('an admin creates access for someone, who can log in at once while emails a
   await page.getByLabel('Email').fill(ADMIN.email);
   await page.getByLabel('Password').fill(ADMIN.password);
   await page.getByRole('button', { name: 'Log in' }).click();
-  await page.getByRole('link', { name: 'Administration' }).click();
+  await expect(page.getByRole('heading', { name: 'Administration', level: 1 })).toBeVisible();
   await page
     .getByRole('navigation', { name: 'Administration sections' })
     .getByRole('link', { name: 'Users' })
@@ -29,10 +29,9 @@ test('an admin creates access for someone, who can log in at once while emails a
     page.getByRole('row', { name: new RegExp(email) }).getByText('Active'),
   ).toBeVisible();
 
-  await page.getByRole('button', { name: 'Account menu' }).click();
-  await page.getByRole('menuitem', { name: 'Log out' }).click();
+  await page.getByRole('button', { name: 'Log out' }).click();
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(DEV_DEFAULT_PASSWORD);
   await page.getByRole('button', { name: 'Log in' }).click();
-  await expect(page.getByRole('heading', { name: 'Courses', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Overview', level: 1 })).toBeVisible();
 });

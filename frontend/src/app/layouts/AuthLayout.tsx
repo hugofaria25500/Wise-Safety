@@ -1,8 +1,6 @@
 import { ArrowLeftIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, Outlet } from 'react-router';
-import { LanguageSwitcher } from '@/components/LanguageSwitcher';
-import { ThemeToggle } from '@/components/ThemeToggle';
 import { Wordmark } from '@/components/Wordmark';
 import { toSiteLanguage } from '@/features/site';
 
@@ -17,11 +15,6 @@ export function AuthLayout() {
       <div className="absolute inset-0 -z-10 flex items-center justify-center" aria-hidden>
         <div className="size-96 -translate-x-1/3 -translate-y-1/4 rounded-full bg-logo-green/15 blur-3xl" />
         <div className="size-96 translate-x-1/3 translate-y-1/4 rounded-full bg-logo-blue/20 blur-3xl" />
-      </div>
-
-      <div className="absolute top-4 right-4 flex gap-1">
-        <LanguageSwitcher />
-        <ThemeToggle />
       </div>
 
       <div className="flex w-full max-w-sm flex-col items-center gap-8">

@@ -1,21 +1,15 @@
-import {
-  BuildingIcon,
-  GraduationCapIcon,
-  LayoutDashboardIcon,
-  LibraryIcon,
-  UsersIcon,
-} from 'lucide-react';
+import { BuildingIcon, LayoutDashboardIcon, LibraryIcon, UsersIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
-import { SidebarLayout } from '@/components/SidebarLayout';
 import { sidebarLinkClass } from '@/components/sidebar-link-class';
+import { AppShell } from './AppShell';
 
-/** Admin area: the section navigation on the side, the page on the right. */
+/** Admin area: the section navigation in the sidebar, the page beside it. */
 export function AdminLayout() {
   const { t } = useTranslation('admin');
 
   return (
-    <SidebarLayout
+    <AppShell
       menuLabel={t('nav.menu')}
       navigation={(closeMenu) => (
         <nav aria-label={t('nav.label')}>
@@ -27,27 +21,21 @@ export function AdminLayout() {
               </NavLink>
             </li>
             <li>
+              <NavLink to="/admin/cursos" className={sidebarLinkClass} onClick={closeMenu}>
+                <LibraryIcon className="size-4" aria-hidden />
+                {t('nav.courses')}
+              </NavLink>
+            </li>
+            <li>
               <NavLink to="/admin/utilizadores" className={sidebarLinkClass} onClick={closeMenu}>
                 <UsersIcon className="size-4" aria-hidden />
                 {t('nav.users')}
               </NavLink>
             </li>
             <li>
-              <NavLink to="/admin/formacoes" className={sidebarLinkClass} onClick={closeMenu}>
-                <LibraryIcon className="size-4" aria-hidden />
-                {t('nav.training')}
-              </NavLink>
-            </li>
-            <li>
               <NavLink to="/admin/organizacoes" className={sidebarLinkClass} onClick={closeMenu}>
                 <BuildingIcon className="size-4" aria-hidden />
                 {t('nav.organizations')}
-              </NavLink>
-            </li>
-            <li className="mt-4 border-t pt-4">
-              <NavLink to="/formacao" className={sidebarLinkClass} onClick={closeMenu}>
-                <GraduationCapIcon className="size-4" aria-hidden />
-                {t('nav.trainee')}
               </NavLink>
             </li>
           </ul>

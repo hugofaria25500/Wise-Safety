@@ -79,6 +79,9 @@ public class SecurityConfig {
                 // Everything under /admin is for WiseSafety staff only.
                 .requestMatchers("/api/v1/admin/**")
                 .hasRole(Role.ADMIN.name())
+                // The training area is for trainees only: staff work in the admin area.
+                .requestMatchers("/api/v1/training/**")
+                .hasRole(Role.USER.name())
                 .anyRequest()
                 .authenticated())
         .oauth2ResourceServer(oauth ->
