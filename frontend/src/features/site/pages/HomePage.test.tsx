@@ -1,10 +1,15 @@
 import { screen, within } from '@testing-library/react';
 import i18n from '@/i18n';
 import { server } from '@/test/msw/server';
+import { useMotionStore } from '@/stores/motion-store';
 import { renderApp } from '@/test/render';
 import { meta } from './HomePage';
 
 describe('HomePage', () => {
+  afterEach(() => {
+    useMotionStore.setState({ isPaused: false });
+  });
+
   it('is in Portuguese under /pt', async () => {
     renderApp('/pt');
 
@@ -62,23 +67,6 @@ describe('HomePage', () => {
       'href',
       'https://www.linkedin.com/company/wisesafety/',
     );
-  });
-
-  it('shows the described, responsive hero photo, loaded eagerly', async () => {
-    renderApp('/en');
-    await screen.findByRole('heading', { level: 1 });
-
-    const hero = screen.getByRole('img', { name: /Audience at a concert/ });
-    expect(hero).toHaveAttribute('loading', 'eager');
-    expect(hero).toHaveAttribute(
-      'srcset',
-      expect.stringContaining('/brand/photos/hero-1600.webp 1600w'),
-    );
-    expect(hero.closest('picture')?.querySelector('source')).toHaveAttribute(
-      'srcset',
-      expect.stringContaining('/brand/photos/hero-narrow-640.webp 640w'),
-    );
-    expect(screen.getAllByRole('img')).toHaveLength(1);
   });
 
   it('presents the company, its key numbers and its commitment', async () => {

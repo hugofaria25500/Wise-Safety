@@ -1,34 +1,23 @@
 import { ArrowRightIcon, ChevronDownIcon, PauseIcon, PlayIcon } from 'lucide-react';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { useSiteLanguage } from '@/features/site/hooks/useSiteLanguage';
+import { useMotionStore } from '@/stores/motion-store';
 import { SiteEyebrow } from '../SiteEyebrow';
-import { SitePhoto } from '../SitePhoto';
-import { HeroGlaze } from './HeroGlaze';
+import { HeroBackdrop } from './HeroBackdrop';
 import { HeroMontage } from './HeroMontage';
 
-/** Full-screen opening photo with the page's h1 and the two main actions. */
+/** Full-screen opening with the page's h1, the two main actions and a montage of safety scenes. */
 export function HomeHero() {
   const { t } = useTranslation('site');
   const language = useSiteLanguage();
-  const [isPaused, setIsPaused] = useState(false);
+  const isPaused = useMotionStore((state) => state.isPaused);
+  const toggleMotion = useMotionStore((state) => state.toggle);
 
   return (
     <section className="relative isolate flex min-h-svh items-end overflow-hidden bg-inverse text-inverse-foreground">
-      <SitePhoto
-        photo="hero"
-        sizes="100vw"
-        isPriority
-        className="absolute inset-0 -z-10 size-full animate-ken-burns"
-      />
-      {/* Darkens the photo most where the text sits, so it stays readable. */}
-      <div
-        className="absolute inset-0 -z-10 bg-linear-to-t from-inverse via-inverse/75 to-inverse/60"
-        aria-hidden
-      />
-      <HeroGlaze isPaused={isPaused} />
+      <HeroBackdrop />
       <div className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 md:px-6 md:pb-28 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12 lg:px-8">
         <div className="lg:col-span-6">
           <SiteEyebrow tone="inverse">{t('home.hero.eyebrow')}</SiteEyebrow>
@@ -53,16 +42,14 @@ export function HomeHero() {
             </Button>
           </div>
         </div>
-        <HeroMontage isPaused={isPaused} className="lg:col-span-6" />
+        <HeroMontage className="lg:col-span-6" />
       </div>
       <Button
         variant="inverse-outline"
         size="icon"
         className="absolute right-6 bottom-6 rounded-full motion-reduce:hidden md:right-22 lg:right-24"
         aria-label={isPaused ? t('home.scene.play') : t('home.scene.pause')}
-        onClick={() => {
-          setIsPaused((paused) => !paused);
-        }}
+        onClick={toggleMotion}
       >
         {isPaused ? <PlayIcon aria-hidden /> : <PauseIcon aria-hidden />}
       </Button>

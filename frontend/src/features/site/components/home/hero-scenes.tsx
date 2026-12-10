@@ -13,9 +13,11 @@ const SVG_CLASS = 'size-full fill-none stroke-inverse-foreground stroke-2';
 /** People walking through a room to the exit. */
 export function EvacuationScene({ className }: SceneProps) {
   const rows = [
-    { y: 36, flow: 'animate-flow-up' },
+    { y: 30, flow: 'animate-flow-up' },
+    { y: 48, flow: 'animate-flow-up' },
     { y: 65, flow: 'animate-flow-mid' },
-    { y: 94, flow: 'animate-flow-down' },
+    { y: 82, flow: 'animate-flow-down' },
+    { y: 100, flow: 'animate-flow-down' },
   ] as const;
   const delays = ['', 'anim-delay-2', 'anim-delay-4'] as const;
 
@@ -31,6 +33,16 @@ export function EvacuationScene({ className }: SceneProps) {
       <path
         d="M260 46V14a6 6 0 0 0-6-6H16a6 6 0 0 0-6 6v102a6 6 0 0 0 6 6h238a6 6 0 0 0 6-6V84"
         className="opacity-60"
+      />
+      {/* Tables the people walk around. */}
+      <rect x="92" y="18" width="34" height="18" rx="4" className="opacity-30" />
+      <rect x="92" y="94" width="34" height="18" rx="4" className="opacity-30" />
+      <rect x="160" y="52" width="26" height="26" rx="4" className="opacity-30" />
+      {/* The route to the door, with dashes marching towards it. */}
+      <path
+        d="M30 65H250"
+        className="animate-march stroke-inverse-primary/50"
+        strokeDasharray="8 20"
       />
       {/* The exit sign outside the door. */}
       <rect
@@ -77,6 +89,11 @@ export function CameraScene({ className }: SceneProps) {
       <rect x="54" y="20" width="52" height="20" rx="8" className="fill-inverse" />
       <circle cx="96" cy="30" r="4" className="animate-glow fill-inverse-primary stroke-none" />
       <path d="M14 114h132" className="opacity-40" />
+      {/* The frame that locks onto a person. */}
+      <path
+        d="M102 90v-8h8M122 90v-8h-8M102 116v8h8M122 116v8h-8"
+        className="animate-glow stroke-inverse-primary"
+      />
       <circle cx="50" cy="98" r="5" />
       <path d="M50 106v8M43 110h14" />
       <circle cx="112" cy="98" r="5" />
@@ -102,6 +119,17 @@ export function FireScene({ className }: SceneProps) {
       <circle cx="80" cy="38" r="22" className="loop-ripple stroke-inverse-primary loop-delay-3" />
       <rect x="52" y="66" width="22" height="22" rx="4" className="opacity-60" />
       <rect x="86" y="66" width="22" height="22" rx="4" className="opacity-60" />
+      {/* The sprinkler answering the alarm. */}
+      {[70, 80, 90].map((x, index) => (
+        <path
+          key={x}
+          d={`M${x} 46v8`}
+          className={cn(
+            'animate-drop stroke-inverse-primary',
+            ['', 'anim-delay-2', 'anim-delay-4'][index],
+          )}
+        />
+      ))}
       <path
         d="M97 112c-9-2-12-8-9-15 2 3 5 4 6 3-1-5 1-9 5-13 0 5 4 7 6 11 3 6-1 13-8 14z"
         className="animate-flicker fill-inverse-primary/40 stroke-inverse-primary"
@@ -169,6 +197,14 @@ export function ExitScene({ className }: SceneProps) {
       <circle cx="52" cy="52" r="5" className="fill-inverse-foreground stroke-none" />
       <path d="M52 59l-5 13 8-3 5 10M52 59l9 6 8-2M50 74l-8 8" />
       <path d="M86 65h30m-9-9l9 9-9 9" className="animate-nudge-x stroke-inverse-primary" />
+      {/* Arrows on the floor lighting the way, one after the other. */}
+      {['', 'anim-delay-2', 'anim-delay-4'].map((delay, index) => (
+        <path
+          key={index}
+          d={`M${42 + index * 28} 112l6 6-6 6`}
+          className={cn('animate-glow stroke-inverse-primary', delay)}
+        />
+      ))}
     </svg>
   );
 }

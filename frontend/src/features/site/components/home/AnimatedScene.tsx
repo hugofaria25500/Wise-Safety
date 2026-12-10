@@ -1,8 +1,9 @@
 import { PauseIcon, PlayIcon } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useMotionStore } from '@/stores/motion-store';
 
 type AnimatedSceneProps = {
   /** Classes of the frame (aspect ratio, border, background). */
@@ -12,10 +13,11 @@ type AnimatedSceneProps = {
   children: ReactNode;
 };
 
-/** The frame of a looping illustration, with the button that pauses everything inside it (WCAG 2.2.2). */
+/** The frame of a looping illustration, with the button that pauses the decorative animations of the site (WCAG 2.2.2). */
 export function AnimatedScene({ className, tone = 'default', children }: AnimatedSceneProps) {
   const { t } = useTranslation('site');
-  const [isPaused, setIsPaused] = useState(false);
+  const isPaused = useMotionStore((state) => state.isPaused);
+  const toggle = useMotionStore((state) => state.toggle);
 
   return (
     <div className={cn('relative w-full overflow-clip rounded-lg border', className)}>
@@ -25,9 +27,7 @@ export function AnimatedScene({ className, tone = 'default', children }: Animate
         size="icon"
         className="absolute top-3 right-3 rounded-full motion-reduce:hidden"
         aria-label={isPaused ? t('home.scene.play') : t('home.scene.pause')}
-        onClick={() => {
-          setIsPaused((paused) => !paused);
-        }}
+        onClick={toggle}
       >
         {isPaused ? <PlayIcon aria-hidden /> : <PauseIcon aria-hidden />}
       </Button>

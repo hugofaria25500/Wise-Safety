@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
+import { useMotionStore } from '@/stores/motion-store';
 import { AuditScene, CameraScene, EvacuationScene, ExitScene, FireScene } from './hero-scenes';
 
 type TileProps = {
@@ -16,7 +17,7 @@ function Tile({ caption, className, delay, children }: TileProps) {
   return (
     <figure
       className={cn(
-        'relative animate-hero-in overflow-clip rounded-lg border border-inverse-foreground/15 bg-inverse/40 backdrop-blur-sm',
+        'relative animate-hero-in overflow-clip rounded-lg border border-inverse-foreground/15 bg-inverse-foreground/5 shadow-lg backdrop-blur-sm',
         delay,
         className,
       )}
@@ -29,14 +30,15 @@ function Tile({ caption, className, delay, children }: TileProps) {
   );
 }
 
-type HeroMontageProps = { className?: string; isPaused: boolean };
+type HeroMontageProps = { className?: string };
 
 /**
  * A collage of five small animated scenes about event and building safety, on the right of the
  * hero (large screens only). Decorative: it repeats what the services say, so screen readers skip it.
  */
-export function HeroMontage({ className, isPaused }: HeroMontageProps) {
+export function HeroMontage({ className }: HeroMontageProps) {
   const { t } = useTranslation('site');
+  const isPaused = useMotionStore((state) => state.isPaused);
 
   return (
     <div

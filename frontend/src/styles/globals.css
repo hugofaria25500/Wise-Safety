@@ -263,18 +263,6 @@
   animation-delay: 450ms;
 }
 
-/* The opening photo settles from a slight zoom. */
-@keyframes ken-burns {
-  from {
-    scale: 1.08;
-  }
-}
-@utility animate-ken-burns {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: ken-burns 5s ease-out both;
-  }
-}
-
 /* A small nudge, three times, to point at the content below the hero. */
 @keyframes nudge {
   50% {
@@ -288,28 +276,12 @@
 }
 
 /* Parallax: the element drifts against the scroll while it crosses the screen. */
-@keyframes parallax {
-  from {
-    translate: 0 -1.5rem;
-  }
-  to {
-    translate: 0 1.5rem;
-  }
-}
 @keyframes parallax-slow {
   from {
     translate: 0 3rem;
   }
   to {
     translate: 0 -3rem;
-  }
-}
-@utility animate-parallax {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: parallax linear both;
-      animation-timeline: view();
-    }
   }
 }
 @utility animate-parallax-slow {
@@ -647,4 +619,55 @@
 }
 @utility anim-delay-4 {
   animation-delay: 4s;
+}
+
+/* Rings that turn slowly (SVG groups centred in a square viewBox). */
+@keyframes orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+@utility animate-orbit {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: orbit 90s linear infinite;
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+  }
+}
+@utility animate-orbit-reverse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: orbit 130s linear infinite reverse;
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+  }
+}
+
+/* Route marked by dashes that march towards the exit, and water drops falling from a sprinkler. */
+@keyframes march {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 34px;
+  }
+}
+@utility animate-march {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: march 1.6s linear infinite;
+  }
+}
+@utility animate-drop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: drop 1.4s ease-in infinite both;
+  }
 }
