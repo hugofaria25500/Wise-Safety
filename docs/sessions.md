@@ -14,6 +14,7 @@ what was decided and what is still open. **Add an entry at the end of every sess
 
 ## 2026-12-10 — Public site always light
 **Done**
+- Hero background is now a montage of five photos side by side (three on a phone), fading in from the middle, under the same blue tint (`HeroMontage`). All five are free-licence placeholders credited in `CREDITS.md`; the single hero photo and its i18n description were removed because the photos are decorative.
 - Section transitions use soft logo-colour gradients: the light panels (services, news, testimonials) fade from a pale green corner to a pale blue one, the Formação panel deepens towards the logo blue, and the hero ends in a thin green-to-blue line. A flat light-green panel was tried first and dropped as odd.
 - Pause buttons removed from the hero and the two illustrated scenes: the decorative animations now just run (they still stop with reduced motion). The client names wall and the testimonials carousel keep theirs. Deviation from WCAG 2.2.2 recorded in [ADR 0019](adr/0019-no-pause-button-for-decorative-motion.md).
 - The public site no longer turns dark when the visitor's system is in dark mode: its layout keeps it light (`useForceLightTheme`), including the browser's own scrollbar and controls. The Formação and admin areas still follow the theme choice. The forced state is not saved with the preference.

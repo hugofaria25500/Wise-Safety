@@ -64,24 +64,22 @@ describe('HomePage', () => {
     );
   });
 
-  it('shows the described, responsive hero photo, loaded eagerly, under safety icons that rise', async () => {
+  it('shows a montage of five decorative photos under safety icons that rise', async () => {
     renderApp('/en');
-    await screen.findByRole('heading', { level: 1 });
+    const title = await screen.findByRole('heading', { level: 1 });
+    const hero = title.closest('section')!;
 
-    const hero = screen.getByRole('img', { name: /Glass office tower lit in blue/ });
-    expect(hero).toHaveAttribute('loading', 'eager');
-    expect(hero).toHaveAttribute(
+    const photos = hero.querySelectorAll('img');
+    expect(photos).toHaveLength(5);
+    photos.forEach((photo) => {
+      expect(photo).toHaveAttribute('alt', '');
+    });
+    expect(photos[2]).toHaveAttribute('loading', 'eager');
+    expect(photos[2]).toHaveAttribute(
       'srcset',
-      expect.stringContaining('/brand/photos/hero-1600.webp 1600w'),
+      expect.stringContaining('/brand/photos/montage-3-960.webp 960w'),
     );
-    expect(hero.closest('picture')?.querySelector('source')).toHaveAttribute(
-      'srcset',
-      expect.stringContaining('/brand/photos/hero-narrow-640.webp 640w'),
-    );
-    expect(screen.getAllByRole('img')).toHaveLength(1);
-    expect(
-      hero.closest('section')?.querySelectorAll('svg.animate-rise-slow').length,
-    ).toBeGreaterThan(0);
+    expect(hero.querySelectorAll('svg.animate-rise-slow').length).toBeGreaterThan(0);
   });
 
   it('presents the company, its key numbers and its commitment', async () => {
