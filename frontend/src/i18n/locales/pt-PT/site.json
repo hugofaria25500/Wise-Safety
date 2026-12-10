@@ -18,6 +18,9 @@
     "en": "English"
   },
   "newTab": "(abre num novo separador)",
+  "photos": {
+    "hero": "Público num concerto em recinto coberto, com o palco iluminado ao fundo"
+  },
   "home": {
     "metaTitle": "WiseSafety | Segurança para eventos e edifícios",
     "metaDescription": "Consultoria em segurança para eventos e edifícios: planos de segurança, gestão de multidões, segurança contra incêndio, auditorias e formação em Portugal, Espanha e Angola.",
@@ -27,14 +30,7 @@
       "lead": "Acompanhamos promotores, instituições e empresas com rigor, discrição e respeito por quem mais importa: o público, as equipas e a comunidade.",
       "primaryCta": "Fale connosco",
       "secondaryCta": "Os nossos serviços",
-      "scroll": "Descer para o conteúdo",
-      "montage": {
-        "evacuation": "Evacuação",
-        "cctv": "Videovigilância",
-        "fire": "Deteção de incêndio",
-        "audit": "Auditoria",
-        "exit": "Saída de emergência"
-      }
+      "scroll": "Descer para o conteúdo"
     },
     "about": {
       "eyebrow": "Quem somos",

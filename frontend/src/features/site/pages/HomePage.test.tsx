@@ -69,6 +69,26 @@ describe('HomePage', () => {
     );
   });
 
+  it('shows the described, responsive hero photo, loaded eagerly, under safety icons that rise', async () => {
+    renderApp('/en');
+    await screen.findByRole('heading', { level: 1 });
+
+    const hero = screen.getByRole('img', { name: /Audience at a concert/ });
+    expect(hero).toHaveAttribute('loading', 'eager');
+    expect(hero).toHaveAttribute(
+      'srcset',
+      expect.stringContaining('/brand/photos/hero-1600.webp 1600w'),
+    );
+    expect(hero.closest('picture')?.querySelector('source')).toHaveAttribute(
+      'srcset',
+      expect.stringContaining('/brand/photos/hero-narrow-640.webp 640w'),
+    );
+    expect(screen.getAllByRole('img')).toHaveLength(1);
+    expect(
+      hero.closest('section')?.querySelectorAll('svg.animate-rise-slow').length,
+    ).toBeGreaterThan(0);
+  });
+
   it('presents the company, its key numbers and its commitment', async () => {
     renderApp('/en');
     await screen.findByRole('heading', { level: 1 });
@@ -100,22 +120,6 @@ describe('HomePage', () => {
       'href',
       '/en#about',
     );
-  });
-
-  it('shows a montage of animated safety scenes in the hero, skipped by screen readers', async () => {
-    renderApp('/en');
-    await screen.findByRole('heading', { level: 1 });
-
-    const captions = [
-      'Evacuation',
-      'Video surveillance',
-      'Fire detection',
-      'Audit',
-      'Emergency exit',
-    ];
-    for (const caption of captions) {
-      expect(screen.getByText(caption).closest('[aria-hidden="true"]')).toBeInTheDocument();
-    }
   });
 
   it('lets the visitor pause the decorative animation of the hero', async () => {

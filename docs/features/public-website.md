@@ -21,7 +21,7 @@ The navbar links to the private **training area** ("Formação").
 ## 3. Sitemap
 | Route (`/pt/...`, `/en/...`) | Content |
 |---|---|
-| `/` Home | Hero (drawn in SVG and CSS, with a montage of animated safety scenes), presentation with the key numbers, the nine services, our commitment and values, testimonials, reference clients, news highlights, training (Formação) teaser on a dark panel, contact details. News cards become links to articles when [Publications](publications.md) exists |
+| `/` Home | Hero (photo under a blue tint, with outline safety icons rising over it), presentation with the key numbers, the nine services, our commitment and values, testimonials, reference clients, news highlights, training (Formação) teaser on a dark panel, contact details. News cards become links to articles when [Publications](publications.md) exists |
 | `/servicos/eventos` + one page per service | Event safety plans, crowd management, licensing support, liaison with authorities |
 | `/servicos/edificios` + one page per service | Internal safety plans (SCIE), self-protection measures, fire-safety projects, SCIE audits, ANPC inspection, civil-protection plans, training and drills |
 | `/casos` and `/casos/:slug` | Case studies (from [Publications](publications.md)) |

@@ -452,175 +452,6 @@
   animation-delay: 1.5s;
 }
 
-/* Hero glaze: soft coloured light drifting over the photo, and a slow sheen that sweeps across it. */
-@keyframes glaze-drift-a {
-  to {
-    translate: 12rem 6rem;
-    scale: 1.25;
-  }
-}
-@keyframes glaze-drift-b {
-  to {
-    translate: -14rem -4rem;
-    scale: 0.85;
-  }
-}
-@keyframes glaze-drift-c {
-  to {
-    translate: 6rem -8rem;
-    scale: 1.2;
-  }
-}
-@keyframes glaze-sheen {
-  0% {
-    translate: -120% 0;
-  }
-  45%,
-  100% {
-    translate: 120% 0;
-  }
-}
-@utility animate-glaze-a {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: glaze-drift-a 40s ease-in-out infinite alternate;
-  }
-}
-@utility animate-glaze-b {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: glaze-drift-b 50s ease-in-out infinite alternate;
-  }
-}
-@utility animate-glaze-c {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: glaze-drift-c 60s ease-in-out infinite alternate;
-  }
-}
-@utility animate-glaze-sheen {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: glaze-sheen 22s ease-in-out infinite;
-  }
-}
-
-/* Hero montage: people flowing to an exit, a camera sweeping, a flickering flame, a pulsing sign. */
-@keyframes flow-up {
-  0% {
-    opacity: 0;
-    translate: 0 0;
-  }
-  10%,
-  85% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    translate: 215px 29px;
-  }
-}
-@keyframes flow-mid {
-  0% {
-    opacity: 0;
-    translate: 0 0;
-  }
-  10%,
-  85% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    translate: 215px 0;
-  }
-}
-@keyframes flow-down {
-  0% {
-    opacity: 0;
-    translate: 0 0;
-  }
-  10%,
-  85% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    translate: 215px -29px;
-  }
-}
-@keyframes sweep {
-  from {
-    rotate: -24deg;
-  }
-  to {
-    rotate: 24deg;
-  }
-}
-@keyframes flicker {
-  0%,
-  100% {
-    scale: 1;
-  }
-  35% {
-    scale: 1.08 0.94;
-  }
-  70% {
-    scale: 0.94 1.1;
-  }
-}
-@keyframes glow {
-  50% {
-    opacity: 0.9;
-  }
-}
-@keyframes nudge-x {
-  50% {
-    translate: 0.5rem 0;
-  }
-}
-@utility animate-flow-up {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: flow-up 6s linear infinite both;
-  }
-}
-@utility animate-flow-mid {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: flow-mid 6s linear infinite both;
-  }
-}
-@utility animate-flow-down {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: flow-down 6s linear infinite both;
-  }
-}
-@utility animate-sweep {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: sweep 5s ease-in-out infinite alternate;
-    transform-box: fill-box;
-    transform-origin: 50% 0%;
-  }
-}
-@utility animate-flicker {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: flicker 1.4s ease-in-out infinite;
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-  }
-}
-@utility animate-glow {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: glow 3s ease-in-out infinite;
-  }
-}
-@utility animate-nudge-x {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: nudge-x 1.6s ease-in-out infinite;
-  }
-}
-/* Start a second or two later than the previous item (people in a row, one after the other). */
-@utility anim-delay-2 {
-  animation-delay: 2s;
-}
-@utility anim-delay-4 {
-  animation-delay: 4s;
-}
-
 /* Rings that turn slowly (SVG groups centred in a square viewBox). */
 @keyframes orbit {
   to {
@@ -642,32 +473,52 @@
   }
 }
 
-/* Route marked by dashes that march towards the exit, and water drops falling from a sprinkler. */
-@keyframes march {
-  to {
-    stroke-dashoffset: -28;
-  }
-}
-@keyframes drop {
-  from {
+/* Hero: outline icons that rise from the bottom of the hero to the top, swaying a little, each at its own pace. */
+@keyframes rise {
+  0% {
     opacity: 0;
-    translate: 0 0;
+    translate: 0 2rem;
+    rotate: -8deg;
   }
-  20% {
-    opacity: 1;
+  10%,
+  80% {
+    opacity: 0.35;
   }
-  to {
+  50% {
+    translate: 1.5rem -55svh;
+    rotate: 4deg;
+  }
+  100% {
     opacity: 0;
-    translate: 0 34px;
+    translate: -0.5rem -105svh;
+    rotate: 10deg;
   }
 }
-@utility animate-march {
+@utility animate-rise-slow {
   @media (prefers-reduced-motion: no-preference) {
-    animation: march 1.6s linear infinite;
+    animation: rise 28s linear infinite both;
   }
 }
-@utility animate-drop {
+@utility animate-rise-mid {
   @media (prefers-reduced-motion: no-preference) {
-    animation: drop 1.4s ease-in infinite both;
+    animation: rise 21s linear infinite both;
   }
+}
+@utility animate-rise-fast {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 15s linear infinite both;
+  }
+}
+/* Start part-way through the climb, so the hero is already full of icons when it loads. */
+@utility rise-delay-1 {
+  animation-delay: -4s;
+}
+@utility rise-delay-2 {
+  animation-delay: -9s;
+}
+@utility rise-delay-3 {
+  animation-delay: -13s;
+}
+@utility rise-delay-4 {
+  animation-delay: -18s;
 }
