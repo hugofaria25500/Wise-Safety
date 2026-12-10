@@ -73,7 +73,7 @@ describe('HomePage', () => {
     renderApp('/en');
     await screen.findByRole('heading', { level: 1 });
 
-    const hero = screen.getByRole('img', { name: /Audience at a concert/ });
+    const hero = screen.getByRole('img', { name: /Glass office tower lit in blue/ });
     expect(hero).toHaveAttribute('loading', 'eager');
     expect(hero).toHaveAttribute(
       'srcset',
