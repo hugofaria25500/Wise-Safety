@@ -26,6 +26,10 @@ export function HomeHero() {
         aria-hidden
       />
       <HeroFloatingIcons />
+      <div
+        className="absolute inset-x-0 bottom-0 h-1 bg-linear-to-r from-logo-green to-logo-blue"
+        aria-hidden
+      />
       <div className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 md:px-6 md:pb-28 lg:px-8">
         <SiteEyebrow tone="inverse">{t('home.hero.eyebrow')}</SiteEyebrow>
         <h1 className="mt-6 max-w-4xl animate-hero-in font-serif text-4xl font-normal tracking-tight text-balance hero-delay-1 sm:text-5xl lg:text-6xl">
