@@ -14,7 +14,6 @@ what was decided and what is still open. **Add an entry at the end of every sess
 
 ## 2026-12-10 — Public site always light
 **Done**
-- The public site's `muted` panels (services, etc.) are a light green instead of blue-grey (`.site-tones`); contrast checked (≥ 5.3:1).
 - Pause buttons removed from the hero and the two illustrated scenes: the decorative animations now just run (they still stop with reduced motion). The client names wall and the testimonials carousel keep theirs. Deviation from WCAG 2.2.2 recorded in [ADR 0019](adr/0019-no-pause-button-for-decorative-motion.md).
 - The public site no longer turns dark when the visitor's system is in dark mode: its layout keeps it light (`useForceLightTheme`), including the browser's own scrollbar and controls. The Formação and admin areas still follow the theme choice. The forced state is not saved with the preference.
 - The light tones are a soft blue-grey instead of pure white (`.site-tones` in `globals.css`, set on the site layout only), with slightly lighter cards. Contrast checked (≥ 5:1 for text).
