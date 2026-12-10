@@ -49,9 +49,51 @@ describe('training area', () => {
 
     const sidebar = screen.getByRole('navigation', { name: 'Training' });
     expect(
-      await within(sidebar).findByRole('link', { name: 'Primeiros socorros' }),
+      await within(sidebar).findByRole('link', { name: /^Primeiros socorros/ }),
     ).toHaveAttribute('href', '/formacao/categorias/first-aid');
     expect(within(sidebar).getByRole('link', { name: 'In progress' })).toBeInTheDocument();
+  });
+
+  it('shows how far each category is in the sidebar', async () => {
+    await open('/formacao/aulas/evacuation-1');
+    const sidebar = screen.getByRole('navigation', { name: 'Training' });
+
+    const link = await within(sidebar).findByRole('link', { name: /^Primeiros socorros/ });
+
+    expect(link).toHaveAccessibleName(/\d+ of \d+ lessons completed/);
+  });
+
+  it('shows where the trainee is with a breadcrumb', async () => {
+    await open('/formacao/aulas/access-control-1');
+
+    const trail = screen.getByRole('navigation', { name: 'You are here' });
+    expect(within(trail).getByRole('link', { name: 'Overview' })).toHaveAttribute(
+      'href',
+      '/formacao',
+    );
+    expect(within(trail).getByRole('link', { name: 'Controlo de acessos' })).toHaveAttribute(
+      'href',
+      '/formacao/modulos/access-control',
+    );
+    const title = screen.getByRole('heading', { level: 1 }).textContent;
+    expect(within(trail).getByText(title)).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('leaves the category out of the breadcrumb of a module shared by several categories', async () => {
+    await open('/formacao/modulos/evacuation');
+
+    const trail = screen.getByRole('navigation', { name: 'You are here' });
+    expect(within(trail).getAllByRole('listitem')).toHaveLength(2);
+    expect(within(trail).getByText('Evacuação e emergência')).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  it('wears the soft tones of the public site', async () => {
+    await open('/formacao');
+
+    expect(document.querySelector('.training-tones')).toBeInTheDocument();
   });
 
   it('shows a shared module under each category that has it', async () => {
@@ -60,8 +102,8 @@ describe('training area', () => {
     await screen.findByRole('heading', { name: 'Evacuação e emergência', level: 1 });
 
     // Sidebar entry + "Part of" badge for each of the two categories.
-    expect(screen.getAllByRole('link', { name: 'Segurança contra incêndio' })).toHaveLength(2);
-    expect(screen.getAllByRole('link', { name: 'Segurança em eventos' })).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: /^Segurança contra incêndio/ })).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: /^Segurança em eventos/ })).toHaveLength(2);
 
     await router.navigate('/formacao/categorias/fire-safety');
     expect(await screen.findByRole('link', { name: 'Evacuação e emergência' })).toBeInTheDocument();
@@ -74,6 +116,7 @@ describe('training area', () => {
 
     expect(await screen.findByRole('button', { name: 'Completed' })).toBeDisabled();
     await user.click(screen.getByRole('link', { name: 'In progress' }));
+    await screen.findByRole('heading', { name: 'In progress', level: 1 });
     const card = await screen.findByRole('link', { name: 'Evacuação e emergência' });
     expect(card).toHaveAttribute('href', '/formacao/modulos/evacuation');
     expect(screen.getByText('1 of 3 lessons')).toBeInTheDocument();

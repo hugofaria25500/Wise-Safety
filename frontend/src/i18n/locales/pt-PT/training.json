@@ -6,7 +6,9 @@
     "inProgress": "Em curso",
     "completed": "Concluídas",
     "admin": "Administração",
-    "categories": "Categorias"
+    "categories": "Categorias",
+    "breadcrumb": "Está aqui",
+    "progress": "{{done}} de {{total}} aulas concluídas"
   },
   "home": {
     "title": "Formações",

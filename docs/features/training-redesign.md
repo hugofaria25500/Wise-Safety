@@ -1,6 +1,6 @@
 # Feature: Training screens redesign
 
-- **Status:** Draft
+- **Status:** Approved
 - **Owner:** Hugo Faria
 - **Date:** 2026-12-10
 

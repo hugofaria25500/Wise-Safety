@@ -88,7 +88,7 @@ Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructiv
 ## Dark mode
 
 - Class strategy (`.dark` on `<html>`), stored in the Zustand theme store, default follows the system.
-- **The public site (`/pt`, `/en`) is always light**, whatever the visitor's theme or operating system prefers (`useForceLightTheme` in its layout); its dark bands (hero, Formação, footer) use the `inverse` tokens. Its light tones are a soft blue-grey, not pure white: the `.site-tones` class in `globals.css` (set on the site layout) overrides `background`, `card`, `muted`, `border`... for the public site only. The training and admin areas follow the theme choice.
+- **The public site (`/pt`, `/en`) is always light**, whatever the visitor's theme or operating system prefers (`useForceLightTheme` in its layout); its dark bands (hero, Formação, footer) use the `inverse` tokens. Its light tones are a soft blue-grey, not pure white: the `.site-tones` class in `globals.css` (set on the site layout) overrides `background`, `card`, `muted`, `border`... for the public site only. The training area wears the same soft tones (`.training-tones`, set by `AppLayout` under `/formacao`) in the light theme only, plus a logo-colour line under its header; the admin area follows the theme choice with the default tokens.
 - Never use `dark:` with raw colors — semantic tokens already switch. `dark:` only for rare exceptions.
 
 ## Accessibility (WCAG 2.2 AA — mandatory)
