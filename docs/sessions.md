@@ -15,6 +15,7 @@ what was decided and what is still open. **Add an entry at the end of every sess
 ## 2026-12-10 — Public site always light
 **Done**
 - The public site no longer turns dark when the visitor's system is in dark mode: its layout keeps it light (`useForceLightTheme`), including the browser's own scrollbar and controls. The Formação and admin areas still follow the theme choice. The forced state is not saved with the preference.
+- The light tones are a soft blue-grey instead of pure white (`.site-tones` in `globals.css`, set on the site layout only), with slightly lighter cards. Contrast checked (≥ 5:1 for text).
 
 **Decisions**
 - The site is designed in light; its dark bands (hero, Formação panel, footer) stay dark in both themes.
