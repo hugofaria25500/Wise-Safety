@@ -1,16 +1,19 @@
-import { ArrowRightIcon, ChevronDownIcon } from 'lucide-react';
+import { ArrowRightIcon, ChevronDownIcon, PauseIcon, PlayIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { useSiteLanguage } from '@/features/site/hooks/useSiteLanguage';
+import { useMotionStore } from '@/stores/motion-store';
 import { SiteEyebrow } from '../SiteEyebrow';
-import { HeroGlaze } from './HeroGlaze';
 import { SitePhoto } from '../SitePhoto';
+import { HeroFloatingIcons } from './HeroFloatingIcons';
 
-/** Full-screen opening photo with the page's h1 and the two main actions. */
+/** Full-screen opening photo with safety icons rising over it, the page's h1 and the two main actions. */
 export function HomeHero() {
   const { t } = useTranslation('site');
   const language = useSiteLanguage();
+  const isPaused = useMotionStore((state) => state.isPaused);
+  const toggleMotion = useMotionStore((state) => state.toggle);
 
   return (
     <section className="relative isolate flex min-h-svh items-end overflow-hidden bg-inverse text-inverse-foreground">
@@ -18,14 +21,14 @@ export function HomeHero() {
         photo="hero"
         sizes="100vw"
         isPriority
-        className="absolute inset-0 -z-10 size-full animate-ken-burns"
+        className="absolute inset-0 -z-10 size-full"
       />
-      {/* Darkens the photo most where the text sits, so it stays readable. */}
+      {/* Tints the photo steel blue and darkens it most where the text sits, so it stays readable. */}
       <div
         className="absolute inset-0 -z-10 bg-linear-to-t from-inverse via-inverse/75 to-inverse/60"
         aria-hidden
       />
-      <HeroGlaze />
+      <HeroFloatingIcons />
       <div className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 md:px-6 md:pb-28 lg:px-8">
         <SiteEyebrow tone="inverse">{t('home.hero.eyebrow')}</SiteEyebrow>
         <h1 className="mt-6 max-w-4xl animate-hero-in font-serif text-4xl font-normal tracking-tight text-balance hero-delay-1 sm:text-5xl lg:text-6xl">
@@ -49,6 +52,15 @@ export function HomeHero() {
           </Button>
         </div>
       </div>
+      <Button
+        variant="inverse-outline"
+        size="icon"
+        className="absolute right-6 bottom-6 rounded-full motion-reduce:hidden md:right-22 lg:right-24"
+        aria-label={isPaused ? t('home.scene.play') : t('home.scene.pause')}
+        onClick={toggleMotion}
+      >
+        {isPaused ? <PlayIcon aria-hidden /> : <PauseIcon aria-hidden />}
+      </Button>
       <Link
         to={`/${language}#about`}
         aria-label={t('home.hero.scroll')}

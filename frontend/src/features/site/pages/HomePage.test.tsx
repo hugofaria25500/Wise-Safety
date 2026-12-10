@@ -1,10 +1,15 @@
 import { screen, within } from '@testing-library/react';
 import i18n from '@/i18n';
 import { server } from '@/test/msw/server';
+import { useMotionStore } from '@/stores/motion-store';
 import { renderApp } from '@/test/render';
 import { meta } from './HomePage';
 
 describe('HomePage', () => {
+  afterEach(() => {
+    useMotionStore.setState({ isPaused: false });
+  });
+
   it('is in Portuguese under /pt', async () => {
     renderApp('/pt');
 
@@ -64,11 +69,11 @@ describe('HomePage', () => {
     );
   });
 
-  it('shows the described, responsive hero photo, loaded eagerly', async () => {
+  it('shows the described, responsive hero photo, loaded eagerly, under safety icons that rise', async () => {
     renderApp('/en');
     await screen.findByRole('heading', { level: 1 });
 
-    const hero = screen.getByRole('img', { name: /Audience at a concert/ });
+    const hero = screen.getByRole('img', { name: /Glass office tower lit in blue/ });
     expect(hero).toHaveAttribute('loading', 'eager');
     expect(hero).toHaveAttribute(
       'srcset',
@@ -79,6 +84,9 @@ describe('HomePage', () => {
       expect.stringContaining('/brand/photos/hero-narrow-640.webp 640w'),
     );
     expect(screen.getAllByRole('img')).toHaveLength(1);
+    expect(
+      hero.closest('section')?.querySelectorAll('svg.animate-rise-slow').length,
+    ).toBeGreaterThan(0);
   });
 
   it('presents the company, its key numbers and its commitment', async () => {
