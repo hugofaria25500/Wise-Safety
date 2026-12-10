@@ -2,23 +2,29 @@ package pt.wisesafety.training.dto;
 
 import java.util.List;
 import java.util.UUID;
-import pt.wisesafety.training.CategoryIcon;
+import pt.wisesafety.training.CourseIcon;
 
 /**
- * What a trainee can watch: published categories, their modules and the lessons that have a video,
- * plus the lessons this user has finished. Flat lists linked by id, so a shared module appears
- * once.
+ * What a trainee can watch: published courses, their modules and the lessons that have a video,
+ * plus the lessons this user has finished. Flat lists linked by id.
  */
 public record TraineeCatalogResponse(
-    List<TraineeCategory> categories,
+    List<TraineeCourse> courses,
     List<TraineeModule> modules,
     List<TraineeLesson> lessons,
     List<UUID> completedLessonIds) {
 
-  public record TraineeCategory(
-      UUID id, String title, String description, CategoryIcon icon, List<UUID> moduleIds) {}
+  /**
+   * @param moduleIds the visible modules, in order
+   */
+  public record TraineeCourse(
+      UUID id, String title, String description, CourseIcon icon, List<UUID> moduleIds) {}
 
-  public record TraineeModule(UUID id, String title, String description, List<UUID> lessonIds) {}
+  /**
+   * @param lessonIds the visible lessons, in order
+   */
+  public record TraineeModule(
+      UUID id, UUID courseId, String title, String description, List<UUID> lessonIds) {}
 
   public record TraineeLesson(
       UUID id, UUID moduleId, String title, String description, int durationSeconds) {}

@@ -5,7 +5,7 @@ import { useErrorMessage } from '@/hooks/useErrorMessage';
 import { applyServerErrors } from '@/lib/form-errors';
 import { useInvalidateCatalog } from './useCatalogAdmin';
 
-const GONE_CODES = ['resource.stale', 'category.notFound', 'module.notFound', 'lesson.notFound'];
+const GONE_CODES = ['resource.stale', 'course.notFound', 'module.notFound', 'lesson.notFound'];
 
 /**
  * What a form does when the server refuses a save. Someone changed or deleted the item meanwhile:

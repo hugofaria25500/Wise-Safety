@@ -32,8 +32,9 @@ Use the `/new-adr` skill or copy [_template.md](_template.md).
 | [0013](0013-email-templates-with-thymeleaf.md) | Email templates with Thymeleaf | Accepted |
 | [0014](0014-csp-nonce-for-framework-mode.md) | A per-request CSP nonce for the router's inline scripts | Accepted |
 | [0015](0015-rename-academy-to-formacao.md) | Rename the Academy to "Formação" (Training) | Accepted |
-| [0016](0016-training-structure-categories-modules-lessons.md) | Training structure: categories, modules and lessons | Accepted |
+| [0016](0016-training-structure-categories-modules-lessons.md) | Training structure: categories, modules and lessons | Superseded by 0022 |
 | [0017](0017-invitations-email-flag.md) | A flag to switch invitation emails on and off | Accepted |
 | [0018](0018-mp4-videos-without-transcoding.md) | MP4 lesson videos without transcoding | Accepted |
 | [0019](0019-no-pause-button-for-decorative-motion.md) | No pause button for decorative motion | Accepted |
 | [0020](0020-light-theme-and-no-switches-in-the-app.md) | Light theme only, and no theme or language switch in the app | Accepted |
+| [0022](0022-courses-own-their-modules.md) | Training structure: courses own their modules | Accepted |

@@ -12,7 +12,12 @@ test('an admin uploads a video from the browser straight to the storage', async 
   const { accessToken } = (await login.json()) as { accessToken: string };
   const headers = { Authorization: `Bearer ${accessToken}` };
 
-  const module = await page.request.post('/api/v1/admin/modules', {
+  const course = await page.request.post('/api/v1/admin/courses', {
+    headers,
+    data: { title: `E2E Video Course ${suffix}`, description: '', icon: 'FIRE', status: 'DRAFT' },
+  });
+  const { id: courseId } = (await course.json()) as { id: string };
+  const module = await page.request.post(`/api/v1/admin/courses/${courseId}/modules`, {
     headers,
     data: { title: `E2E Video Module ${suffix}`, description: '' },
   });
@@ -54,7 +59,7 @@ test('an admin uploads a video from the browser straight to the storage', async 
     videoSizeBytes: content.length,
   });
 
-  // Clean up: deleting the module removes the lesson and its file.
-  const removed = await page.request.delete(`/api/v1/admin/modules/${moduleId}`, { headers });
+  // Clean up: deleting the course removes its module, the lesson and its file.
+  const removed = await page.request.delete(`/api/v1/admin/courses/${courseId}`, { headers });
   expect(removed.status()).toBe(204);
 });

@@ -1,75 +1,53 @@
 package pt.wisesafety.training;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Function;
 import java.util.stream.Collectors;
-import org.jspecify.annotations.Nullable;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import pt.wisesafety.shared.web.PageResponse;
+import pt.wisesafety.shared.error.BusinessRuleException;
 import pt.wisesafety.training.dto.CreateModuleRequest;
+import pt.wisesafety.training.dto.ModuleOrderRequest;
 import pt.wisesafety.training.dto.ModuleResponse;
 import pt.wisesafety.training.dto.UpdateModuleRequest;
 
-/** Admin rules for modules. A module's response carries its lessons and its categories. */
+/** Admin rules for modules: create, edit, delete and order them inside their course. */
 @Service
 @Transactional(readOnly = true)
 class ModuleService {
 
   private final TrainingModuleRepository repository;
+  private final CourseRepository courses;
   private final LessonRepository lessons;
-  private final CategoryRepository categories;
   private final VideoStorage storage;
 
   ModuleService(
       TrainingModuleRepository repository,
+      CourseRepository courses,
       LessonRepository lessons,
-      CategoryRepository categories,
       VideoStorage storage) {
-    this.storage = storage;
     this.repository = repository;
+    this.courses = courses;
     this.lessons = lessons;
-    this.categories = categories;
+    this.storage = storage;
   }
 
-  public PageResponse<ModuleResponse> list(@Nullable String search, Pageable pageable) {
-    Specification<TrainingModule> spec = Specification.unrestricted();
-    if (search != null && !search.isBlank()) {
-      spec = spec.and(CatalogSpecifications.titleContains(search.trim()));
-    }
-    Page<TrainingModule> page = repository.findAll(spec, pageable);
-    // Two queries for the whole page, instead of two per module.
-    List<UUID> ids = page.getContent().stream().map(TrainingModule::getId).toList();
-    Map<UUID, List<Lesson>> lessonsByModule = lessonsByModule(ids);
-    Map<UUID, List<UUID>> categoriesByModule = categoriesByModule(ids);
-    return PageResponse.from(
-        page,
-        module ->
-            CatalogMapper.toResponse(
-                module,
-                lessonsByModule.getOrDefault(module.getId(), List.of()),
-                categoriesByModule.getOrDefault(module.getId(), List.of())));
-  }
-
-  public ModuleResponse get(UUID id) {
-    return respond(find(id));
-  }
-
+  /** Adds the module at the end of its course. */
   @Transactional
-  public ModuleResponse create(CreateModuleRequest request) {
+  public ModuleResponse create(UUID courseId, CreateModuleRequest request) {
+    if (!courses.existsById(courseId)) {
+      throw new CourseNotFoundException();
+    }
+    int position = repository.countByCourseId(courseId);
     TrainingModule module =
         repository.saveAndFlush(
-            new TrainingModule(request.title().trim(), request.description().trim()));
-    return respond(module);
+            new TrainingModule(
+                courseId, position, request.title().trim(), request.description().trim()));
+    return CatalogMapper.toResponse(module, List.of());
   }
 
   @Transactional
@@ -79,54 +57,57 @@ class ModuleService {
       throw new ObjectOptimisticLockingFailureException(TrainingModule.class, id);
     }
     module.update(request.title().trim(), request.description().trim());
-    return respond(repository.saveAndFlush(module));
+    return CatalogMapper.toResponse(
+        repository.saveAndFlush(module), lessons.findByModuleIdOrderByPositionAscCreatedAtAsc(id));
   }
 
-  /** Deletes the module and its lessons. A module that a category includes can't be deleted. */
+  /** Deletes the module with its lessons and their videos, and closes the gap in the course. */
   @Transactional
   public void delete(UUID id) {
     TrainingModule module = find(id);
-    if (categories.existsByModuleId(id)) {
-      throw new ModuleInUseException();
-    }
     List<String> videoKeys =
         LessonService.videoKeys(lessons.findByModuleIdOrderByPositionAscCreatedAtAsc(id));
-    try {
-      repository.delete(module);
-      repository.flush();
-      storage.deleteAfterCommit(videoKeys);
-    } catch (DataIntegrityViolationException e) {
-      // A category added the module between the check above and the delete: the foreign key
-      // refused.
-      throw new ModuleInUseException();
-    }
+    repository.delete(module);
+    repository.flush();
+    storage.deleteAfterCommit(videoKeys);
+    renumber(repository.findByCourseIdOrderByPositionAscCreatedAtAsc(module.getCourseId()));
   }
 
-  private ModuleResponse respond(TrainingModule module) {
-    List<UUID> ids = List.of(module.getId());
-    return CatalogMapper.toResponse(
-        module,
-        lessonsByModule(ids).getOrDefault(module.getId(), List.of()),
-        categoriesByModule(ids).getOrDefault(module.getId(), List.of()));
+  /** The new order must list every module of the course exactly once. */
+  @Transactional
+  public List<ModuleResponse> reorder(UUID courseId, ModuleOrderRequest request) {
+    Course course = courses.findForReorder(courseId).orElseThrow(CourseNotFoundException::new);
+    // Reordering is a change to the course: two admins reordering at once get a conflict.
+    if (!course.getVersion().equals(request.version())) {
+      throw new ObjectOptimisticLockingFailureException(Course.class, courseId);
+    }
+    List<TrainingModule> current =
+        repository.findByCourseIdOrderByPositionAscCreatedAtAsc(courseId);
+    List<UUID> ids = request.moduleIds();
+    if (new HashSet<>(ids).size() != ids.size()
+        || !new HashSet<>(ids)
+            .equals(current.stream().map(TrainingModule::getId).collect(Collectors.toSet()))) {
+      throw new BusinessRuleException(
+          "course.invalidModuleOrder", "The order must list every module of the course once.");
+    }
+    Map<UUID, TrainingModule> byId =
+        current.stream().collect(Collectors.toMap(TrainingModule::getId, Function.identity()));
+    renumber(ids.stream().map(byId::get).toList());
+    Map<UUID, List<Lesson>> lessonsByModule =
+        lessons.findByModuleIdInOrderByPositionAscCreatedAtAsc(ids).stream()
+            .collect(Collectors.groupingBy(Lesson::getModuleId));
+    return repository.findByCourseIdOrderByPositionAscCreatedAtAsc(courseId).stream()
+        .map(module ->
+            CatalogMapper.toResponse(
+                module, lessonsByModule.getOrDefault(module.getId(), List.of())))
+        .toList();
   }
 
-  private Map<UUID, List<Lesson>> lessonsByModule(Collection<UUID> moduleIds) {
-    if (moduleIds.isEmpty()) {
-      return Map.of();
+  private void renumber(List<TrainingModule> inOrder) {
+    for (int index = 0; index < inOrder.size(); index++) {
+      inOrder.get(index).moveTo(index);
     }
-    return lessons.findByModuleIdInOrderByPositionAscCreatedAtAsc(moduleIds).stream()
-        .collect(Collectors.groupingBy(Lesson::getModuleId));
-  }
-
-  private Map<UUID, List<UUID>> categoriesByModule(Collection<UUID> moduleIds) {
-    Map<UUID, List<UUID>> result = new HashMap<>();
-    if (moduleIds.isEmpty()) {
-      return result;
-    }
-    for (Object[] row : categories.findCategoryIdsByModuleIds(moduleIds)) {
-      result.computeIfAbsent((UUID) row[1], key -> new ArrayList<>()).add((UUID) row[0]);
-    }
-    return result;
+    repository.saveAll(inOrder);
   }
 
   private TrainingModule find(UUID id) {

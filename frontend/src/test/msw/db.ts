@@ -1,6 +1,6 @@
 import type {
   AdminUserResponse,
-  CategoryResponse,
+  CourseResponse,
   LessonResponse,
   ModuleResponse,
   OrganizationResponse,
@@ -10,8 +10,11 @@ import type {
 
 type Catalog = TraineeCatalogResponse;
 
-/** A module as stored: lessons and categories are worked out when it is returned. */
-export type CatalogModule = Omit<ModuleResponse, 'lessons' | 'categoryIds'>;
+/** A course as stored: its modules are worked out when it is returned. */
+export type CatalogCourse = Omit<CourseResponse, 'modules'>;
+
+/** A module as stored: its lessons are worked out when it is returned. */
+export type CatalogModule = Omit<ModuleResponse, 'lessons'>;
 
 /** In-memory data behind the fake API. Reset before every test. */
 
@@ -39,7 +42,7 @@ type State = {
   hasRefreshCookie: boolean;
   organizations: OrganizationResponse[];
   catalog: {
-    categories: CategoryResponse[];
+    courses: CatalogCourse[];
     modules: CatalogModule[];
     lessons: LessonResponse[];
     /** Upload keys whose file reached the fake storage. */
@@ -57,7 +60,7 @@ type State = {
 
 function emptyTraining(): State['training'] {
   return {
-    catalog: { categories: [], modules: [], lessons: [], completedLessonIds: [] },
+    catalog: { courses: [], modules: [], lessons: [], completedLessonIds: [] },
     completed: new Set(),
   };
 }
@@ -66,7 +69,7 @@ const state: State = {
   users: [],
   hasRefreshCookie: false,
   organizations: [],
-  catalog: { categories: [], modules: [], lessons: [], uploads: new Map() },
+  catalog: { courses: [], modules: [], lessons: [], uploads: new Map() },
   training: emptyTraining(),
   organizationsWithUsers: new Set(),
   adminUsers: [],
@@ -91,7 +94,7 @@ export const db = {
     ];
     state.hasRefreshCookie = false;
     state.organizations = [];
-    state.catalog = { categories: [], modules: [], lessons: [], uploads: new Map() };
+    state.catalog = { courses: [], modules: [], lessons: [], uploads: new Map() };
     state.training = emptyTraining();
     state.organizationsWithUsers = new Set();
     state.adminUsers = [];

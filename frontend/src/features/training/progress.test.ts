@@ -1,9 +1,10 @@
-import { TRAINING_CATEGORIES, TRAINING_LESSONS, TRAINING_MODULES } from '@/test/training-fixture';
+import { TRAINING_COURSES, TRAINING_LESSONS, TRAINING_MODULES } from '@/test/training-fixture';
 import {
-  categoriesOfModule,
-  categoryProgress,
+  courseOfModule,
+  courseProgress,
   moduleProgress,
   moduleStatus,
+  modulesOfCourse,
   nextLesson,
   overallProgress,
 } from './progress';
@@ -11,7 +12,7 @@ import type { Catalog } from './types';
 
 function catalogWith(completedLessonIds: string[]): Catalog {
   return {
-    categories: TRAINING_CATEGORIES,
+    courses: TRAINING_COURSES,
     modules: TRAINING_MODULES,
     lessons: TRAINING_LESSONS,
     completedLessonIds,
@@ -35,18 +36,24 @@ describe('training progress', () => {
     expect(moduleStatus({ done: 3, total: 3 })).toBe('completed');
   });
 
-  it('counts a lesson of a shared module in every category that has the module', () => {
-    const catalog = catalogWith(['evacuation-1']);
+  it('counts the lessons of a course over all its modules', () => {
+    const catalog = catalogWith(['fire-basics-1', 'evacuation-1', 'crowd-management-1']);
 
-    const fire = categoryProgress(catalog, find(TRAINING_CATEGORIES, 'fire-safety'));
-    const events = categoryProgress(catalog, find(TRAINING_CATEGORIES, 'events'));
-    const firstAid = categoryProgress(catalog, find(TRAINING_CATEGORIES, 'first-aid'));
+    const fire = courseProgress(catalog, find(TRAINING_COURSES, 'fire-safety'));
 
-    expect([fire.done, events.done, firstAid.done]).toEqual([1, 1, 0]);
-    expect(categoriesOfModule(catalog, 'evacuation').map((c) => c.id)).toEqual([
-      'fire-safety',
-      'events',
+    expect(fire).toEqual({ done: 2, total: 10 });
+  });
+
+  it('knows the modules of a course in order, and the course of a module', () => {
+    const catalog = catalogWith([]);
+    const fire = find(TRAINING_COURSES, 'fire-safety');
+
+    expect(modulesOfCourse(catalog, fire).map((module) => module.id)).toEqual([
+      'fire-basics',
+      'first-response',
+      'evacuation',
     ]);
+    expect(courseOfModule(catalog, find(TRAINING_MODULES, 'evacuation'))).toBe(fire);
   });
 
   it('reports the overall progress over every lesson', () => {
@@ -57,7 +64,7 @@ describe('training progress', () => {
   });
 
   it('suggests the first lesson when nothing was started', () => {
-    expect(nextLesson(catalogWith([]))?.id).toBe('fire-basics-1');
+    expect(nextLesson(catalogWith([]))?.id).toBe('basic-life-support-1');
   });
 
   it('suggests the next lesson of a module that was started', () => {

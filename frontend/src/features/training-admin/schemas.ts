@@ -1,42 +1,35 @@
 import { z } from 'zod';
 import type {
-  CategoryResponseIcon,
-  CategoryResponseStatus,
-  CreateCategoryRequest,
+  CourseResponseIcon,
+  CreateCourseRequest,
   CreateLessonRequest,
   CreateModuleRequest,
 } from '@/api/generated/model';
 
-export const CATEGORY_ICONS = [
+export const COURSE_ICONS = [
   'FIRE',
   'EVENTS',
   'FIRST_AID',
   'BUILDINGS',
-] as const satisfies readonly CategoryResponseIcon[];
-
-export const CATEGORY_STATUSES = [
-  'DRAFT',
-  'PUBLISHED',
-] as const satisfies readonly CategoryResponseStatus[];
+] as const satisfies readonly CourseResponseIcon[];
 
 // Limits match the backend (title varchar(160), description varchar(2000)).
 // Messages are error codes translated in the "errors" namespace.
-export const categoryFormSchema = z.object({
+export const courseFormSchema = z.object({
   title: z
     .string()
     .trim()
-    .min(1, { error: 'category.title.required' })
-    .max(160, { error: 'category.title.tooLong' }),
-  description: z.string().trim().max(2000, { error: 'category.description.tooLong' }),
-  icon: z.enum(CATEGORY_ICONS, { error: 'category.icon.required' }),
-  status: z.enum(CATEGORY_STATUSES, { error: 'category.status.required' }),
-  moduleIds: z.array(z.string()),
+    .min(1, { error: 'course.title.required' })
+    .max(160, { error: 'course.title.tooLong' }),
+  description: z.string().trim().max(2000, { error: 'course.description.tooLong' }),
+  icon: z.enum(COURSE_ICONS, { error: 'course.icon.required' }),
 });
 
-export type CategoryFormValues = z.infer<typeof categoryFormSchema>;
+export type CourseFormValues = z.infer<typeof courseFormSchema>;
 
-export function toCategoryRequest(values: CategoryFormValues): CreateCategoryRequest {
-  return { ...values };
+/** A new course is always a draft: it is published from its page, once it has content. */
+export function toCreateCourseRequest(values: CourseFormValues): CreateCourseRequest {
+  return { ...values, status: 'DRAFT' };
 }
 
 export const moduleFormSchema = z.object({

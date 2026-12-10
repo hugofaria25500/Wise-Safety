@@ -6,11 +6,11 @@ import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { CatalogGate } from '../components/CatalogGate';
-import { CategoryCard } from '../components/CategoryCard';
+import { CourseCard } from '../components/CourseCard';
 import { ProgressBar } from '../components/ProgressBar';
 import { nextLesson, overallProgress } from '../progress';
 
-/** The trainee's home: where to continue, overall progress and every category. */
+/** The trainee's home: where to continue, overall progress and every course. */
 export function TrainingHomePage() {
   const { t } = useTranslation('training');
 
@@ -54,14 +54,14 @@ export function TrainingHomePage() {
                   description={t('home.allDone.description')}
                 />
               )}
-              <section aria-labelledby="categories-title" className="space-y-4">
-                <h2 id="categories-title" className="text-xl font-semibold tracking-tight">
+              <section aria-labelledby="courses-title" className="space-y-4">
+                <h2 id="courses-title" className="text-xl font-semibold tracking-tight">
                   {t('home.courses')}
                 </h2>
                 <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                  {catalog.categories.map((category) => (
-                    <li key={category.id} className="relative">
-                      <CategoryCard catalog={catalog} category={category} />
+                  {catalog.courses.map((course) => (
+                    <li key={course.id} className="relative">
+                      <CourseCard catalog={catalog} course={course} />
                     </li>
                   ))}
                 </ul>

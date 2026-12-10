@@ -27,12 +27,9 @@
       "description": "Os novos cursos aparecem aqui quando forem publicados."
     }
   },
-  "category": {
+  "course": {
     "modules_one": "{{count}} módulo",
     "modules_other": "{{count}} módulos"
-  },
-  "module": {
-    "partOf": "Faz parte de:"
   },
   "lesson": {
     "minutes_one": "{{count}} min",

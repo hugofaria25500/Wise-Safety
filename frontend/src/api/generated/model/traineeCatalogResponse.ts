@@ -5,13 +5,13 @@
  * REST API of the WiseSafety website and training area.
  * OpenAPI spec version: v1
  */
-import type { TraineeCategory } from './traineeCategory';
+import type { TraineeCourse } from './traineeCourse';
 import type { TraineeLesson } from './traineeLesson';
 import type { TraineeModule } from './traineeModule';
 
 export interface TraineeCatalogResponse {
-  categories: TraineeCategory[];
   completedLessonIds: string[];
+  courses: TraineeCourse[];
   lessons: TraineeLesson[];
   modules: TraineeModule[];
 }

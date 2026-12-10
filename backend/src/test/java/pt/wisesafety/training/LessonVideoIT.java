@@ -39,6 +39,7 @@ class LessonVideoIT extends IntegrationTest {
   private String admin;
   private String bucket;
   private String prefix;
+  private Object lastCourseId;
   private Object lastModuleId;
 
   @BeforeEach
@@ -223,6 +224,19 @@ class LessonVideoIT extends IntegrationTest {
   }
 
   @Test
+  void deletingTheCourseDeletesTheFilesOfItsLessons() throws Exception {
+    UUID lesson = createLesson();
+    String key = upload(lesson, FILE);
+    complete(lesson, key, 10);
+
+    mockMvc
+        .perform(delete("/api/v1/admin/courses/" + lastCourseId).header("Authorization", admin))
+        .andExpect(status().isNoContent());
+
+    assertThat(exists(key)).isFalse();
+  }
+
+  @Test
   void theUploadLinkRefusesAnotherContentType() throws Exception {
     UUID lesson = createLesson();
     String url =
@@ -334,10 +348,26 @@ class LessonVideoIT extends IntegrationTest {
   }
 
   private UUID createLesson() throws Exception {
+    String course =
+        mockMvc
+            .perform(
+                post("/api/v1/admin/courses")
+                    .header("Authorization", admin)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(
+                        """
+                        {"title": "%sCourse", "description": "x", "icon": "FIRE", "status": "DRAFT"}
+                        """
+                            .formatted(prefix)))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    lastCourseId = JsonPath.read(course, "$.id");
     String module =
         mockMvc
             .perform(
-                post("/api/v1/admin/modules")
+                post("/api/v1/admin/courses/" + lastCourseId + "/modules")
                     .header("Authorization", admin)
                     .contentType(MediaType.APPLICATION_JSON)
                     .content("{\"title\": \"%sModule\", \"description\": \"x\"}".formatted(prefix)))

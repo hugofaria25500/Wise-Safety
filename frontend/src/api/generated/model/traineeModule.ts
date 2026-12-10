@@ -7,6 +7,7 @@
  */
 
 export interface TraineeModule {
+  courseId: string;
   description: string;
   id: string;
   lessonIds: string[];

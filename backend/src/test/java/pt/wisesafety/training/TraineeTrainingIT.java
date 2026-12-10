@@ -82,72 +82,89 @@ class TraineeTrainingIT extends IntegrationTest {
   // --- catalogue ---
 
   @Test
-  void aTraineeSeesPublishedCategoriesWithTheLessonsThatHaveAVideo() throws Exception {
-    UUID module = createModule("Module");
+  void aTraineeSeesPublishedCoursesWithTheLessonsThatHaveAVideo() throws Exception {
+    UUID course = createCourse("Published", "PUBLISHED");
+    UUID module = createModule(course, "Module");
     UUID withVideo = createLesson(module, "With video");
     createLesson(module, "No video");
     attachVideo(withVideo);
-    UUID category = createCategory("Published", "PUBLISHED", List.of(module));
 
     String body = catalog(trainee);
 
-    assertThat(ids(body, "categories", category)).hasSize(1);
+    assertThat(ids(body, "courses", course)).hasSize(1);
     assertThat((List<String>) JsonPath.read(body, titleOfLessons(module)))
         .containsExactly(prefix + "With video");
     assertThat(
             (List<String>) JsonPath.read(body, "$.modules[?(@.id=='" + module + "')].lessonIds[*]"))
         .containsExactly(withVideo.toString());
+    assertThat((List<String>) JsonPath.read(body, "$.modules[?(@.id=='" + module + "')].courseId"))
+        .containsExactly(course.toString());
     assertThat(ids(body, "lessons", withVideo)).hasSize(1);
   }
 
   @Test
-  void draftCategoriesAndTheirLessonsAreHidden() throws Exception {
-    UUID module = createModule("Hidden module");
+  void draftCoursesAndTheirLessonsAreHidden() throws Exception {
+    UUID course = createCourse("Draft", "DRAFT");
+    UUID module = createModule(course, "Hidden module");
     UUID lesson = createLesson(module, "Hidden lesson");
     attachVideo(lesson);
-    UUID category = createCategory("Draft", "DRAFT", List.of(module));
 
     String body = catalog(trainee);
 
-    assertThat(ids(body, "categories", category)).isEmpty();
+    assertThat(ids(body, "courses", course)).isEmpty();
     assertThat(ids(body, "modules", module)).isEmpty();
     assertThat(ids(body, "lessons", lesson)).isEmpty();
   }
 
   @Test
-  void aModuleWithoutAnyVideoIsHiddenFromItsCategory() throws Exception {
-    UUID empty = createModule("Empty");
+  void aModuleWithoutAnyVideoIsHiddenFromItsCourse() throws Exception {
+    UUID course = createCourse("Mixed", "PUBLISHED");
+    UUID empty = createModule(course, "Empty");
     createLesson(empty, "Not recorded yet");
-    UUID ready = createModule("Ready");
+    UUID ready = createModule(course, "Ready");
     attachVideo(createLesson(ready, "Recorded"));
-    UUID category = createCategory("Mixed", "PUBLISHED", List.of(empty, ready));
 
     String body = catalog(trainee);
 
     assertThat(ids(body, "modules", empty)).isEmpty();
-    assertThat(
-            (List<String>)
-                JsonPath.read(body, "$.categories[?(@.id=='" + category + "')].moduleIds[*]"))
-        .containsExactly(ready.toString());
+    assertThat(moduleIdsOf(body, course)).containsExactly(ready.toString());
   }
 
   @Test
-  void aPublishedCategoryWithNothingToWatchIsHidden() throws Exception {
-    UUID module = createModule("No videos");
-    createLesson(module, "Not recorded yet");
-    UUID category = createCategory("Empty", "PUBLISHED", List.of(module));
+  void aCourseShowsItsModulesInTheirOrder() throws Exception {
+    UUID course = createCourse("Ordered", "PUBLISHED");
+    UUID first = createModule(course, "First");
+    attachVideo(createLesson(first, "One"));
+    UUID second = createModule(course, "Second");
+    attachVideo(createLesson(second, "Two"));
+    mockMvc
+        .perform(
+            put("/api/v1/admin/courses/" + course + "/module-order")
+                .header("Authorization", admin)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    "{\"moduleIds\": [\"%s\", \"%s\"], \"version\": 0}".formatted(second, first)))
+        .andExpect(status().isOk());
 
-    assertThat(ids(catalog(trainee), "categories", category)).isEmpty();
+    assertThat(moduleIdsOf(catalog(trainee), course))
+        .containsExactly(second.toString(), first.toString());
+  }
+
+  @Test
+  void aPublishedCourseWithNothingToWatchIsHidden() throws Exception {
+    UUID course = createCourse("Empty", "PUBLISHED");
+    createLesson(createModule(course, "No videos"), "Not recorded yet");
+
+    assertThat(ids(catalog(trainee), "courses", course)).isEmpty();
   }
 
   // --- progress ---
 
   @Test
   void finishingALessonIsRememberedPerUserAndCanBeRepeated() throws Exception {
-    UUID module = createModule("Module");
-    UUID lesson = createLesson(module, "Lesson");
+    UUID lesson =
+        createLesson(createModule(createCourse("Published", "PUBLISHED"), "Module"), "Lesson");
     attachVideo(lesson);
-    createCategory("Published", "PUBLISHED", List.of(module));
     String other = newUserBearer();
 
     complete(lesson, trainee).andExpect(status().isNoContent());
@@ -159,11 +176,9 @@ class TraineeTrainingIT extends IntegrationTest {
   }
 
   @Test
-  void aLessonOfADraftCategoryCannotBeFinished() throws Exception {
-    UUID module = createModule("Module");
-    UUID lesson = createLesson(module, "Lesson");
+  void aLessonOfADraftCourseCannotBeFinished() throws Exception {
+    UUID lesson = createLesson(createModule(createCourse("Draft", "DRAFT"), "Module"), "Lesson");
     attachVideo(lesson);
-    createCategory("Draft", "DRAFT", List.of(module));
 
     complete(lesson, trainee)
         .andExpect(status().isNotFound())
@@ -180,10 +195,9 @@ class TraineeTrainingIT extends IntegrationTest {
 
   @Test
   void aTraineeGetsALinkThatStreamsTheVideo() throws Exception {
-    UUID module = createModule("Module");
-    UUID lesson = createLesson(module, "Lesson");
+    UUID lesson =
+        createLesson(createModule(createCourse("Published", "PUBLISHED"), "Module"), "Lesson");
     attachVideo(lesson);
-    createCategory("Published", "PUBLISHED", List.of(module));
 
     String body =
         playback(lesson, trainee)
@@ -202,14 +216,12 @@ class TraineeTrainingIT extends IntegrationTest {
   }
 
   @Test
-  void aLessonWithoutAVideoOrInADraftCategoryHasNoPlayback() throws Exception {
-    UUID module = createModule("Module");
-    UUID noVideo = createLesson(module, "No video");
-    UUID draftModule = createModule("Draft module");
-    UUID draftLesson = createLesson(draftModule, "Draft lesson");
+  void aLessonWithoutAVideoOrInADraftCourseHasNoPlayback() throws Exception {
+    UUID noVideo =
+        createLesson(createModule(createCourse("Published", "PUBLISHED"), "Module"), "No video");
+    UUID draftLesson =
+        createLesson(createModule(createCourse("Draft", "DRAFT"), "Draft module"), "Draft lesson");
     attachVideo(draftLesson);
-    createCategory("Published", "PUBLISHED", List.of(module));
-    createCategory("Draft", "DRAFT", List.of(draftModule));
 
     playback(noVideo, trainee).andExpect(status().isNotFound());
     playback(draftLesson, trainee).andExpect(status().isNotFound());
@@ -244,10 +256,24 @@ class TraineeTrainingIT extends IntegrationTest {
     return JsonPath.read(body, "$." + list + "[?(@.id=='" + id + "')]");
   }
 
-  private UUID createModule(String title) throws Exception {
+  private static List<String> moduleIdsOf(String body, UUID course) {
+    return JsonPath.read(body, "$.courses[?(@.id=='" + course + "')].moduleIds[*]");
+  }
+
+  private UUID createCourse(String title, String status) throws Exception {
     return idOf(
         postAdmin(
-            "/api/v1/admin/modules",
+            "/api/v1/admin/courses",
+            """
+            {"title": "%s", "description": "x", "icon": "FIRE", "status": "%s"}
+            """
+                .formatted(prefix + title, status)));
+  }
+
+  private UUID createModule(UUID course, String title) throws Exception {
+    return idOf(
+        postAdmin(
+            "/api/v1/admin/courses/" + course + "/modules",
             "{\"title\": \"%s\", \"description\": \"x\"}".formatted(prefix + title)));
   }
 
@@ -256,17 +282,6 @@ class TraineeTrainingIT extends IntegrationTest {
         postAdmin(
             "/api/v1/admin/modules/" + module + "/lessons",
             "{\"title\": \"%s\", \"description\": \"x\"}".formatted(prefix + title)));
-  }
-
-  private UUID createCategory(String title, String status, List<UUID> moduleIds) throws Exception {
-    String ids = moduleIds.stream().map(id -> "\"" + id + "\"").toList().toString();
-    return idOf(
-        postAdmin(
-            "/api/v1/admin/categories",
-            """
-            {"title": "%s", "description": "x", "icon": "FIRE", "status": "%s", "moduleIds": %s}
-            """
-                .formatted(prefix + title, status, ids)));
   }
 
   private String postAdmin(String url, String json) throws Exception {

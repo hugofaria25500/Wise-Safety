@@ -1,21 +1,32 @@
 import { http, HttpResponse } from 'msw';
 import type {
-  CategoryResponse,
-  CreateCategoryRequest,
-  CreateLessonRequest,
   CompleteVideoUploadRequest,
+  CourseSummary,
+  CreateCourseRequest,
+  CreateLessonRequest,
   CreateModuleRequest,
   LessonOrderRequest,
   LessonResponse,
+  ModuleOrderRequest,
   StartVideoUploadRequest,
-  UpdateCategoryRequest,
+  UpdateCourseRequest,
   UpdateLessonRequest,
   UpdateModuleRequest,
 } from '@/api/generated/model';
-import { type CatalogModule, TEST_ADMIN_TOKEN, TEST_TOKEN, db, nextId } from './db';
+import {
+  type CatalogCourse,
+  type CatalogModule,
+  TEST_ADMIN_TOKEN,
+  TEST_TOKEN,
+  db,
+  nextId,
+} from './db';
 import { problem } from './problem';
 
-/** Same rules as the admin catalogue API: admins only, optimistic locking, module in use. */
+/**
+ * Same rules as the admin catalogue API: admins only, optimistic locking, and orders that must
+ * list every module (or lesson) exactly once.
+ */
 
 function guard(request: Request) {
   const authorization = request.headers.get('Authorization');
@@ -27,19 +38,36 @@ function guard(request: Request) {
 const catalog = () => db.state.catalog;
 const MAX_VIDEO_BYTES = 2 * 1024 ** 3;
 
+const byPosition = (a: { position: number }, b: { position: number }) => a.position - b.position;
+const byTitle = (a: { title: string }, b: { title: string }) => a.title.localeCompare(b.title);
+
 function lessonsOf(moduleId: string) {
   return catalog()
     .lessons.filter((lesson) => lesson.moduleId === moduleId)
-    .sort((a, b) => a.position - b.position);
+    .sort(byPosition);
+}
+
+function modulesOf(courseId: string) {
+  return catalog()
+    .modules.filter((module) => module.courseId === courseId)
+    .sort(byPosition);
 }
 
 function moduleResponse(module: CatalogModule) {
+  return { ...module, lessons: lessonsOf(module.id) };
+}
+
+function courseResponse(course: CatalogCourse) {
+  return { ...course, modules: modulesOf(course.id).map(moduleResponse) };
+}
+
+function courseSummary({ version: _version, ...course }: CatalogCourse): CourseSummary {
+  const lessons = modulesOf(course.id).flatMap((module) => lessonsOf(module.id));
   return {
-    ...module,
-    lessons: lessonsOf(module.id),
-    categoryIds: catalog()
-      .categories.filter((category) => category.moduleIds.includes(module.id))
-      .map((category) => category.id),
+    ...course,
+    moduleCount: modulesOf(course.id).length,
+    lessonCount: lessons.length,
+    lessonsWithoutVideo: lessons.filter((lesson) => lesson.videoSizeBytes == null).length,
   };
 }
 
@@ -55,96 +83,115 @@ function page(items: unknown[], params: URLSearchParams) {
   });
 }
 
-/** The backend's rules for a category's module list: no repeats, every module must exist. */
-function moduleIdsError(moduleIds: string[]) {
-  if (new Set(moduleIds).size !== moduleIds.length)
-    return problem(422, 'category.duplicateModules');
-  if (moduleIds.some((id) => !catalog().modules.some((module) => module.id === id))) {
-    return problem(422, 'category.unknownModule');
-  }
-  return undefined;
-}
-
 function touch(entity: { updatedAt: string; version: number }) {
   entity.updatedAt = new Date().toISOString();
   entity.version += 1;
 }
 
-const byTitle = (a: { title: string }, b: { title: string }) => a.title.localeCompare(b.title);
+/** Gives each item its index as position; like the backend, only a moved item changes version. */
+function renumber(items: { position: number; updatedAt: string; version: number }[]) {
+  items.forEach((item, index) => {
+    if (item.position === index) return;
+    item.position = index;
+    touch(item);
+  });
+}
+
+/** The rule of both order endpoints: every item exactly once, and nothing else. */
+function listsEachOnce(ids: string[], items: { id: string }[]) {
+  return (
+    ids.length === items.length &&
+    new Set(ids).size === ids.length &&
+    items.every((item) => ids.includes(item.id))
+  );
+}
+
+function inOrder<T extends { id: string }>(ids: string[], items: T[]): T[] {
+  return ids.flatMap((id) => items.find((item) => item.id === id) ?? []);
+}
+
+function deleteModules(modules: CatalogModule[]) {
+  const ids = new Set(modules.map((module) => module.id));
+  catalog().modules = catalog().modules.filter((module) => !ids.has(module.id));
+  catalog().lessons = catalog().lessons.filter((lesson) => !ids.has(lesson.moduleId));
+}
+
+const findCourse = (id: unknown) => catalog().courses.find((course) => course.id === id);
+const findModule = (id: unknown) => catalog().modules.find((module) => module.id === id);
 
 export const catalogHandlers = [
-  // ---- categories ----
-  http.get('*/api/v1/admin/categories', ({ request }) => {
+  // ---- courses ----
+  http.get('*/api/v1/admin/courses', ({ request }) => {
     const denied = guard(request);
     if (denied) return denied;
-    return page([...catalog().categories].sort(byTitle), new URL(request.url).searchParams);
+    const params = new URL(request.url).searchParams;
+    const status = params.get('status');
+    const courses = catalog()
+      .courses.filter((course) => !status || course.status === status)
+      .sort(byTitle)
+      .map(courseSummary);
+    return page(courses, params);
   }),
 
-  http.post('*/api/v1/admin/categories', async ({ request }) => {
+  http.post('*/api/v1/admin/courses', async ({ request }) => {
     const denied = guard(request);
     if (denied) return denied;
-    const body = (await request.json()) as CreateCategoryRequest;
-    const invalid = moduleIdsError(body.moduleIds);
-    if (invalid) return invalid;
+    const body = (await request.json()) as CreateCourseRequest;
     const now = new Date().toISOString();
-    const category: CategoryResponse = {
+    const course: CatalogCourse = {
       id: nextId(),
       ...body,
       createdAt: now,
       updatedAt: now,
       version: 0,
     };
-    catalog().categories.push(category);
-    return HttpResponse.json(category, { status: 201 });
+    catalog().courses.push(course);
+    return HttpResponse.json(courseResponse(course), { status: 201 });
   }),
 
-  http.put('*/api/v1/admin/categories/:id', async ({ request, params }) => {
+  http.get('*/api/v1/admin/courses/:id', ({ request, params }) => {
     const denied = guard(request);
     if (denied) return denied;
-    const category = catalog().categories.find((other) => other.id === params.id);
-    if (!category) return problem(404, 'category.notFound');
-    const body = (await request.json()) as UpdateCategoryRequest;
-    if (body.version !== category.version) return problem(409, 'resource.stale');
-    const invalid = moduleIdsError(body.moduleIds);
-    if (invalid) return invalid;
+    const course = findCourse(params.id);
+    if (!course) return problem(404, 'course.notFound');
+    return HttpResponse.json(courseResponse(course));
+  }),
+
+  http.put('*/api/v1/admin/courses/:id', async ({ request, params }) => {
+    const denied = guard(request);
+    if (denied) return denied;
+    const course = findCourse(params.id);
+    if (!course) return problem(404, 'course.notFound');
+    const body = (await request.json()) as UpdateCourseRequest;
+    if (body.version !== course.version) return problem(409, 'resource.stale');
     const { version: _version, ...changes } = body;
-    Object.assign(category, changes);
-    touch(category);
-    return HttpResponse.json(category);
+    Object.assign(course, changes);
+    touch(course);
+    return HttpResponse.json(courseResponse(course));
   }),
 
-  http.delete('*/api/v1/admin/categories/:id', ({ request, params }) => {
+  http.delete('*/api/v1/admin/courses/:id', ({ request, params }) => {
     const denied = guard(request);
     if (denied) return denied;
-    const category = catalog().categories.find((other) => other.id === params.id);
-    if (!category) return problem(404, 'category.notFound');
-    catalog().categories = catalog().categories.filter((other) => other !== category);
+    const course = findCourse(params.id);
+    if (!course) return problem(404, 'course.notFound');
+    deleteModules(modulesOf(course.id));
+    catalog().courses = catalog().courses.filter((other) => other !== course);
     return new HttpResponse(null, { status: 204 });
   }),
 
   // ---- modules ----
-  http.get('*/api/v1/admin/modules/:id', ({ request, params }) => {
+  http.post('*/api/v1/admin/courses/:courseId/modules', async ({ request, params }) => {
     const denied = guard(request);
     if (denied) return denied;
-    const module = catalog().modules.find((other) => other.id === params.id);
-    if (!module) return problem(404, 'module.notFound');
-    return HttpResponse.json(moduleResponse(module));
-  }),
-
-  http.get('*/api/v1/admin/modules', ({ request }) => {
-    const denied = guard(request);
-    if (denied) return denied;
-    const modules = [...catalog().modules].sort(byTitle).map(moduleResponse);
-    return page(modules, new URL(request.url).searchParams);
-  }),
-
-  http.post('*/api/v1/admin/modules', async ({ request }) => {
-    const denied = guard(request);
-    if (denied) return denied;
+    const course = findCourse(params.courseId);
+    if (!course) return problem(404, 'course.notFound');
     const body = (await request.json()) as CreateModuleRequest;
     const now = new Date().toISOString();
     const module: CatalogModule = {
       id: nextId(),
+      courseId: course.id,
+      position: modulesOf(course.id).length,
       ...body,
       createdAt: now,
       updatedAt: now,
@@ -154,10 +201,24 @@ export const catalogHandlers = [
     return HttpResponse.json(moduleResponse(module), { status: 201 });
   }),
 
+  http.put('*/api/v1/admin/courses/:courseId/module-order', async ({ request, params }) => {
+    const denied = guard(request);
+    if (denied) return denied;
+    const course = findCourse(params.courseId);
+    if (!course) return problem(404, 'course.notFound');
+    const body = (await request.json()) as ModuleOrderRequest;
+    if (body.version !== course.version) return problem(409, 'resource.stale');
+    const current = modulesOf(course.id);
+    if (!listsEachOnce(body.moduleIds, current)) return problem(422, 'course.invalidModuleOrder');
+    renumber(inOrder(body.moduleIds, current));
+    touch(course);
+    return HttpResponse.json(modulesOf(course.id).map(moduleResponse));
+  }),
+
   http.put('*/api/v1/admin/modules/:id', async ({ request, params }) => {
     const denied = guard(request);
     if (denied) return denied;
-    const module = catalog().modules.find((other) => other.id === params.id);
+    const module = findModule(params.id);
     if (!module) return problem(404, 'module.notFound');
     const body = (await request.json()) as UpdateModuleRequest;
     if (body.version !== module.version) return problem(409, 'resource.stale');
@@ -169,13 +230,10 @@ export const catalogHandlers = [
   http.delete('*/api/v1/admin/modules/:id', ({ request, params }) => {
     const denied = guard(request);
     if (denied) return denied;
-    const module = catalog().modules.find((other) => other.id === params.id);
+    const module = findModule(params.id);
     if (!module) return problem(404, 'module.notFound');
-    if (catalog().categories.some((category) => category.moduleIds.includes(module.id))) {
-      return problem(422, 'module.inUse');
-    }
-    catalog().modules = catalog().modules.filter((other) => other !== module);
-    catalog().lessons = catalog().lessons.filter((lesson) => lesson.moduleId !== module.id);
+    deleteModules([module]);
+    renumber(modulesOf(module.courseId));
     return new HttpResponse(null, { status: 204 });
   }),
 
@@ -250,16 +308,14 @@ export const catalogHandlers = [
   http.post('*/api/v1/admin/modules/:moduleId/lessons', async ({ request, params }) => {
     const denied = guard(request);
     if (denied) return denied;
-    const moduleId = String(params.moduleId);
-    if (!catalog().modules.some((module) => module.id === moduleId)) {
-      return problem(404, 'module.notFound');
-    }
+    const module = findModule(params.moduleId);
+    if (!module) return problem(404, 'module.notFound');
     const body = (await request.json()) as CreateLessonRequest;
     const now = new Date().toISOString();
     const lesson: LessonResponse = {
       id: nextId(),
-      moduleId,
-      position: lessonsOf(moduleId).length,
+      moduleId: module.id,
+      position: lessonsOf(module.id).length,
       ...body,
       durationSeconds: null,
       videoSizeBytes: null,
@@ -274,19 +330,13 @@ export const catalogHandlers = [
   http.put('*/api/v1/admin/modules/:moduleId/lesson-order', async ({ request, params }) => {
     const denied = guard(request);
     if (denied) return denied;
-    const module = catalog().modules.find((other) => other.id === params.moduleId);
+    const module = findModule(params.moduleId);
     if (!module) return problem(404, 'module.notFound');
     const body = (await request.json()) as LessonOrderRequest;
     if (body.version !== module.version) return problem(409, 'resource.stale');
     const current = lessonsOf(module.id);
-    const sameLessons =
-      body.lessonIds.length === current.length &&
-      current.every((lesson) => body.lessonIds.includes(lesson.id));
-    if (!sameLessons) return problem(422, 'module.invalidLessonOrder');
-    body.lessonIds.forEach((id, index) => {
-      const lesson = current.find((other) => other.id === id);
-      if (lesson) lesson.position = index;
-    });
+    if (!listsEachOnce(body.lessonIds, current)) return problem(422, 'module.invalidLessonOrder');
+    renumber(inOrder(body.lessonIds, current));
     touch(module);
     return HttpResponse.json(lessonsOf(module.id));
   }),
@@ -309,9 +359,7 @@ export const catalogHandlers = [
     const lesson = catalog().lessons.find((other) => other.id === params.id);
     if (!lesson) return problem(404, 'lesson.notFound');
     catalog().lessons = catalog().lessons.filter((other) => other !== lesson);
-    lessonsOf(lesson.moduleId).forEach((other, index) => {
-      other.position = index;
-    });
+    renumber(lessonsOf(lesson.moduleId));
     return new HttpResponse(null, { status: 204 });
   }),
 ];
@@ -319,9 +367,27 @@ export const catalogHandlers = [
 const STAMP = '2026-03-01T10:00:00Z';
 
 /** Test data builders: add to the fake API and return what was added. */
-export function addCatalogModule(overrides: Partial<CatalogModule> = {}) {
+export function addCatalogCourse(overrides: Partial<CatalogCourse> = {}) {
+  const course: CatalogCourse = {
+    id: nextId(),
+    title: `Course ${String(catalog().courses.length + 1)}`,
+    description: '',
+    icon: 'FIRE',
+    status: 'DRAFT',
+    createdAt: STAMP,
+    updatedAt: STAMP,
+    version: 0,
+    ...overrides,
+  };
+  catalog().courses.push(course);
+  return course;
+}
+
+export function addCatalogModule(courseId: string, overrides: Partial<CatalogModule> = {}) {
   const module: CatalogModule = {
     id: nextId(),
+    courseId,
+    position: modulesOf(courseId).length,
     title: `Module ${String(catalog().modules.length + 1)}`,
     description: '',
     createdAt: STAMP,
@@ -349,21 +415,4 @@ export function addCatalogLesson(moduleId: string, overrides: Partial<LessonResp
   };
   catalog().lessons.push(lesson);
   return lesson;
-}
-
-export function addCatalogCategory(overrides: Partial<CategoryResponse> = {}) {
-  const category: CategoryResponse = {
-    id: nextId(),
-    title: `Category ${String(catalog().categories.length + 1)}`,
-    description: '',
-    icon: 'FIRE',
-    status: 'DRAFT',
-    moduleIds: [],
-    createdAt: STAMP,
-    updatedAt: STAMP,
-    version: 0,
-    ...overrides,
-  };
-  catalog().categories.push(category);
-  return category;
 }

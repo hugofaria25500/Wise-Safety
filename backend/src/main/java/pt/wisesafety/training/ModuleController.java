@@ -1,38 +1,30 @@
 package pt.wisesafety.training;
 
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.List;
 import java.util.UUID;
-import org.jspecify.annotations.Nullable;
-import org.springdoc.core.annotations.ParameterObject;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import pt.wisesafety.shared.web.PageResponse;
 import pt.wisesafety.training.dto.CreateLessonRequest;
 import pt.wisesafety.training.dto.CreateModuleRequest;
 import pt.wisesafety.training.dto.LessonOrderRequest;
 import pt.wisesafety.training.dto.LessonResponse;
+import pt.wisesafety.training.dto.ModuleOrderRequest;
 import pt.wisesafety.training.dto.ModuleResponse;
 import pt.wisesafety.training.dto.UpdateLessonRequest;
 import pt.wisesafety.training.dto.UpdateModuleRequest;
 
-/** HTTP layer only: modules and their lessons. Admin-only (see SecurityConfig). */
+/** HTTP layer only: a course's modules and their lessons. Admin-only (see SecurityConfig). */
 @Tag(name = "Training modules and lessons (admin)")
 @RestController
 @RequestMapping("/api/v1/admin")
@@ -46,34 +38,27 @@ class ModuleController {
     this.lessons = lessons;
   }
 
-  @Operation(operationId = "listModules", summary = "List training modules with their lessons")
-  @ApiResponse(responseCode = "200", description = "A page of modules")
-  @ApiResponse(responseCode = "403", description = "Not an admin")
-  @GetMapping("/modules")
-  PageResponse<ModuleResponse> list(
-      @Parameter(description = "Search text in the title") @RequestParam(required = false)
-          @Nullable String q,
-      @ParameterObject @PageableDefault(size = 20, sort = "title", direction = Sort.Direction.ASC)
-          Pageable pageable) {
-    return modules.list(q, pageable);
-  }
-
-  @Operation(operationId = "getModule", summary = "Get one module with its lessons")
-  @ApiResponse(responseCode = "200", description = "The module")
-  @ApiResponse(responseCode = "404", description = "Not found")
-  @GetMapping("/modules/{id}")
-  ModuleResponse get(@PathVariable UUID id) {
-    return modules.get(id);
-  }
-
-  @Operation(operationId = "createModule", summary = "Create a module")
+  @Operation(operationId = "createModule", summary = "Add a module at the end of a course")
   @ApiResponse(responseCode = "201", description = "Created")
   @ApiResponse(responseCode = "400", description = "Invalid input")
-  @PostMapping("/modules")
-  ResponseEntity<ModuleResponse> create(@Valid @RequestBody CreateModuleRequest request) {
-    ModuleResponse created = modules.create(request);
-    return ResponseEntity.created(URI.create("/api/v1/admin/modules/" + created.id()))
-        .body(created);
+  @ApiResponse(responseCode = "404", description = "Course not found")
+  @PostMapping("/courses/{courseId}/modules")
+  ResponseEntity<ModuleResponse> create(
+      @PathVariable UUID courseId, @Valid @RequestBody CreateModuleRequest request) {
+    ModuleResponse created = modules.create(courseId, request);
+    return ResponseEntity.created(URI.create("/api/v1/admin/courses/" + courseId)).body(created);
+  }
+
+  @Operation(operationId = "reorderModules", summary = "Set the order of a course's modules")
+  @ApiResponse(responseCode = "200", description = "The modules in their new order")
+  @ApiResponse(responseCode = "400", description = "Invalid input")
+  @ApiResponse(responseCode = "404", description = "Course not found")
+  @ApiResponse(responseCode = "409", description = "Stale version")
+  @ApiResponse(responseCode = "422", description = "The list is not exactly the course's modules")
+  @PutMapping("/courses/{courseId}/module-order")
+  List<ModuleResponse> reorder(
+      @PathVariable UUID courseId, @Valid @RequestBody ModuleOrderRequest request) {
+    return modules.reorder(courseId, request);
   }
 
   @Operation(operationId = "updateModule", summary = "Update a module")
@@ -86,10 +71,9 @@ class ModuleController {
     return modules.update(id, request);
   }
 
-  @Operation(operationId = "deleteModule", summary = "Delete a module and its lessons")
+  @Operation(operationId = "deleteModule", summary = "Delete a module with its lessons and videos")
   @ApiResponse(responseCode = "204", description = "Deleted")
   @ApiResponse(responseCode = "404", description = "Not found")
-  @ApiResponse(responseCode = "422", description = "A category still includes the module")
   @DeleteMapping("/modules/{id}")
   ResponseEntity<Void> delete(@PathVariable UUID id) {
     modules.delete(id);

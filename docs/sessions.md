@@ -12,6 +12,23 @@ what was decided and what is still open. **Add an entry at the end of every sess
 
 ---
 
+## 2026-12-10 — Courses own their modules
+**Done**
+- Phase 1 of the training structure ([training-courses.md](features/training-courses.md), [ADR 0022](adr/0022-courses-own-their-modules.md), superseding ADR 0016): a module belongs to one course and has a place in it. Migration `V2026_12_10_1800`: `training_categories` becomes `training_courses`, modules get `course_id` and `position`, the link table is dropped.
+- Admin API built around the course: `GET /courses/{id}` returns its modules and lessons in order; `POST /courses/{id}/modules` and `PUT /courses/{id}/module-order`. The module list and module page endpoints, and the "module in use" rule, are gone.
+- Admin UI: `/admin/cursos` shows one card per course (status, size, lessons without video). "Novo curso" creates a draft and opens `/admin/cursos/:id`, where the whole course is built: edit, publish or back to draft, delete; numbered module panels (move, edit, delete) with their lessons and videos inside.
+- Trainee area: courses instead of categories; the breadcrumb always shows the course.
+- Verified: backend `verify` (44 unit, 112 integration), frontend 212 tests, lint, types and format, e2e 16.
+
+**Decisions**
+- Existing data: a module that was in several categories stays in the oldest one; modules in none are deleted (test data only).
+- The move buttons stay disabled until the course is reloaded, because a new order changes the versions the next move sends.
+
+**Open**
+- Step 2 of the spec: several MP4 files dropped on a module, one lesson per file.
+- Phases 2 to 5: quizzes and final exam, trainee grades, temporary passwords and courses per organization, results and statistics.
+- A move button loses keyboard focus while it is disabled during the save (as before).
+
 ## 2026-12-10 — App shell and roles apart
 **Done**
 - After feedback on the first redesign PR (#40): one app shell for both signed-in areas, a sidebar from the top to the bottom of the screen (logo, navigation, the signed-in person with sign-out) instead of the card sidebar.

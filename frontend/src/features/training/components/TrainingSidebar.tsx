@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
 import { sidebarLinkClass } from '@/components/sidebar-link-class';
 import { useCatalog } from '../hooks/useCatalog';
-import { categoryProgress } from '../progress';
-import { CategoryIcon } from './CategoryIcon';
+import { courseProgress } from '../progress';
+import { CourseIcon } from './CourseIcon';
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -65,18 +65,18 @@ export function TrainingSidebar({ onNavigate }: TrainingSidebarProps) {
           </NavLink>
         </li>
       </ul>
-      {data && data.categories.length > 0 && (
+      {data && data.courses.length > 0 && (
         <Group title={t('nav.courses')}>
-          {data.categories.map((category) => (
-            <li key={category.id}>
+          {data.courses.map((course) => (
+            <li key={course.id}>
               <NavLink
-                to={`/formacao/cursos/${category.id}`}
+                to={`/formacao/cursos/${course.id}`}
                 className={sidebarLinkClass}
                 onClick={onNavigate}
               >
-                <CategoryIcon icon={category.icon} className="size-4 shrink-0" />
-                <span className="flex-1">{category.title}</span>
-                <Count progress={categoryProgress(data, category)} />
+                <CourseIcon icon={course.icon} className="size-4 shrink-0" />
+                <span className="flex-1">{course.title}</span>
+                <Count progress={courseProgress(data, course)} />
               </NavLink>
             </li>
           ))}

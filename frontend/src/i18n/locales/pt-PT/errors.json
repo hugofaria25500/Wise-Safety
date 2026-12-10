@@ -77,10 +77,9 @@
       "required": "Falta a versão. Recarregue a página."
     }
   },
-  "category": {
+  "course": {
     "notFound": "Este curso já não existe.",
-    "unknownModule": "Um dos módulos escolhidos já não existe.",
-    "duplicateModules": "Um módulo só pode aparecer uma vez num curso.",
+    "invalidModuleOrder": "Os módulos mudaram entretanto. Recarrega e tenta de novo.",
     "title": {
       "required": "Indica um título.",
       "tooLong": "O título é demasiado longo (máximo 160 caracteres)."
@@ -98,7 +97,6 @@
   },
   "module": {
     "notFound": "Este módulo já não existe.",
-    "inUse": "Um curso ainda inclui este módulo. Remove-o primeiro do curso.",
     "invalidLessonOrder": "As aulas mudaram entretanto. Recarrega e tenta de novo.",
     "title": {
       "required": "Indica um título.",

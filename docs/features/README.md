@@ -10,7 +10,7 @@ Status flow: `Draft` → `Approved` → `Implemented`.
 |---|---|
 | [Authentication](authentication.md) | Implemented |
 | [Training accounts and invitations](training-accounts.md) | Approved |
-| [Training courses, modules and videos](training-courses.md) | Approved |
+| [Training courses, modules and lessons](training-courses.md) | Approved |
 | [Training screens redesign](training-redesign.md) | Approved |
 | [Training progress and unlocking](training-progress.md) | Approved |
 | [Training quizzes and final exams](training-quizzes.md) | Approved |
