@@ -4,22 +4,17 @@ import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { useSiteLanguage } from '@/features/site/hooks/useSiteLanguage';
 import { SiteEyebrow } from '../SiteEyebrow';
-import { SitePhoto } from '../SitePhoto';
 import { HeroFloatingIcons } from './HeroFloatingIcons';
+import { HeroMontage } from './HeroMontage';
 
-/** Full-screen opening photo with safety icons rising over it, the page's h1 and the two main actions. */
+/** Full-screen opening montage of photos with safety icons rising over it, the page's h1 and the two main actions. */
 export function HomeHero() {
   const { t } = useTranslation('site');
   const language = useSiteLanguage();
 
   return (
     <section className="relative isolate flex min-h-svh items-end overflow-hidden bg-inverse text-inverse-foreground">
-      <SitePhoto
-        photo="hero"
-        sizes="100vw"
-        isPriority
-        className="absolute inset-0 -z-10 size-full"
-      />
+      <HeroMontage />
       {/* Tints the photo steel blue and darkens it most where the text sits, so it stays readable. */}
       <div
         className="absolute inset-0 -z-10 bg-linear-to-t from-inverse via-inverse/75 to-inverse/60"
