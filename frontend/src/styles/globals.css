@@ -180,6 +180,28 @@
   --input: oklch(0.89 0.008 255);
 }
 
+/*
+ * Soft gradients for the public site's panels, from the logo colours: a pale green corner fading
+ * through the panel's own grey to a pale blue one (light panels), and the steel blue deepening
+ * towards the logo blue (dark panels). Light panels stay within 5:1 contrast for body text.
+ */
+@utility panel-gradient {
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--logo-green) 16%, var(--background)) 0%,
+    var(--muted) 45%,
+    color-mix(in oklab, var(--logo-blue) 16%, var(--background)) 100%
+  );
+}
+@utility panel-gradient-dark {
+  background-image: linear-gradient(
+    135deg,
+    var(--inverse) 0%,
+    var(--inverse) 40%,
+    color-mix(in oklab, var(--logo-blue) 50%, var(--inverse)) 100%
+  );
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
