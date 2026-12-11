@@ -21,7 +21,7 @@
     <!-- Library versions (Spring Boot manages the rest) -->
     <mapstruct.version>1.6.3</mapstruct.version>
     <springdoc.version>3.2.1</springdoc.version>
-    <awssdk.version>2.46.7</awssdk.version>
+    <awssdk.version>2.60.1</awssdk.version>
     <!-- Build tooling -->
     <spotless.version>3.12.0</spotless.version>
     <google-java-format.version>2.0.0</google-java-format.version>
