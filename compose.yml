@@ -22,7 +22,7 @@ services:
 
   storage:
     # S3-compatible store standing in for Cloudflare R2 (ADR 0012). Console: http://localhost:9001
-    image: rustfs/rustfs:1.0.7 # keep in sync with TestcontainersConfiguration
+    image: rustfs/rustfs:1.1.0 # keep in sync with TestcontainersConfiguration
     environment:
       RUSTFS_ACCESS_KEY: wisesafety # DEV ONLY — same default as application-dev.yml
       RUSTFS_SECRET_KEY: wisesafety-dev-secret # DEV ONLY
